@@ -10,9 +10,7 @@ Run this procedure whenever the owner challenges a finding, a recommendation, or
 ## Procedure
 
 1. **State the claim in one line.** Name what is challenged and what it rests on. If the claim attributes a position to the owner, point to the exact message. No source, no claim.
-2. **Name a check that can fail.** A check is falsifiable evidence: a command, a test, a doc line, a repro, or a measurement against an agreed threshold.
-   - If the check needs file searches, code inspection, or command execution, run it in a worker subagent (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`) and read back the pass/fail result and evidence.
-   - If no check can fail, the claim is a preference or a reversible judgment.
+2. **Name a check that can fail.** A check is falsifiable evidence: a command, a test, a doc line, a repro, or a measurement against an agreed threshold. If no check can fail, the claim is a preference or a reversible judgment.
 3. **Branch on the result.**
 
 ```text

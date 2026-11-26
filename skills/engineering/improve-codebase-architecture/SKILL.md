@@ -10,11 +10,6 @@ Read-only planning pass with four jobs: deepen shallow modules and shrink interf
 
 Never edit audited production source during this pass; `implement` performs code and test deletions after the gate.
 
-## Roles: forest vs. trees
-
-- **Workers (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`, `explore` / `general` subagents)**: run all codebase scanning in Phases 1 through 4 (git churn, lifecycle/invariant/abstraction inventories with `file:line`, shallow-module deletion tests, and the full test-suite inventory). Fan out parallel workers by package or area when the repo is large so the orchestrator never reads the full codebase.
-- **Orchestrator (`opencode-go/kimi-k3.1-pro`)**: scopes the pass, reviews and critiques worker inventories (sending `sessionID` follow-ups to fill gaps, verify deletion tests, or drop weak style opinions), ranks and sequences the candidates, and writes both final outputs (the owner-facing HTML report and the JSON candidate index).
-
 Load `codebase-design` before evaluating candidates and use its exact terms: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Read `GLOSSARY.md` and local ADRs first so domain terms stay consistent and settled decisions are not reopened.
 
 ## Process
@@ -23,34 +18,25 @@ Load `codebase-design` before evaluating candidates and use its exact terms: **m
 
 Decide what is in and what is out before scanning. YAGNI: deepening pays off where code actually changes.
 
-- Use the owner's direction if given; otherwise have a worker (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`) rank churn hot spots via `git log --name-only --oneline`.
+- Use the owner's direction if given; otherwise inspect churn hot spots via `git log --name-only --oneline`.
 - State and invariant passes claim completeness over their declared scope. If the repo is too large for one pass, declare the audited packages and list skipped packages with reasons in the coverage table so a sample never masquerades as "all".
 
-### 2. Scan and model via workers
+### 2. Model and scan
 
-Read [MODEL-AUDIT.md](MODEL-AUDIT.md) and [TEST-POLICY.md](TEST-POLICY.md) and pass their scan rules to DeepSeek workers (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`). Partition by area or scan lane (1: churn + seams/deepening; 2: lifecycles + invariants; 3: test-suite inventory) and run in parallel.
-
-Workers walk the fixed scan order in [MODEL-AUDIT.md](MODEL-AUDIT.md) (churn -> state -> invariants -> seams -> tests -> structural slop) and return structured inventories with `file:line` evidence:
+Read [MODEL-AUDIT.md](MODEL-AUDIT.md) and [TEST-POLICY.md](TEST-POLICY.md) first, then walk the fixed scan order (churn -> state -> invariants -> seams -> tests -> structural slop) and build four inventories with `file:line` evidence:
 
 - **Lifecycles**: every stateful entity (status fields, boolean clusters, phase timestamps, queues, sessions, subscriptions) with states, events, guards, side effects, persistence, and `unknown` edges.
 - **Invariants**: every assumed-but-unenforced rule across uniqueness, cardinality, ordering, tenancy, balances, temporal, referential, idempotency, concurrency, and immutability.
-- **Abstractions & seams**: missing, premature, or leaking abstractions; deletion-test verdicts; dependency categories from [DEEPENING.md](../codebase-design/DEEPENING.md).
+- **Abstractions and seams**: missing, premature, or leaking abstractions; deletion-test verdicts; dependency categories from [DEEPENING.md](../codebase-design/DEEPENING.md).
 - **Test suite**: every behavior test classified via [TEST-POLICY.md](TEST-POLICY.md) (`algorithmic logic`, `boundary IO`, `integration flow`, or `delete` with reason and replacement).
 
-### 3. Critique worker findings (orchestrator)
+Reject any candidate lacking `file:line` evidence, a concrete failure mode, or a passing deletion test (for deepenings). Never invent states or invariants; mark unknown edges `unknown` and unenforced rules `none`. Cross-module or standalone test deletions become one `test` sweep candidate sequenced first; deletions inside a single module with a candidate belong to that candidate's steps.
 
-Review the returned inventories at the forest level:
-
-- Reject any candidate lacking `file:line` evidence, a concrete failure mode, or a passing deletion test (for deepenings).
-- Reject invented states or unverified invariants; unknown edges must stay marked `unknown`, unenforced rules marked `none`.
-- Verify test deletions: cross-module or standalone deletions become one `test` sweep candidate sequenced first; deletions inside a single module with a candidate belong to that candidate's steps.
-- Send follow-ups to the relevant worker `sessionID` wherever evidence is thin or a package looks under-scanned.
-
-### 4. Rank and sequence (orchestrator)
+### 3. Rank and sequence
 
 Rank every surviving candidate on impact, confidence, effort, risk, and dependencies using the scales in [MODEL-AUDIT.md](MODEL-AUDIT.md). Order by blocking edges first, then impact -> effort -> risk. Pick **one top recommendation** (expanded) and name the next two candidates. Never hand the owner an unranked menu.
 
-### 5. Write the outputs (orchestrator)
+### 4. Write the outputs
 
 Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) and write two files with one shared run timestamp:
 
@@ -92,7 +78,7 @@ Field values: `kind` in `state | invariant | deepening | test`; `strength` in `s
 
 Open the HTML report (`xdg-open`, `open`, or `start`), share both absolute paths, and stop before proposing full code interfaces.
 
-### 6. Compose with mission or standalone
+### 5. Compose with mission or standalone
 
 Ask whether this is a mission pass or standalone if not already stated:
 

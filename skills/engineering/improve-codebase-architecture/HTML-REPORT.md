@@ -1,6 +1,6 @@
 # HTML report format
 
-Specification for the single-file owner HTML report written by the orchestrator (`opencode-go/kimi-k3.1-pro`) in `improve-codebase-architecture`. Saved to the OS temp directory alongside the JSON candidate index.
+Specification for the single-file owner HTML report written by `improve-codebase-architecture`. Saved to the OS temp directory alongside the JSON candidate index.
 
 Uses Tailwind and Mermaid from CDNs (requires network when opened). Mix Mermaid for graph/state diagrams with hand-built HTML/SVG for mass diagrams and cross-sections so the report reads like a deliberate architectural brief rather than generic auto-diagrams.
 

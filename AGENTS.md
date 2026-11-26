@@ -1,16 +1,12 @@
 # Skills
 
-A personal skill set for the mission flow, built around an orchestrator/worker split:
-
-- **Orchestrator (forest):** `opencode-go/kimi-k3.1-pro` runs the main session, holds architectural judgment and gates, critiques worker outputs, and writes everything the owner reads.
-- **Workers (trees):** `openrouter/deepseek/deepseek-v4.1-flash-1017#max` runs inside `explore` and `general` subagents for codebase scanning, research, debugging loops, prototyping, implementation, and diff reviews.
+A personal skill set for the mission flow.
 
 ## Rules
 
 - Skills are markdown. Keep `SKILL.md` concise and process-driven, with reasoning for every non-obvious rule.
-- Before writing or editing any skill, load `emil-writing-skills` and `emil-unslop-writing` with the Skill tool. Every rule changes what the agent does, and every skill is written by the orchestrator (`opencode-go/kimi-k3.1-pro`), never left in raw worker prose.
+- Before writing or editing any skill, load `emil-writing-skills` and `emil-unslop-writing` with the Skill tool. Every line must change what the agent does.
 - No em-dashes anywhere in skills, docs, or artifacts.
-- Keep the orchestrator's context lean. Workers return compact structured reports with pointers, never raw dumps of files or logs. When worker output is off-track, send targeted redirection to the same worker `sessionID` rather than restarting or doing the tree work in the main session.
 - Handoff prompts are delivered in chat only. Never put a delivered prompt in an issue, PR, commit, repo file, or mission document. A prompt shape in a skill is a template, not a delivered prompt.
 - A decision gate is approved only by the owner's words in the current conversation; the PR gate is approved by merge. Never record an ungiven approval. A handoff prompt reports a gate, never grants it.
 - Do not create or update the mission record before the first gate, except for a wayfinder map on the fog path. The mission document is the work item issue itself (bug/change issue, spec, or map), never a separate `Mission:` issue.

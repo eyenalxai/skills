@@ -4,10 +4,6 @@ Procedures, finding catalog, scan order, ranking scales, and candidate format fo
 
 Build the conceptual model before judging structure. A file-level scan spots style; a lifecycle and invariant model spots real bugs across files (unconstrained status columns, check-then-insert races, split totals).
 
-## Delegation note
-
-DeepSeek workers (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`) execute steps 1 through 5 (scanning and evidence gathering), split across parallel workers by package or lane when a repo is large. The orchestrator (`opencode-go/kimi-k3.1-pro`) critiques the findings, executes step 6 (ranking and sequencing), and authors the report.
-
 ## 1. Lifecycles (state machines)
 
 Scan for entities with states and transition rules:
@@ -78,18 +74,19 @@ Every smell is a heuristic, not an automatic ticket. Promote to a candidate **on
 
 Keep non-structural style issues (naming, comments, logs) out of this report so architectural ranking stays clean.
 
-## 5. Fixed worker scan order
+## 5. Fixed scan order
 
-Workers follow this order on every run so findings are reproducible:
+Walk the codebase in this order on every run so findings are reproducible:
 
-1. **Churn & hot spots:** `git log --name-only --oneline` frequency, import fan-in/fan-out, file size.
+1. **Churn and hot spots:** `git log --name-only --oneline` frequency, import fan-in/fan-out, file size.
 2. **State:** lifecycles (section 1).
 3. **Invariants:** assumed facts (section 2).
 4. **Seams:** shallow/missing/premature/leaking abstractions + deletion test (section 3).
 5. **Tests:** full inventory under [TEST-POLICY.md](TEST-POLICY.md).
 6. **Structural slop:** only patterns pointing to a module, seam, or invariant.
+7. **Rank and sequence:** section 6.
 
-## 6. Ranking and sequencing (orchestrator)
+## 6. Ranking and sequencing
 
 Score every candidate on five explicit axes (never collapse into one score that hides risk or blockers):
 

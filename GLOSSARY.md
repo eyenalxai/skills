@@ -4,18 +4,6 @@ The vocabulary of the mission flow that this repository teaches and follows.
 
 ## Language
 
-**Orchestrator**:
-The main session (`opencode-go/kimi-k3.1-pro`) that owns the forest: scope, architectural judgment, gates, critique loops, and every artifact the owner reads. It delegates tree-level work to workers so its context stays lean.
-_Avoid_: Manager, planner-only
-
-**Worker**:
-A subagent (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`) spawned by the orchestrator for tree-level work: codebase exploration, research, debugging loops, prototyping, implementation, or diff review. Receives sparse pointers, returns a compact structured report, and accepts follow-up redirection on its `sessionID`. A worker is not a handoff.
-_Avoid_: Child session, handoff
-
-**Crew chief**:
-The orchestrator role inside `implement-spec`, where the mission session claims a multi-ticket frontier, spawns one worker per ticket in isolated checkouts, critiques and reviews each layer, and reports the stack bottom-up.
-_Avoid_: Manager
-
 **Mission**:
 A bounded piece of work with a flow, approval gates, and one reviewable PR per ticket at the end.
 _Avoid_: Job, project
@@ -47,6 +35,14 @@ _Avoid_: Batch, sprint
 **Stack**:
 A chain of ticket PRs where each PR's base is its blocker's branch, allowing dependent work to proceed before the blocker merges. The owner merges bottom-up.
 _Avoid_: Chain, queue
+
+**Crew chief**:
+The session that runs `implement-spec`, claims a multi-ticket frontier, spawns one worker subagent per ticket in isolated checkouts, reviews each PR, and reports the stack bottom-up. By default it is the mission session.
+_Avoid_: Orchestrator, manager
+
+**Worker**:
+A subagent that implements one ticket inside `implement-spec`. Receives its ticket brief and context pointers, runs in its own checkout, and reports back. A worker is not a handoff.
+_Avoid_: Child session, handoff
 
 **Tracking key**:
 A ticket id, mission id, or issue key identifying a tracker record. For the agent and tracker, never for owner-facing prose.

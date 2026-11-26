@@ -1,6 +1,6 @@
 # Test policy
 
-Keep three categories of behavior test and delete the rest. During `improve-codebase-architecture`, DeepSeek workers (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`) inventory every behavior test in the scan area; the orchestrator (`opencode-go/kimi-k3.1-pro`) verifies the deletions and includes them in the plan; `implement` executes deletions only after the owner approves the gate.
+Keep three categories of behavior test and delete the rest. During `improve-codebase-architecture`, the planner inventories every behavior test in the scan area and records deletions in the plan; `implement` executes deletions only after the owner approves the gate.
 
 A test earns its place only when it can fail on real behavior the code cannot self-check: logic output, an adapter contract, or cross-module wiring. Everything else is a change-detector that breaks on refactors without catching bugs.
 
@@ -39,7 +39,7 @@ Does it exercise a real path across 2+ modules or a full user journey?
 
 ## Inventory table
 
-Workers classify every test in the scan area:
+Classify every test in the scan area:
 
 | File | Test | Category | Keep or delete | Reason | Replacement |
 | --- | --- | --- | --- | --- | --- |
