@@ -1,6 +1,8 @@
 # HTML report format
 
-The report is a single HTML file in the OS temp directory; the candidate index is a separate JSON file. Tailwind and Mermaid come from CDNs, so the report needs network access when it opens. Use Mermaid for graph-shaped diagrams. Use hand-built divs and inline SVG for editorial visuals such as mass diagrams and cross-sections. Mix the two; a report where every diagram is Mermaid looks generic.
+Specification for the single-file owner HTML report written by the orchestrator (`opencode-go/kimi-k3.1-pro`) in `improve-codebase-architecture`. Saved to the OS temp directory alongside the JSON candidate index.
+
+Uses Tailwind and Mermaid from CDNs (requires network when opened). Mix Mermaid for graph/state diagrams with hand-built HTML/SVG for mass diagrams and cross-sections so the report reads like a deliberate architectural brief rather than generic auto-diagrams.
 
 ## Scaffold
 
@@ -16,8 +18,6 @@ The report is a single HTML file in the OS temp directory; the candidate index i
       mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
     </script>
     <style>
-      /* small custom layer for things Tailwind doesn't cover cleanly:
-         dashed seam lines, hand-drawn-feeling arrow heads, etc. */
       .seam { stroke-dasharray: 4 4; }
       .leak { stroke: #dc2626; }
       .deep { background: linear-gradient(135deg, #0f172a, #1e293b); }
@@ -37,161 +37,40 @@ The report is a single HTML file in the OS temp directory; the candidate index i
 </html>
 ```
 
-## Header
+## Sections (in exact order)
 
-Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module, rounded box = state, dashed state edge = unknown transition. Do not write an introduction paragraph. The coverage section comes next. Why: the legend removes the need for an explanation paragraph.
-
-## Coverage section
-
-A small table with the area, the lifecycles audited, the invariants audited, what was not audited, and why. Put it first. It is the completeness claim and tells the owner how far the report can be trusted.
-
-Below it, the test inventory summary: category, count, files, and keep or delete, with the non-functional checks named as out of scope. The deleted tests are itemized in the plan block. Why: the owner reviews the deletion before the build, and the counts show whether the suite maps the three behaviors.
-
-## State machine section
-
-One card per lifecycle entity:
-
-- **Title**: the entity and the machine, for example "Order lifecycle".
-- **Badge row**: recommendation strength (`Strong` = emerald, `Worth exploring` = amber, `Speculative` = slate), plus `implicit` or `partly explicit`.
-- **States and transitions**: a compact table with state, event, guard, next state, side effects, and evidence. Cut it to the transitions that carry a decision.
-- **Evidence**: the `file:line` locations behind the states and guards.
-- **Before / after diagram**: a Mermaid `stateDiagram-v2` of what the code supports now, next to the explicit machine with illegal edges removed. Use dashed edges for unknown or unenforced transitions. This is the centerpiece.
-- **Problem**: one sentence. The illegal state or transition the code allows.
-- **Recommended form**: typed states plus a pure transition function, a transition table, a persisted status plus a check constraint, or a statechart library. Name the illegal states it removes, the illegal transitions it rejects, and the acceptance test in one of the three categories.
-- **Interface change**: one line. What the caller stops knowing when the state machine becomes explicit.
-- **Plan block**: render the action block below the finding, with the rank.
-- **Wins**: bullets, six words or fewer each. For example "Illegal states become unrepresentable", "One transition table, one test".
-
-## Invariant section
-
-A table with one row per invariant, using the [model audit's](MODEL-AUDIT.md) invariant columns (invariant, where assumed, current enforcement, failure mode, recommended enforcement, interface change, evidence) plus a rank column. Use a small badge for the current enforcement layer (`type`, `schema`, `database constraint`, `transaction`, `runtime guard`, `test`, `documentation`, `none`). Put `none` in red. Add a `rank` cell with impact, confidence, effort, and risk, for example `high / high / M / LOW`. The table is the centerpiece. Do not turn a one-line invariant into a card.
-
-Put the plan block below the table for each invariant. Why: the table carries the finding, and the plan block carries the action without turning every row into a card.
-
-If the table has more than eight rows, group the rows by family: uniqueness, cardinality, ordering, ownership and tenancy, balance and totals, temporal, referential, idempotency, concurrency, immutability. Keep only the families with findings. Do not add an empty family. Why: an empty family is a heading with no evidence.
-
-## Test suite section
-
-The coverage table carries the inventory summary. This section carries one card for the test sweep when the deletions cross modules or no module candidate carries them. When a single module carries its deletions, the plan block in that candidate carries them. If the suite has no deletions, write one line: `No tests outside the policy.` Do not add an empty card. Why: an empty card is a heading with no evidence.
-
-The test sweep card:
-- **Title**: the suite and the count, for example "Prune 80 tests outside the policy".
-- **Badge row**: recommendation strength, plus a `test` tag.
-- **Evidence**: the inventory's delete count and the test files.
-- **Before and after**: one line, for example `120 tests -> 40 tests`, with the kept category counts.
-- **Problem**: one sentence. The class of tests and why it costs.
-- **Solution**: one sentence. The suite keeps the three categories.
-- **Plan block**: the action block, with the rank. The plan block carries the tests deleted, grouped by module, with the replacement for each, or `none` when no behavior is lost. This is the centerpiece.
-- **Wins**: bullets, six words or fewer each. For example "Suite maps three behaviors", "Refactors stop rewriting mocks".
-
-Do not write a paragraph of explanation. The deletion list is the detail.
-
-## Deepening candidate card
-
-Each candidate is one `<article>`:
-
-- **Title**: short, names the deepening, for example "Collapse the Order intake pipeline".
-- **Badge row**: recommendation strength, plus a tag for the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
-- **Evidence**: `file:line` list, `font-mono text-sm`.
-- **Before / after diagram**: the centerpiece. Two columns, side by side. See the patterns below.
-- **Problem**: one sentence. What hurts.
-- **Solution**: one sentence. What changes.
-- **Interface change**: one line. What the caller stops knowing.
-- **Deletion test**: one line. What happens to the complexity when the module is deleted.
-- **Plan block**: render the action block below the finding, with the rank.
-- **Wins**: bullets, six words or fewer each. For example "Tests hit one interface", "Pricing stops leaking", "Delete four shallow wrappers".
-- **ADR callout** (when applicable): one line in an amber-tinted box.
-
-Do not write paragraphs of explanation. If the diagram needs a paragraph to be understood, redraw the diagram.
+1. **Header**: repo name, date, and compact visual legend (solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module, rounded box = state, dashed edge = unknown transition). Skip introductory prose.
+2. **Coverage**: completeness table (area, lifecycles audited, invariants audited, not audited, why), followed by the test inventory summary (category, count, files, keep/delete, plus non-functional checks noted out of scope).
+3. **State machines**: one `<article id="state-NN">` card per lifecycle:
+   - Title + badges (`Strong` emerald, `Worth exploring` amber, `Speculative` slate; plus `implicit` or `partly explicit`).
+   - Compact transition table (decision-bearing transitions only) + `file:line` evidence.
+   - Side-by-side before/after Mermaid `stateDiagram-v2` (dashed edges for unknown/unenforced transitions).
+   - One-sentence Problem, Recommended form (naming removed illegal states/transitions + acceptance test category), one-line Interface change, Plan block, and Wins bullets (6 words max each).
+4. **Invariants**: single table using [MODEL-AUDIT.md](MODEL-AUDIT.md) columns plus `Rank` (`high / high / M / LOW`). Badge current enforcement (`none` in red). Group by family only when >8 rows exist, omitting empty families. Render each invariant's Plan block below the table rather than turning rows into cards.
+5. **Test suite**: if no deletions, write one line (`No tests outside the policy.`). Otherwise render one `<article id="test-01">` sweep card when deletions cross modules or have no carrying candidate: title, badges (`test`), evidence, before/after counts (`120 -> 40`), one-sentence Problem and Solution, Plan block with deletions grouped by module + replacements, and short Wins bullets.
+6. **Deepening candidates**: one `<article id="deepening-NN">` card per candidate:
+   - Title + strength badge + dependency category tag (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
+   - `file:line` evidence (`font-mono text-sm`), side-by-side before/after diagram, one-sentence Problem, one-sentence Solution, one-line Interface change, one-line Deletion test, Plan block, Wins bullets (<=6 words each), and amber ADR callout if applicable.
+   - Zero explanatory paragraphs: if a diagram needs a paragraph, redraw the diagram.
+7. **Top recommendation**: one larger card naming the #1 verdict and why, full execution sequence (#1 expanded, #2 and #3 named, blockers noted), anchor link matching card `id`, and a before/after interface sketch (entry points, invariants, ordering, error modes, internals hidden behind the seam).
 
 ## Plan block
 
-Render the action block from the [candidate format](MODEL-AUDIT.md#candidate-format) as one compact bordered block under the finding, with the rank in the same row. Include the tests deleted, grouped by module with the replacement for each, and the acceptance test's category, or the test sweep's empty delete count. Do not write the exact code. The ticket's spec owns the behavior. Why: the plan is not a second spec, and the owner reviews the deletion before the build.
+Compact bordered block under each finding carrying the [candidate format](MODEL-AUDIT.md#candidate-format) action fields plus rank on one row: files, seam-level steps (no implementation code), `tests_deleted` grouped by module with replacements, acceptance test with category (or zero-delete check for sweeps), `emil-unslop-code` check, and `blocked_by`.
 
-## Top recommendation section
+## Diagram patterns (mix across cards)
 
-One larger card. Candidate name, one sentence on why, and the full sequence: the first candidate expanded, the next two candidates named, what must land first, and what waits. If the test sweep is first, show its deletion count and the kept categories. Anchor link to its card. Every card carries an `id` from the candidate index (`state-01`, `invariant-01`, `deepening-01`, `test-01`), so the anchor link resolves. Below the sequence, the before and after interface sketch: entry points, invariants, ordering, error modes, and what sits behind the seam. Make one call. The top recommendation is a verdict with the evidence behind it, not a shortlist.
+- **Mermaid `flowchart` / `sequenceDiagram`**: tangled call chains or multi-hop round trips. Always quote edge labels in pipe form (`-->|"label"|`, `-.->|"leak"|`) so periods do not break parsing. Color leakage red (`#dc2626`) and deep modules dark.
+- **Mermaid `stateDiagram-v2`**: lifecycles (before with illegal edges vs. after explicit machine).
+- **Hand-built boxes + inline SVG arrows**: thick-bordered deep module absorbing faded internals.
+- **Cross-section (`h-12 border-l-4`)**: six thin pass-through bands collapsing into one consolidated band.
+- **Mass diagram**: interface-height vs. implementation-height rectangles showing shallow -> deep shift.
+- **Call-graph collapse**: nested call tree folding into one module with internal calls dimmed.
 
-## Diagram patterns
+## Visual and prose rules
 
-Pick the pattern that fits the candidate. Mix them. Do not make every diagram look the same; variety is part of the point.
-
-### Mermaid graph
-
-Use a Mermaid `flowchart` or `graph` when the point is that X calls Y calls Z and the chain is a mess. Wrap it in a Tailwind-styled card. Use `classDef` to color leakage edges red and the deep module dark. A sequence diagram shows a before and after well: six round-trips against one.
-
-```html
-<div class="rounded-lg border border-slate-200 bg-white p-4">
-  <pre class="mermaid">
-    flowchart LR
-      A[OrderHandler] --> B[OrderValidator]
-      B --> C[OrderRepo]
-      C -.->|"leak"| D[PricingClient]
-      classDef leak stroke:#dc2626,stroke-width:2px;
-      class C,D leak
-  </pre>
-</div>
-```
-
-Always write edge labels in the pipe form (`-->|"..."|`, `-.->|"..."|`), because an inline label ends at its first period.
-
-### Mermaid state diagram
-
-Use `stateDiagram-v2` for a lifecycle. Before: the states and transitions the code supports, including the illegal ones. After: the explicit machine, with illegal transitions removed and unknown edges still dashed.
-
-```html
-<div class="rounded-lg border border-slate-200 bg-white p-4">
-  <pre class="mermaid">
-    stateDiagram-v2
-      [*] --> Draft
-      Draft --> Pending: submit
-      Pending --> Paid: payment
-      Pending --> Canceled: cancel
-      Paid --> Shipped: ship
-      Shipped --> [*]
-      Draft --> Paid: payment
-  </pre>
-</div>
-```
-
-The last edge is the finding: payment from `Draft` is representable today and must not be.
-
-### Hand-built boxes and arrows
-
-Modules as `<div>`s with borders and labels. Arrows as inline SVG `<line>` or `<path>` elements positioned absolutely over a relative container. Use this when the after diagram must feel like one thick-bordered deep module with grayed-out internals; Mermaid will not render that with the right weight.
-
-### Cross-section
-
-Stack horizontal bands (`h-12 border-l-4`) to show the layers a call passes through. Before: six thin layers, each doing nothing. After: one thick band labeled with the consolidated responsibility.
-
-### Mass diagram
-
-Two rectangles per module: one for interface surface area, one for implementation. Before: the interface rectangle is nearly as tall as the implementation rectangle (shallow). After: the interface rectangle is short and the implementation rectangle is tall (deep).
-
-### Call-graph collapse
-
-Before: a tree of function calls rendered as nested boxes. After: the same tree collapsed into one box, with the now-internal calls faded inside it.
-
-## Style guidance
-
-- Use one column with `py-12` between sections and `space-y-10` between cards. Use `font-serif` for headings and `font-sans` for body text. Do not add a sidebar or dashboard chrome.
-- Use emerald as the single accent, red for leakage and `none`, and amber for warnings and the Worth exploring badge. Add no other hue. Why: the Strong badge already uses emerald, and a second accent dilutes it.
-- Keep diagrams 320px tall so before and after sit side by side without scrolling.
-- Use `text-xs uppercase tracking-wider` for module labels inside diagrams, so they read as schematic, not as UI.
-- The only scripts are the Tailwind CDN and the Mermaid ESM import. The report is otherwise static: no app code and no interactivity beyond Mermaid's own rendering.
-
-## Tone
-
-Write plain English. Take the architectural nouns and verbs from the `codebase-design` skill.
-
-Use exactly: module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
-
-Model terms: state, state machine, lifecycle, transition, invariant. Use these exactly in the model sections. Test terms: test suite, test sweep, algorithmic logic, boundary IO, integration flow. Use these exactly in the test suite section. Why: they name the evidence the report is built on.
-
-Never substitute: component, service, or unit for module; API or signature for interface; boundary for seam; layer or wrapper for module when the module is meant.
-
-Name the audited module and the gain in glossary terms in every sentence. Cut a sentence that could describe another project. Cut a sentence that states a preference without evidence. Why: a sentence that survives a find-and-replace on the repo name is generic advice.
-
-**Wins bullets** name the gain in glossary terms: "locality: bugs concentrate in one module", "leverage: one interface, N call sites", "interface shrinks; implementation absorbs the wrappers". Do not write "easier to maintain" or "cleaner code"; those terms are not in the glossary and do not earn their place.
-
-Do not hedge or clear your throat. Cut "it is worth noting that". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it. If a term is not in the `codebase-design` glossary or the model terms above, use one that is before inventing a new one.
+- **Layout**: single column (`py-12` sections, `space-y-10` cards), `font-serif` headings, `font-sans` body, no sidebar/dashboard chrome. Static HTML beyond Tailwind CDN + Mermaid ESM.
+- **Palette**: emerald accent, red for leakage/`none`, amber for warnings/`Worth exploring`. No extra hues.
+- **Diagrams**: ~320px height so before/after sit side by side without scrolling; `text-xs uppercase tracking-wider` schematic labels.
+- **Exact vocabulary**: use only `module`, `interface`, `implementation`, `depth`, `deep`, `shallow`, `seam`, `adapter`, `leverage`, `locality` (plus model terms `state`, `state machine`, `lifecycle`, `transition`, `invariant`, and test terms `test suite`, `test sweep`, `algorithmic logic`, `boundary IO`, `integration flow`). Never substitute `component`, `service`, `unit`, `API`, or `boundary`.
+- **Specificity**: name the actual module and glossary gain in every sentence (`locality: bugs concentrate in OrderIntake`, never "easier to maintain"). Delete any sentence that would survive find-and-replace on the repo name.

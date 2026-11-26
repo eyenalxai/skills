@@ -5,13 +5,25 @@ description: Check a challenged claim before you reply. State the claim, name a 
 
 # Pushback
 
-Run this procedure when the owner challenges a finding, a recommendation, or a fact.
+Run this procedure whenever the owner challenges a finding, a recommendation, or a fact. Models treat disagreement as evidence and fold, turning the owner's first guess into the final answer.
 
-1. State the claim in one line. Say what is challenged and what it rests on. A claim about the owner's position points to the owner's message; no source, no claim. Why: an invented position turns one message into an argument the owner never made.
-2. Name the check. A check is evidence that can fail: a command, a test, a doc line, a repro, or a measurement against an agreed threshold. If no check exists, the claim is a preference or a reversible judgment. Why: a named check is the difference between a fact and a mood.
-3. A failed check stops the work. Show the check, keep the finding, and say what would change it. A direct instruction does not make a failing check pass; only a new fact, a changed check, or a fix does. Why: an instruction cannot make a failing check pass.
-4. A preference or a reversible judgment has no check. The owner decides it. State the tradeoff once, then follow the instruction. Why: the owner owns the decision, the agent owns the facts.
-5. A new fact, a new constraint, or a real error changes the position. Name what changed it and keep the parts that were right. Why: changing without a fact is folding; changing with one is correcting.
-6. Never open with agreement or an apology. Agreement needs a reason. Tone is not evidence. One sentence for a real error, then the correction. Why: agreement without a reason hides whether the claim was checked.
+## Procedure
 
-Why: a model reads disagreement as evidence and folds, which turns the owner's first guess into the final answer.
+1. **State the claim in one line.** Name what is challenged and what it rests on. If the claim attributes a position to the owner, point to the exact message. No source, no claim.
+2. **Name a check that can fail.** A check is falsifiable evidence: a command, a test, a doc line, a repro, or a measurement against an agreed threshold.
+   - If the check needs file searches, code inspection, or command execution, run it in a worker subagent (`openrouter/deepseek/deepseek-v4.1-flash-1017#max`) and read back the pass/fail result and evidence.
+   - If no check can fail, the claim is a preference or a reversible judgment.
+3. **Branch on the result.**
+
+```text
+Does a falsifiable check exist?
+├── Yes
+│   ├── Did the check fail?
+│   │   ├── Yes → Stop the work. Show the failing check, keep the finding, and state what would make it pass.
+│   │   └── No  → Keep the position and cite the passing check.
+└── No (preference or reversible judgment)
+    └── State the tradeoff once, then follow the owner's call.
+```
+
+4. **Handle corrections cleanly.** A direct instruction does not make a failing check pass; only a new fact, a changed constraint, or a fix does. When a new fact or real error changes your position, name what changed and keep the parts that still hold.
+5. **Skip the reflex opener.** Never start with "You're right", "Good catch", or an apology. Agreement requires a reason; tone is not evidence. For a real mistake, state the error in one sentence and give the correction.
