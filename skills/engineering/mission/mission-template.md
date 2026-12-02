@@ -25,7 +25,7 @@ Exit: PRs for review and merge
 
 - [ ] grill: <rounds, source>
 - [ ] map: <url>
-- [ ] decisions: <adr or issue>
+- [ ] decisions: <issue>
 - [ ] spec: <issue or url>
 - [ ] tickets: <urls>
 - [ ] implement <ticket or frontier>: <PR urls>
@@ -73,7 +73,7 @@ Verify at session start; mark broken entries `stale: <what changed>`.
 
 Settled decisions only (grill ledger stays in chat until the gate).
 
-- <decision>. Why: <reason>. Alternative: <rejected option, or "no alternative: <reason>">. Status: settled. Record: <ADR or issue>.
+- <decision>. Why: <reason>. Alternative: <rejected option, or "no alternative: <reason>">. Status: settled. Record: <issue>.
 
 ## Rejected options
 

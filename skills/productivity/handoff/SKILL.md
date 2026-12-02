@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document and a next-session prompt for another agent to pick up.
+description: Compact the current conversation into a next-session prompt for another agent to pick up, delivered in chat only.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
@@ -13,10 +13,11 @@ Package the current state so a fresh session can resume without re-litigating se
 
 Hand off only when the work travels or the current context cannot carry it: context is nearly full, a side task needs isolation, the next step moves to another directory or harness, or the owner asks. Never hand off for a normal phase change in the same session; stay in the mission session (and use subagent workers in `implement-spec` for parallel tickets) instead of forcing a copied prompt and a fresh gate confirmation.
 
-## Outputs
+## Output
 
-1. **Scratch handoff doc**: save to the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows), never inside the repo. It is session transport, not a deliverable. Reference specs, ADRs, issues, commits, and diffs by path or URL instead of copying them, so nothing drifts. Redact secrets, tokens, and PII. Include a `Suggested skills` section listing the skills to load in order.
-2. **Next-session prompt (the deliverable)**: end the chat reply with one fenced `text` block ready to copy. This is the only copy of the prompt. Never paste a delivered prompt into an issue, PR, commit, repo file, or mission document, because durable text gets mistaken for owner authority by later sessions.
+End the chat reply with one fenced `text` block ready to copy. This is the only copy of the prompt. Never paste a delivered prompt into an issue, PR, commit, repo file, or mission document, because durable text gets mistaken for owner authority by later sessions.
+
+Reference specs, issues, commits, and diffs by path or URL instead of copying them, so nothing drifts. Redact secrets, tokens, and PII.
 
 If the owner passed arguments, focus the handoff on that next-session goal. Inside an active mission, follow the `mission` output contract around the prompt block.
 

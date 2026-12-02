@@ -12,7 +12,7 @@ Read the tracker doc and triage-label mapping first. If either is missing, ask t
 
 ## Process
 
-1. **Confirm repo context.** Explore the codebase if not already done. Use `GLOSSARY.md` vocabulary and respect existing ADRs; inventing terms or contradicting an ADR sends the ticket graph off course.
+1. **Confirm repo context.** Explore the codebase if not already done. Use `GLOSSARY.md` vocabulary and respect settled decisions in the issue; inventing terms or contradicting a settled decision sends the ticket graph off course.
 2. **Pick testing seams.** Prefer an existing seam over a new one, and place seams as high as possible (ideally one seam across the codebase). Record them in **Testing Decisions**. Never ask for a separate seam approval; the scope and spec gate covers them.
 3. **Draft the spec** using the template below. Write in neutral current state only: never quote the conversation, name who decided, or include history.
 4. **Gate and publish:**

@@ -12,7 +12,6 @@ Move issues (and external PRs when `docs/agents/issue-tracker.md` enables PRs as
 
 - [AGENT-BRIEF.md](AGENT-BRIEF.md): writing durable agent briefs
 - [AGENT-BRIEF-EXAMPLES.md](AGENT-BRIEF-EXAMPLES.md): worked examples and a counterexample
-- [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md): `.out-of-scope/` knowledge base rules
 
 ## Writing rules for every tracker post
 
@@ -42,20 +41,20 @@ When PRs are in scope, include only *external* PRs (per tracker config) during d
 
 ## Triage a specific issue or PR
 
-1. **Gather context and check the codebase.** Read the full issue/PR body, comments, labels, prior triage notes (so resolved questions are not re-asked), and diff (for PRs). Explore using `GLOSSARY.md` and local ADRs, and run two checks:
+1. **Gather context and check the codebase.** Read the full issue/PR body, comments, labels, prior triage notes (so resolved questions are not re-asked), and diff (for PRs). Explore using `GLOSSARY.md` and settled decisions in the tracker, and run two checks:
    - **Redundancy:** search by domain concept (not reporter phrasing) to see if the behavior already exists.
-   - **Prior rejection:** check `.out-of-scope/*.md` for matching rejected requests.
+   - **Prior rejection:** search closed `wontfix` issues for matching rejected requests.
 2. **Recommend and wait.** Give your category/state recommendation with a brief codebase summary (including whether it already exists) and wait for direction.
 3. **Verify the claim.** Before grilling, reproduce a bug from the reported steps, or check out a PR and run relevant tests/commands. Report `confirmed` (with code path), `failed`, or `insufficient detail` (strong `needs-info` signal). An unverified brief sends implementation after the wrong bug.
-4. **Grill if needed.** Load `grilling` and `domain-modeling` and sharpen until ready, updating `GLOSSARY.md` and ADRs inline.
+4. **Grill if needed.** Load `grilling` and `domain-modeling` and sharpen until ready, updating `GLOSSARY.md` inline.
 5. **Apply the outcome:**
    - `ready-for-agent`: post agent brief per [AGENT-BRIEF.md](AGENT-BRIEF.md).
    - `ready-for-human`: same brief shape, naming why it cannot be delegated.
    - `needs-info`: post Triage Notes using the template below.
    - `wontfix`: close with explanation:
-     - *Already implemented:* point to existing code; do **not** add to `.out-of-scope/`.
+     - *Already implemented:* point to existing code.
      - *Rejected bug:* plain reason, close.
-     - *Rejected enhancement:* add `.out-of-scope/` entry per [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md), link it in the comment, close.
+     - *Rejected enhancement:* plain reason, close.
    - `needs-triage`: apply role (optional comment on partial progress).
 
 ## Quick state override

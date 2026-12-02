@@ -42,7 +42,7 @@ Record every gap:
 - `Current enforcement`: `type`, `schema`, `database constraint`, `transaction`, `runtime guard`, `test`, `documentation`, or `none`. UI-only checks count as `none` (jobs, webhooks, and other clients bypass UI).
 - `Failure mode`: concrete corruption or wrong result, never vague "data inconsistency".
 - `Recommended enforcement`: pick the earliest layer that can enforce it, in order: (1) **type** (branded ID, non-empty list, union), (2) **schema** at the API edge, (3) **database constraint** (unique/FK/check/exclusion; app-only checks lose under concurrency), (4) **transaction** (atomic read-modify-write + side effects), (5) **runtime guard**, (6) **test** (detects, does not block production writes).
-- If an ADR deliberately accepts a gap, cite the ADR and note the tradeoff rather than flagging a violation. Never invent invariants the code does not assume.
+- If a settled decision deliberately accepts a gap, cite the issue and note the tradeoff rather than flagging a violation. Never invent invariants the code does not assume.
 
 ## 3. Abstractions and seams
 

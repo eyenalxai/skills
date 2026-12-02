@@ -16,7 +16,7 @@ Does this change have an approved code seam (spec Testing Decisions, ticket crit
 └── Yes                      → Run the red-green loop at that seam.
 ```
 
-Read `GLOSSARY.md` (if present) so test names match domain terms, and respect local ADRs. See [tests.md](tests.md) for concrete good/bad examples and [mocking.md](mocking.md) for mocking rules. If the seam's interface shape itself is unclear, consult `codebase-design`.
+Read `GLOSSARY.md` (if present) so test names match domain terms, and respect settled decisions in the issue. See [tests.md](tests.md) for concrete good/bad examples and [mocking.md](mocking.md) for mocking rules. If the seam's interface shape itself is unclear, consult `codebase-design`.
 
 ## What makes a test worth keeping
 

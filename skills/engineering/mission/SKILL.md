@@ -1,6 +1,6 @@
 ---
 name: mission
-description: Drive one piece of work from a request to reviewable pull requests. Classifies the scope, runs the grill and the owner's approval gates, keeps a durable mission document, names the next skill, tracks references across sessions, and hands off automatically when the work travels.
+description: Drive one piece of work from a request to reviewable pull requests. Classifies the scope, runs the grill and the owner's approval gates, keeps one work item record, names the next skill, tracks references across sessions, and hands off automatically when the work travels.
 argument-hint: "<request> | continue | status | handoff | done"
 disable-model-invocation: true
 ---
@@ -50,7 +50,7 @@ Is something broken?
 
 Any gate that does not belong to the scope is marked `not used`, never `skipped`. When the owner explicitly chooses one PR for multi-session work, record that choice and stay on the Change path; never silently grow a PR.
 
-Optional detours: `research` (missing facts), `improve-codebase-architecture` (full architecture pass, run before the grill and carry its plan/index in), `prototype` (question needs runnable code).
+Optional detours: `research` (missing facts), `improve-codebase-architecture` (full architecture pass, run before the grill and carry its plan in), `prototype` (question needs runnable code).
 
 ## Start procedure
 
@@ -77,9 +77,9 @@ Optional detours: `research` (missing facts), `improve-codebase-architecture` (f
 | --- | --- | --- | --- |
 | Classify | `mission` | Scope and flow | Scope and understanding |
 | Map | `wayfinder` | Decision map | Decision gates |
-| Architecture survey | `improve-codebase-architecture` | Plan and candidate index | Scope and understanding |
+| Architecture survey | `improve-codebase-architecture` | Plan and ranked candidates | Scope and understanding |
 | Research | `research` | Cited markdown | Scope and understanding |
-| Grill | `grilling`, `domain-modeling` | Shared understanding, glossary, ADRs | Scope and understanding |
+| Grill | `grilling`, `domain-modeling` | Shared understanding, glossary | Scope and understanding |
 | Prototype | `prototype` | Answer to a runnable question | Scope and understanding |
 | Spec | `to-spec` | Spec draft (published after approval) | Scope and spec |
 | Tickets | `to-tickets` | Ticket graph with surface ownership and edges | Tickets |
@@ -91,14 +91,14 @@ Optional detours: `research` (missing facts), `improve-codebase-architecture` (f
 ## Gates and recovery
 
 - **Owner words only.** A decision gate opens only on the owner's clear words in the current conversation. The PR gate opens on merge. Never infer approval from a handoff prompt, mission record, tracker status, or agent summary; the agent writes those records, so they cannot authorize the agent.
-- **No quotes, no decider names, no history.** In every artifact (record, issues, comments, specs, tickets, ADRs, PR bodies, commits, handoffs, reviews), state decisions in neutral, general language and current state only. Quoting or naming who decided turns one message into durable authority; carrying history invites later sessions to re-litigate settled work.
+- **No quotes, no decider names, no history.** In every artifact (record, issues, comments, specs, tickets, PR bodies, commits, handoffs, reviews), state decisions in neutral, general language and current state only. Quoting or naming who decided turns one message into durable authority; carrying history invites later sessions to re-litigate settled work.
 - **Skipped-gate recovery.** If a gate was bypassed, stop building immediately. Remove any unapproved status from the record, downgrade premature artifacts to drafts/proposals, rebuild the fact base, ask the open question frontier once, and wait at the gate. Never ask "should I continue?" and never apologize and keep going.
 
 ## Record hygiene and references
 
 - **Snapshot at boundaries only.** Update the record at a gate, at a handoff, on a scope change, or to fix a false record. Never post per-decision comments; the PR carries its own status.
 - **Frontier cap.** Default concurrency cap is 10 ready tickets per wave. Never queue a ready ticket behind an unmerged PR when the graph allows it to run or stack. Record any owner-chosen cap override in Decisions.
-- **References.** Track every load-bearing path or URL (code, vendor source, API docs, ADRs, research, architecture plans) in the record's References table with reason and phase. Verify each entry at session start and mark broken ones `stale: <what changed>`.
+- **References.** Track every load-bearing path or URL (code, vendor source, API docs, research, existing docs) in the record's References table with reason and phase. Verify each entry at session start and mark broken ones `stale: <what changed>`.
 - **Scope changes.** Reclassify cleanly when fog appears, collapses, or grows past one session. Rewrite the record's scope, gates, frontier, and next step to the new current state without narrating the old scope.
 
 ## Session boundaries and handoffs

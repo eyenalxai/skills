@@ -9,7 +9,7 @@ Interview the owner until you share the same understanding. Model the conversati
 
 ## 1. Build the fact base before round 1
 
-Before asking anything, build two inventories from the codebase, mission record, tracker, `GLOSSARY.md`, `docs/adr/`, and earlier rounds:
+Before asking anything, build two inventories from the codebase, mission record, tracker, `GLOSSARY.md`, closed issues, and earlier rounds:
 
 1. **Surface inventory**: existing screens, routes, commands, files, modules, or APIs that touch the request, with paths or URLs.
 2. **Prior-decisions inventory**: decisions already settled in this mission or referenced sessions, with sources, plus any rejected options and why.

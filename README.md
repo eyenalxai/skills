@@ -1,6 +1,6 @@
 # Skills
 
-Personal agent skills for one guided flow: from a request through grilling, docs, research, specs, tickets, implementation, and review to reviewable pull requests.
+Personal agent skills for one guided flow: from a request through grilling, research, specs, tickets, implementation, and review to reviewable pull requests.
 
 This fork keeps the mission flow, its direct dependencies, and a small set of utilities. No plugin, no release tooling, no upstream contribution scaffolding.
 
@@ -49,8 +49,8 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 
 - **grilling**: Interview primitive. Builds the fact base and works the design tree in full-frontier rounds until shared understanding is confirmed.
 - **grill-me**: Stateless grill for a plan or design with no repo.
-- **grill-with-docs**: Standalone grill inside a repo that updates `GLOSSARY.md` and ADRs inline.
-- **domain-modeling**: Sharpen project terminology and write `GLOSSARY.md` and ADRs when warranted.
+- **grill-with-docs**: Standalone grill inside a repo that updates `GLOSSARY.md` inline.
+- **domain-modeling**: Sharpen project terminology and update `GLOSSARY.md`.
 - **wayfinder**: Chart foggy work as one map issue with child decision tickets, resolving them until the path to the destination is clear.
 - **research**: Investigate questions against pinned source code and official docs in background agents, or fan out independent questions in parallel.
 - **prototype**: Build throwaway logic or UI prototypes to answer a concrete design question fast.
@@ -67,11 +67,11 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 
 ### Handoff
 
-- **handoff**: Compact state into a scratch temp doc and a self-contained chat prompt that reports gates without granting them.
+- **handoff**: Compact state into a self-contained chat prompt that reports gates without granting them.
 
 ### Utilities
 
 - **pushback**: Check a challenged claim with a falsifiable test before replying; stop on failure and leave preferences to the owner.
-- **improve-codebase-architecture**: Audit shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests; produce an HTML report and ranked JSON plan.
+- **improve-codebase-architecture**: Audit shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests; present a ranked plan in chat.
 - **to-questionnaire**: Turn a decision you cannot answer alone into a crisp discovery questionnaire for one recipient.
 - **wait-what**: Stop and re-pitch the last message in plain English using the repo glossary.

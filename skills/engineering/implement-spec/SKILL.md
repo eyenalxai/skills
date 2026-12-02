@@ -17,7 +17,7 @@ Read the mission document first. Both the **scope and spec gate** and the **tick
 ## Steps
 
 1. **Load the graph.** Read the spec, tickets, mission record, concurrency cap (default 10 unless Decisions overrides it), and PR model (stacked per-ticket PRs by default; one integration PR only if recorded in Decisions).
-2. **Optional shared exploration.** If several tickets touch unfamiliar areas, run one exploration subagent to write shared notes outside the repo (e.g., OS temp dir). One pass is cheaper than repeating the same search in every worker.
+2. **Optional shared exploration.** If several tickets touch unfamiliar areas, run one exploration subagent and carry its findings in the crew chief's context for the workers. One pass is cheaper than repeating the same search in every worker.
 3. **Claim the frontier.** Assign every ready ticket to yourself in the tracker before spawning workers so another session does not grab it. Release the claim if a worker fails before opening a PR.
 4. **Prepare stack bases.**
    - No blockers: branch from `main` (or the mission's named base commit).

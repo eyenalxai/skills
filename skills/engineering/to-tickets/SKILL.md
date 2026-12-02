@@ -19,7 +19,7 @@ Read the tracker doc and triage-label mapping first. If missing, ask the owner.
 
 ### 1. Gather context and surfaces
 
-Work from the conversation or fetch the named spec/issue. Explore the codebase if not already done to map affected modules, routes, schemas, commands, and prefactoring seams. Use `GLOSSARY.md` terms and respect ADRs.
+Work from the conversation or fetch the named spec/issue. Explore the codebase if not already done to map affected modules, routes, schemas, commands, and prefactoring seams. Use `GLOSSARY.md` terms and respect settled decisions.
 
 ### 2. Cut the slices
 

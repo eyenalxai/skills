@@ -9,8 +9,8 @@ the codebase.
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in.
 
 If either does not exist, **proceed silently**. The `/domain-modeling` skill
-(reached via `/grill-with-docs` and `/mission`) creates them lazily when terms
-or decisions actually get resolved.
+(reached via `/grill-with-docs` and `/mission`) updates `GLOSSARY.md` lazily when
+terms are resolved.
 
 ## File structure
 

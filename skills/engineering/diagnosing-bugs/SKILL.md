@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 Build a tight, red-capable feedback loop before theorizing. Guessing from code without a repro is the exact failure this skill prevents. Skip a phase only for an explicit reason.
 
-Read `GLOSSARY.md` (if present) and relevant ADRs when exploring the codebase.
+Read `GLOSSARY.md` (if present) and the issue when exploring the codebase.
 
 ## Redact every secret
 

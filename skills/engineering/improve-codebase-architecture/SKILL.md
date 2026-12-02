@@ -10,7 +10,7 @@ Read-only planning pass with four jobs: deepen shallow modules and shrink interf
 
 Never edit audited production source during this pass; `implement` performs code and test deletions after the gate.
 
-Load `codebase-design` before evaluating candidates and use its exact terms: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Read `GLOSSARY.md` and local ADRs first so domain terms stay consistent and settled decisions are not reopened.
+Load `codebase-design` before evaluating candidates and use its exact terms: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Read `GLOSSARY.md` and settled decisions in the tracker first so domain terms stay consistent and settled decisions are not reopened.
 
 ## Process
 
@@ -36,53 +36,17 @@ Reject any candidate lacking `file:line` evidence, a concrete failure mode, or a
 
 Rank every surviving candidate on impact, confidence, effort, risk, and dependencies using the scales in [MODEL-AUDIT.md](MODEL-AUDIT.md). Order by blocking edges first, then impact -> effort -> risk. Pick **one top recommendation** (expanded) and name the next two candidates. Never hand the owner an unranked menu.
 
-### 4. Write the outputs
+### 4. Present the plan in chat
 
-Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) and write two files with one shared run timestamp:
+Deliver the report directly in chat, in this order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Top recommendation and sequence.
 
-1. `<tmpdir>/architecture-review-<timestamp>.html`: owner report following [HTML-REPORT.md](HTML-REPORT.md), with sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Top recommendation/sequence.
-2. `<tmpdir>/architecture-review-<timestamp>.json`: compact candidate index for `mission`:
-
-```json
-{
-  "run": { "repo": "", "commit": "", "timestamp": "", "report": "" },
-  "coverage": [{ "area": "", "lifecycles": [], "invariants": [], "not_audited": [], "why": "" }],
-  "sequence": ["deepening-01"],
-  "candidates": [
-    {
-      "id": "deepening-01",
-      "kind": "deepening",
-      "title": "",
-      "strength": "strong",
-      "impact": "high",
-      "confidence": "high",
-      "effort": "M",
-      "risk": "LOW",
-      "evidence": ["path/file.ts:123"],
-      "interface_change": "",
-      "action": {
-        "files": ["path/file.ts"],
-        "steps": ["..."],
-        "tests_deleted": ["path/test.ts"],
-        "acceptance_test": "algorithmic logic: path/test.ts: sums the line items",
-        "unslop_check": "emil-unslop-code clean on diff",
-        "blocked_by": []
-      },
-      "anchor": "#deepening-01"
-    }
-  ]
-}
-```
-
-Field values: `kind` in `state | invariant | deepening | test`; `strength` in `strong | worth exploring | speculative`; `impact`/`confidence` in `high | med | low`; `effort` in `S | M | L`; `risk` in `LOW | MED | HIGH`. Every non-sweep candidate's `acceptance_test` names one of the three test categories; a `test` sweep asserts zero remaining out-of-policy tests.
-
-Open the HTML report (`xdg-open`, `open`, or `start`), share both absolute paths, and stop before proposing full code interfaces.
+Format each candidate with [MODEL-AUDIT.md](MODEL-AUDIT.md) (or [TEST-POLICY.md](TEST-POLICY.md) for a test sweep), and end with a compact ranked table: ID, kind, title, rank, blocked by, and acceptance test. Stop before proposing full code interfaces.
 
 ### 5. Compose with mission or standalone
 
 Ask whether this is a mission pass or standalone if not already stated:
 
-- **Mission**: feed the plan and JSON index into the mission grill; the gate approves the top candidate or sequence before creating the work item record. Change routes to `implement`; Feature/Fog routes through `to-spec` -> `to-tickets` -> `implement`/`implement-spec`.
-- **Standalone**: load `grilling` on the chosen candidate, run [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) when multiple credible interfaces or callers exist, and record new terms or lasting rejections via `domain-modeling`.
+- **Mission**: feed the plan into the mission grill; the gate approves the top candidate or sequence before creating the work item record. Change routes to `implement`; Feature/Fog routes through `to-spec` -> `to-tickets` -> `implement`/`implement-spec`.
+- **Standalone**: load `grilling` on the chosen candidate, run [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) when multiple credible interfaces or callers exist, and record new terms via `domain-modeling`.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

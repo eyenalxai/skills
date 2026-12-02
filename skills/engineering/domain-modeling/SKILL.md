@@ -1,27 +1,23 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain vocabulary. Use when discussing codebase terminology or writing or editing GLOSSARY.md.
 ---
 
 # Domain modeling
 
-Sharpen domain language as decisions land and record durable terms and architectural tradeoffs in `GLOSSARY.md` and `docs/adr/`. Reading the glossary is a habit any skill performs; this skill is for changing the model.
+Sharpen domain language as decisions land and record durable terms in `GLOSSARY.md`. Reading the glossary is a habit any skill performs; this skill is for updating it.
 
 ## Decide what to write
 
 ```text
-Is a term fuzzy or in conflict with GLOSSARY.md?
+Is a term fuzzy, overloaded, or in conflict with GLOSSARY.md?
 ├── Yes → Sharpen it and update GLOSSARY.md immediately (GLOSSARY-FORMAT.md).
-└── No  → Write nothing to GLOSSARY.md.
-
-Is a decision (1) hard to reverse, AND (2) surprising without context, AND (3) a real tradeoff among genuine alternatives?
-├── All 3 → Offer and write an ADR (ADR-FORMAT.md).
-└── Any missing → Skip the ADR; documenting obvious or reversible choices adds noise.
+└── No  → Write nothing.
 ```
 
-Create `GLOSSARY.md` and `docs/adr/` lazily when the first entry earns its place. If `GLOSSARY-MAP.md` exists at the root, follow it to the active context's `GLOSSARY.md` and `docs/adr/` (system-wide ADRs stay in root `docs/adr/`).
+Create `GLOSSARY.md` lazily when the first term earns its place. If `GLOSSARY-MAP.md` exists at the root, follow it to the active context's `GLOSSARY.md`.
 
-Write every glossary entry and ADR in neutral current state only: never quote the conversation, name who decided, or include history of how the decision was reached.
+Write every glossary entry in neutral current state only: never quote the conversation, name who decided, or include history of how the decision was reached.
 
 ## Active habits during design
 

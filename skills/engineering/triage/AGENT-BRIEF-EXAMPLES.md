@@ -42,38 +42,34 @@ appends "..." to indicate truncation.
 ## Agent Brief
 
 **Category:** enhancement
-**Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
+**Summary:** Add saved filter presets to `triage list`
 
 **Current behavior:**
-When a feature request is rejected, the issue is closed with a `wontfix` label
-and a comment. No persistent record of the decision or reasoning exists.
-Future similar requests require the owner to recall or search for the
-prior discussion.
+`triage list` accepts filters as flags. Repeating a common filter set means
+retyping every flag, and there is no way to share a filter set with another
+person.
 
 **Desired behavior:**
-Rejected feature requests are documented in `.out-of-scope/<concept>.md`
-files that capture the decision, reasoning, and links to all issues that
-requested the feature. Triage checks these files for matches.
+A `--preset <name>` flag applies a named filter set stored in the existing
+config file. `triage preset save <name>` writes the current filter flags to
+that config. Unknown preset names fail with the list of available presets.
 
 **Key interfaces:**
-- Markdown file format in `.out-of-scope/`: each file has a
-  `# Concept Name` heading, a `**Decision:**` line, a `**Reason:**` line,
-  and a `**Prior requests:**` list with issue links
-- The triage workflow reads all `.out-of-scope/*.md` files early
-  and matches incoming issues against them by concept similarity
+- `triage list --preset <name>`: applies the stored flags after explicit
+  flags, so explicit flags win
+- `triage preset save <name>`: stores the current flag set under the name,
+  replacing an existing preset with the same name
+- The config file's existing schema gains a `presets` object; no new file
 
 **Acceptance criteria:**
-- [ ] Closing a feature as wontfix creates or updates a file in `.out-of-scope/`
-- [ ] The file includes the decision, reasoning, and link to the closed issue
-- [ ] If a matching `.out-of-scope/` file exists, the new issue is
-      appended to its "Prior requests" list rather than creating a duplicate
-- [ ] During triage, existing `.out-of-scope/` files are checked and surfaced
-      when a new issue matches a prior rejection
+- [ ] `--preset <name>` applies every stored flag
+- [ ] Explicit flags override the matching stored flag
+- [ ] An unknown preset exits nonzero and lists available names
+- [ ] Saving an existing name replaces it without duplicating entries
 
 **Out of scope:**
-- Automated matching (a person confirms the match)
-- Reopening previously rejected features
-- Bug reports (only enhancement rejections go to `.out-of-scope/`)
+- Syncing presets between machines
+- Presets for commands other than `triage list`
 ```
 
 ## Agent brief: PR
