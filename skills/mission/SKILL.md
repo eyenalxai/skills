@@ -1,6 +1,6 @@
 ---
 name: mission
-description: Drive one piece of work from a request to reviewable pull requests. Classifies scope, runs research and grilling with Kit skills taking priority, enforces owner approval gates, keeps a durable mission document, and delivers reviewed PRs.
+description: Drive one piece of work from a request to reviewable pull requests. Classifies scope, runs research and grilling with the workflow skills taking priority, enforces owner approval gates, keeps a durable mission document, and delivers reviewed PRs.
 argument-hint: "<request> | continue | status | handoff | done"
 disable-model-invocation: true
 ---
@@ -11,7 +11,7 @@ Single entry point for a piece of work: from raw request through research, grill
 
 Every skill named here is a file to load with the Skill tool before producing its output; summaries here are orientation only. If a skill fails to load, stop and name it. Never simulate its output.
 
-**Kit skills take priority.** Whenever a Kit skill (`swarm`, `api-design`, `simplify`, `first-principles`, `decisions`, `catch-up`, `pr-brief`, `effect`) overlaps a mission phase, load it and follow its rules.
+**Workflow skills take priority.** Whenever a workflow skill (`swarm`, `api-design`, `simplify`, `first-principles`, `decisions`, `catch-up`, `pr-brief`, `effect`) overlaps a mission phase, load it and follow its rules.
 
 ## Commands
 

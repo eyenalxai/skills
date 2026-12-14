@@ -1,13 +1,13 @@
 ---
 name: grilling
-description: Build a verified fact base and walk the owner through the open design tree until shared understanding is confirmed, using Kit's decisions skill for every question.
+description: Build a verified fact base and walk the owner through the open design tree until shared understanding is confirmed, using the decisions skill for every question.
 ---
 
 # Grilling
 
 Interview the owner until you share the same understanding. Model the problem as a **design tree**: every settled decision unlocks the dependent decisions below it.
 
-Load `decisions` with the Skill tool before asking the first question. Kit's `decisions` skill owns how every question is paced and formatted.
+Load `decisions` with the Skill tool before asking the first question. `decisions` owns how every question is paced and formatted.
 
 ## 1. Build the fact base before question 1
 
@@ -35,7 +35,7 @@ Present the frontier **strictly one decision per message**, following `decisions
 - **Never ask for a findable fact.** Look it up and fold it into the decision context.
 - **Never relabel an owner decision as engineering.** If the owner decided it, record it as settled. Label only your own defaults `engineering` so owner decisions stay visible at the gate.
 - **Handle "I don't care" honestly.** Record `owner: no preference` and state the safe default with its reason. Permission to pick is not an owner mandate.
-- **Delegate to Kit domain skills when relevant.** Load `api-design` when settling a module or API interface; load `first-principles` when a claimed tool, API, or library limitation blocks a branch.
+- **Delegate to workflow skills when relevant.** Load `api-design` when settling a module or API interface; load `first-principles` when a claimed tool, API, or library limitation blocks a branch.
 
 ## 4. Finish
 

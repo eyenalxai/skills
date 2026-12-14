@@ -11,7 +11,7 @@ metadata:
 
 # PR
 
-Write a crisp, high-signal PR body that lets the owner review and decide the merge fast. `pr` authors the GitHub/GitLab PR body; Kit's `pr-brief` handles the chat walkthrough.
+Write a crisp, high-signal PR body that lets the owner review and decide the merge fast. `pr` authors the GitHub/GitLab PR body; `pr-brief` handles the chat walkthrough.
 
 ## Check the authorizing gate first
 

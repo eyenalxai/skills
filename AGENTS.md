@@ -1,6 +1,6 @@
 # Skills
 
-A personal skill set for the mission flow, merged with Kit Langton's global skills (which take priority wherever they overlap).
+A personal skill set for the mission flow, including the workflow skills it builds on (which take priority wherever they overlap).
 
 ## Rules
 
@@ -8,7 +8,7 @@ A personal skill set for the mission flow, merged with Kit Langton's global skil
 - Before writing or editing any skill, load `emil-writing-skills` and `emil-unslop-writing` with the Skill tool. Every line must change what the agent does.
 - No em-dashes anywhere in skills, docs, or artifacts.
 - Never write ADRs, project docs, or glossary files during skill runs. Findings files written by `research` or `swarm` must carry the "Do not use as source of truth" warning at the top.
-- Kit skills (`swarm`, `api-design`, `simplify`, `first-principles`, `decisions`, `catch-up`, `pr-brief`, `effect`) take priority wherever they overlap a mission phase.
+- The workflow skills (`swarm`, `api-design`, `simplify`, `first-principles`, `decisions`, `catch-up`, `pr-brief`, `effect`) take priority wherever they overlap a mission phase.
 - Handoff prompts are delivered in chat only. Never put a delivered prompt in an issue, PR, commit, repo file, or mission document. A prompt shape in a skill is a template, not a delivered prompt.
 - A decision gate is approved only by the owner's words in the current conversation; the PR gate is approved by merge. Never record an ungiven approval. A handoff prompt reports a gate, never grants it.
 - Do not create or update the mission record before the first gate, except for a wayfinder map on the fog path. The mission document is the work item issue itself (bug/change issue, spec, or map), never a separate `Mission:` issue.
@@ -21,7 +21,7 @@ A personal skill set for the mission flow, merged with Kit Langton's global skil
 
 ## Scope
 
-This fork keeps the 22 mission-flow skills and utilities listed in `README.md`. Kit's 8 skills live as external global installs in `~/.agents/skills/` and are referenced directly rather than vendored here.
+This fork keeps the mission-flow skills, utilities, and workflow skills listed in `README.md`, all flat under `skills/<name>/`.
 
 ## Agent skills
 
