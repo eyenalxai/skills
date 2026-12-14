@@ -17,8 +17,8 @@ Do not hand-roll a `Map` + timestamp + prune-loop cache in Effect code. `effect/
 
 - A cache stores the lookup's `Exit`, and the default `timeToLive` is infinite: without one, a failed lookup keeps failing for that key until it is invalidated, refreshed, or evicted. Give every cache a `timeToLive`, exit-aware when the lookup can fail.
 - `Cache.make({ capacity, lookup, timeToLive })` caches per-key lookups with one fixed TTL for all entries.
-- `Cache.makeWith(lookup, { capacity, timeToLive(exit, key) })` computes TTL per entry from the lookup's `Exit` — the tool for "cache successes, not failures".
-- Concurrent `Cache.get` calls for the same missing key share one pending lookup — dedupe is built in; do not add your own in-flight tracking.
+- `Cache.makeWith(lookup, { capacity, timeToLive(exit, key) })` computes TTL per entry from the lookup's `Exit`, the tool for "cache successes, not failures".
+- Concurrent `Cache.get` calls for the same missing key share one pending lookup; dedupe is built in; do not add your own in-flight tracking.
 - `capacity` is required; a finite capacity bounds the cache (`Infinity` disables eviction), so stop writing manual prune/evict loops.
 - Return a zero TTL (`0` or `"0 millis"`) from `timeToLive` to avoid caching an entry (failures, degraded fallbacks) without failing the caller.
 - `Cache.invalidate(cache, key)` / `Cache.refresh(cache, key)` handle explicit staleness; `Cache.has` checks without triggering a lookup.

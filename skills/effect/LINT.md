@@ -4,8 +4,8 @@ Oxlint rules for TypeScript and Effect v4: the vendored anti-slop rules (provena
 
 ## Presets
 
-- `recommended-ts.json` — plain TypeScript: high-signal, framework-agnostic `anti-slop` rules only.
-- `recommended.json` — Effect v4: extends `recommended-ts.json` and adds `anti-slop/require-safety-comment-for-type-assertion`, `anti-slop-effect`, and `kit-effect`.
+- `recommended-ts.json`: plain TypeScript, high-signal framework-agnostic `anti-slop` rules only.
+- `recommended.json`: Effect v4 extends `recommended-ts.json` and adds `anti-slop/require-safety-comment-for-type-assertion`, `anti-slop-effect`, and `kit-effect`.
 
 ## Sync A Copy
 
@@ -29,7 +29,7 @@ The full copy holds every pack file except `sync.ts`; `--ts-only` omits `kit-eff
 
 ## Rule Bar
 
-`recommended-ts.json` and `recommended.json` are the approved-rule lists. Add a rule only when it carries a clear correctness or boundary signal — no style, naming, formatting, micro-optimization, or fragile name-heuristic rules.
+`recommended-ts.json` and `recommended.json` are the approved-rule lists. Add a rule only when it carries a clear correctness or boundary signal, and no style, naming, formatting, micro-optimization, or fragile name-heuristic rules.
 
 ## Rules That Differ From Upstream Effect Docs
 

@@ -75,7 +75,7 @@ layer(Notifier.testLayer)("Notifier", (it) => {
 ## Synchronization Instead Of Sleeps
 
 - Use `Latch` for valueless "this happened" signals: readiness, settlement/idle, startup and test gates.
-- Use `Deferred<A, E>` when waiters need the result itself — a value or a failure — delivered exactly once.
+- Use `Deferred<A, E>` when waiters need the result itself, a value or a failure, delivered exactly once.
 - Use `Queue` for handing test-controlled work or observed events across fibers.
 - Use `Ref` for shared test observation state.
 - Use explicit test hooks when the production boundary can expose a deterministic synchronization point.

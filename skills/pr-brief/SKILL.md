@@ -40,7 +40,7 @@ Before writing the brief, check that the commit list holds only this PR's work. 
 
 <mermaid: a sequence diagram of before -> after only when behaviour changes over time (sync, gestures, animation). Before and after as two short diagrams, or one diagram with the broken step marked ✗.>
 
-**Confidence:** high / medium / low — one line on why (review depth, live check, or what gives confidence; skip generic "tests pass" boilerplate).
+**Confidence:** high / medium / low, one line on why (review depth, live check, or what gives confidence; skip generic "tests pass" boilerplate).
 
 **Risk:** blast radius in one line, plus what isn't verified.
 ```
