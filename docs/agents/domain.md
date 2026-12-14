@@ -8,9 +8,7 @@ the codebase.
 - **`GLOSSARY.md`** at the repo root.
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in.
 
-If either does not exist, **proceed silently**. The `/domain-modeling` skill
-(reached via `/grill-with-docs` and `/mission`) creates them lazily when terms
-or decisions actually get resolved.
+If either does not exist, **proceed silently**.
 
 ## File structure
 
@@ -32,7 +30,7 @@ a hypothesis, a test name), use the term as defined in `GLOSSARY.md`.
 
 If the concept you need isn't in the glossary yet, that's a signal: either
 you're inventing language the project doesn't use (reconsider) or there's a real
-gap (note it for `/domain-modeling`).
+gap (note the gap explicitly in your output).
 
 ## Flag ADR conflicts
 

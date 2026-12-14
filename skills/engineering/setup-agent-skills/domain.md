@@ -8,7 +8,7 @@ How the skills consume this repo's domain documentation when exploring the codeb
 - **`GLOSSARY-MAP.md`** at the repo root when it exists. It points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
 - **`docs/adr/`**: read the ADRs that touch the area you are about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
 
-If any of these files does not exist, proceed silently. Do not flag the absence or suggest creating them upfront. The `domain-modeling` skill (reached through `grill-with-docs` and `mission`) creates them lazily when terms or decisions are resolved.
+If any of these files does not exist, proceed silently. Do not flag the absence or suggest creating them upfront.
 
 ## File structure
 
@@ -42,7 +42,7 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
 
 When output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term defined in `GLOSSARY.md`. Do not drift to synonyms the glossary avoids. Why: one term per concept keeps issues, specs, and tests aligned.
 
-If the concept is not in the glossary yet, that is a signal: either it is invented language the project does not use (reconsider), or there is a real gap (note it for `domain-modeling`).
+If the concept is not in the glossary yet, that is a signal: either it is invented language the project does not use (reconsider), or there is a real gap (note the gap explicitly in your output).
 
 ## Flag ADR conflicts
 
