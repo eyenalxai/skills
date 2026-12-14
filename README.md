@@ -1,8 +1,8 @@
 # Skills
 
-Personal agent skills for one guided flow: from a request through research, grilling, specs, tickets, implementation, and review to reviewable pull requests. Includes Kit Langton's skills, vendored here and taking priority wherever they overlap the mission flow.
+Personal agent skills for one guided flow: from a request through research, grilling, specs, tickets, implementation, and review to reviewable pull requests. Includes the workflow skills it builds on, vendored here and taking priority wherever they overlap the mission flow.
 
-This fork keeps the mission flow, its direct dependencies, Kit's skills, and a small set of utilities. No plugin, no release tooling, and no upstream contribution scaffolding. All skills live flat under `skills/<name>/`.
+This fork keeps the mission flow, its direct dependencies, the workflow skills, and a small set of utilities. No plugin, no release tooling, and no upstream contribution scaffolding. All skills live flat under `skills/<name>/`.
 
 ## Install
 
@@ -12,9 +12,9 @@ Universal agent only:
 bunx --bun skills add eyenalxai/skills -g -s '*' -a universal -y
 ```
 
-## Kit skills (vendored, take priority)
+## Workflow skills (vendored, take priority)
 
-Sourced from `https://skills.kitlangton.com/` and kept in `skills/` like every other skill:
+Kept in `skills/` like every other skill:
 
 - **swarm**: Multi-stage parallel research fan-out and lossless strong-pass synthesis (used by `research`; all findings files must open with "Do not use as source of truth").
 - **decisions**: Strictly one decision per message in plain Markdown, pick-first (used by `grilling`, gates, and `router`).
@@ -76,7 +76,7 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 - **triage**: Verify incoming issues and external PRs and write agent-ready briefs.
 - **codebase-design**: Deep-module vocabulary and parallel `DESIGN-IT-TWICE.md` interface comparisons, paired with `api-design`.
 
-### Kit
+### Workflow
 
 - **swarm**: Multi-stage parallel research fan-out with a lossless strong-pass synthesis; every findings file opens with "Do not use as source of truth".
 - **decisions**: Strictly one decision per message in plain Markdown, pick-first, used by `grilling`, gates, and `router`.

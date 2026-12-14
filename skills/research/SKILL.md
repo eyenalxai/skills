@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against pinned source code and primary docs using Kit's swarm pipeline, and capture cited findings marked not source of truth.
+description: Investigate a question against pinned source code and primary docs using the swarm pipeline, and capture cited findings marked not source of truth.
 ---
 
 # Research
