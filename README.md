@@ -1,8 +1,8 @@
 # Skills
 
-Personal agent skills for one guided flow: from a request through research, grilling, specs, tickets, implementation, and review to reviewable pull requests. Designed to pair with Kit Langton's global skills, which take priority wherever they overlap.
+Personal agent skills for one guided flow: from a request through research, grilling, specs, tickets, implementation, and review to reviewable pull requests. Includes Kit Langton's skills, vendored here and taking priority wherever they overlap the mission flow.
 
-This fork keeps the mission flow, its direct dependencies, and a small set of utilities. No plugin, no release tooling, and no upstream contribution scaffolding.
+This fork keeps the mission flow, its direct dependencies, Kit's skills, and a small set of utilities. No plugin, no release tooling, and no upstream contribution scaffolding. All skills live flat under `skills/<name>/`.
 
 ## Install
 
@@ -12,9 +12,9 @@ Universal agent only:
 bunx --bun skills add eyenalxai/skills -g -s '*' -a universal -y
 ```
 
-## External global dependencies (Kit skills, take priority)
+## Kit skills (vendored, take priority)
 
-Install from `https://skills.kitlangton.com/` into `~/.agents/skills/`:
+Sourced from `https://skills.kitlangton.com/` and kept in `skills/` like every other skill:
 
 - **swarm**: Multi-stage parallel research fan-out and lossless strong-pass synthesis (used by `research`; all findings files must open with "Do not use as source of truth").
 - **decisions**: Strictly one decision per message in plain Markdown, pick-first (used by `grilling`, gates, and `router`).
@@ -75,6 +75,17 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 - **diagnosing-bugs**: Tight repro loop, minimization, ranked hypotheses, targeted instrumentation, and gated regression fix.
 - **triage**: Verify incoming issues and external PRs and write agent-ready briefs.
 - **codebase-design**: Deep-module vocabulary and parallel `DESIGN-IT-TWICE.md` interface comparisons, paired with `api-design`.
+
+### Kit
+
+- **swarm**: Multi-stage parallel research fan-out with a lossless strong-pass synthesis; every findings file opens with "Do not use as source of truth".
+- **decisions**: Strictly one decision per message in plain Markdown, pick-first, used by `grilling`, gates, and `router`.
+- **catch-up**: Short plain-English status summaries for `/mission status`, `router`, and `handoff`.
+- **api-design**: Six lenses for API and module boundary design and auditing.
+- **simplify**: Behavior-preserving deletion of unnecessary concepts, state, and indirection.
+- **first-principles**: Breaking through claimed tool, API, or library limitations.
+- **pr-brief**: One-screen PR walkthrough with verdict, size bar, change map, confidence, and risk.
+- **effect**: Production Effect v4 TypeScript guide.
 
 ### Handoff
 

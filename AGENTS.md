@@ -21,7 +21,7 @@ A personal skill set for the mission flow, merged with Kit Langton's global skil
 
 ## Scope
 
-This fork keeps the 22 mission-flow skills and utilities listed in `README.md`. Kit's 8 skills live as external global installs in `~/.agents/skills/` and are referenced directly rather than vendored here.
+This fork keeps the mission-flow skills, utilities, and vendored Kit skills listed in `README.md`, all flat under `skills/<name>/`.
 
 ## Agent skills
 
