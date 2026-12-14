@@ -1,8 +1,8 @@
 # Skills
 
-Personal agent skill for configuring a repo for agent skills.
+Personal agent skills for one guided flow: from a request through research, grilling, specs, tickets, implementation, and review to reviewable pull requests. Designed to pair with Kit Langton's global skills, which take priority wherever they overlap.
 
-This fork contains one skill: `setup-agent-skills`. No plugin, no release tooling, no upstream contribution scaffolding.
+This fork keeps the mission flow, its direct dependencies, and a small set of utilities. No plugin, no release tooling, and no upstream contribution scaffolding.
 
 ## Install
 
@@ -12,12 +12,77 @@ Universal agent only:
 bunx --bun skills add eyenalxai/skills -g -s '*' -a universal -y
 ```
 
+## External global dependencies (Kit skills, take priority)
+
+Install from `https://skills.kitlangton.com/` into `~/.agents/skills/`:
+
+- **swarm**: Multi-stage parallel research fan-out and lossless strong-pass synthesis (used by `research`; all findings files must open with "Do not use as source of truth").
+- **decisions**: Strictly one decision per message in plain Markdown, pick-first (used by `grilling`, gates, and `router`).
+- **api-design**: Six lenses for API and module boundary design and auditing (loaded by `improve-codebase-architecture`, `to-spec`, `implement`, `tdd`, `codebase-design`).
+- **simplify**: Behavior-preserving deletion of unnecessary concepts, state, and indirection (used during build and review when warranted).
+- **first-principles**: Breaking through claimed tool, API, or library limitations (loaded from `diagnosing-bugs`, `research`, `grilling`).
+- **catch-up**: Short plain-English status summaries (used by `/mission status`, `router`, and `handoff`).
+- **pr-brief**: One-screen PR walkthrough with verdict, size bar, Mermaid change map, confidence, and risk (used for PR handback after `pr`).
+- **effect**: Production Effect v4 TypeScript guide (loaded when touching Effect code).
+
 ## Entry point
 
-Run `/setup-agent-skills` once per repo. It records the issue tracker and domain docs layout under `docs/agents/`, and adds an `## Agent skills` block to `AGENTS.md`.
+Run `/setup-agent-skills` once per repo before the first mission. It records the issue tracker and triage labels under `docs/agents/`, and adds an `## Agent skills` block to `AGENTS.md`.
+
+```text
+/mission <request>
+```
+
+A mission:
+
+- classifies scope with a decision tree (Bug, Fog, Feature, Change, Trivial);
+- grounds facts with `research` (`swarm`) before asking questions;
+- runs the grill with `grilling` and `decisions` (one decision per message);
+- gates scope, spec, fog decisions, tickets, and PRs on your approval;
+- runs ready frontiers up to a cap of 10 tickets, stacking dependent tickets by blocking edge;
+- builds a 1-ticket frontier with `implement` and a multi-ticket frontier with `implement-spec` (one subagent worker per ticket where checkouts can be isolated), handing off only when work travels or context fills up;
+- keeps one work item record and reference index updated only at boundaries, in neutral current-state language with no history;
+- ends at one PR per ticket, shaped by `pr`, presented with `pr-brief`, and merged bottom-up for stacks.
+
+Commands: `/mission continue`, `/mission status`, `/mission handoff`, `/mission done`.
+
+Handoff prompts are delivered in chat only and never pasted into durable records.
 
 ## Skills
 
 ### Setup
 
-- **setup-agent-skills**: Configure a repo's issue tracker and domain doc layout once per repo.
+- **setup-agent-skills**: Configure a repo's issue tracker and triage labels once before the first mission.
+
+### Mission
+
+- **mission**: Drive work from request to reviewable PRs with scope classification, research, grilling, gates, frontier planning, references, and handoffs.
+- **router**: Pick the right skill or check live tracker/PR state and return the single next step.
+
+### Flow
+
+- **grilling**: Build the fact base and walk the design tree one decision per message via `decisions` until shared understanding is confirmed.
+- **wayfinder**: Chart foggy work as one map issue with child decision tickets, resolving them until the path to the destination is clear.
+- **research**: Investigate questions against pinned source code and primary docs using `swarm`, writing findings marked not source of truth.
+- **prototype**: Build throwaway logic or UI prototypes to answer a concrete design question fast.
+- **to-spec**: Synthesize settled decisions into a spec draft without re-interviewing, published after the scope and spec gate.
+- **to-tickets**: Cut an approved spec into vertical tracer-bullet tickets with surface ownership and blocking edges.
+- **implement**: Canonical single-ticket worker contract: build one approved ticket with `tdd` at agreed seams, run `simplify` when warranted, run `code-review`, shape the PR with `pr`, and hand back via `pr-brief`.
+- **implement-spec**: Crew chief for frontiers of 2+ tickets: isolated subagent workers following `implement`, stacked by edge, per-PR review, bottom-up `pr-brief` handback.
+- **tdd**: Strict vertical-slice red-green loop run at approved seams.
+- **code-review**: Two-axis review (Standards and Spec) in parallel subagents reported side by side.
+- **pr**: Shape the pull request body with gate status, visual summary, before/after evidence, unlock, and merge danger, handing back via `pr-brief`.
+- **diagnosing-bugs**: Tight repro loop, minimization, ranked hypotheses, targeted instrumentation, and gated regression fix.
+- **triage**: Verify incoming issues and external PRs and write agent-ready briefs.
+- **codebase-design**: Deep-module vocabulary and parallel `DESIGN-IT-TWICE.md` interface comparisons, paired with `api-design`.
+
+### Handoff
+
+- **handoff**: Compact state into a scratch temp doc and a self-contained chat prompt that reports gates without granting them.
+
+### Utilities
+
+- **pushback**: Check a challenged claim with a falsifiable test before replying; stop on failure and leave preferences to the owner.
+- **improve-codebase-architecture**: Audit shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests with `api-design` and `simplify`; produce an HTML report and ranked JSON plan marked not source of truth.
+- **to-questionnaire**: Turn a decision you cannot answer alone into a crisp discovery questionnaire for one recipient.
+- **wait-what**: Stop and re-pitch the last message in plain English.

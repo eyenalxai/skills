@@ -17,12 +17,18 @@ The link is per clone, so every worktree of this repository shares it. When
 
 ## Conventions
 
+- **One record per mission**: the work item issue is the mission document. Create
+  or claim it after the first gate; a wayfinder map is created when the fog path
+  starts and becomes the record. Never a separate `Mission:` issue. Update it
+  at the gate, at a handoff, on a scope change, or when a false record would
+  mislead, not after each decision. Why: a second issue duplicates the work, and
+  per-decision updates bury the current state.
 - **Neutral language**: never reproduce the user's words, mention the user, or
   name who decided in an issue, a comment, or a PR. State the decision in
   neutral, general language. Why: a quote or a name turns one message into
   durable text the next session can read as authority.
-- **Current state only**: no prior attempts, prior sessions, prior issues,
-  or earlier versions in the record. Why: history invites the next
+- **Current state only**: no prior attempts, prior sessions, prior issues, prior
+  missions, or earlier versions in the record. Why: history invites the next
   session to reopen a settled decision.
 - **Create**: `rata issue create --title "..." --body-file - --assignee me`.
 - **Read**: `rata issue show <ref> --comments --json`.
@@ -39,6 +45,11 @@ The link is per clone, so every worktree of this repository shares it. When
 An issue reference accepts an identifier (`SKILL-42`), a UUID, or a
 `linear.app` issue URL. List commands return one page; continue with
 `--after <pageInfo.endCursor>` while `pageInfo.hasNextPage` is true.
+
+## Pull requests as a triage surface
+
+**PRs as a request surface: no.** _(Set to `yes` if this repo treats external
+PRs as feature requests; `/triage` reads this flag.)_
 
 ## Pull requests
 
@@ -89,11 +100,26 @@ delegated child returns the PR URL, head SHA, and check state to its parent.
 ## When a skill says "publish to the issue tracker"
 
 Create a Linear issue with `rata issue create`, set its priority, and assign it
-to the owner (`--assignee me`).
+to the owner (`--assignee me`). A spec is an issue; its tickets are its child
+issues.
 
 ## When a skill says "fetch the relevant ticket"
 
 Run `rata issue show <ref> --comments`.
+
+## Specs and tickets
+
+A **spec** is an issue that holds a spec. Its tickets are its **child issues**.
+
+- **Publish a spec**: `rata issue create --title "<title>" --body-file -`.
+- **Publish the tickets**: `/to-tickets` creates each ticket as a child issue:
+  `rata issue create --title "..." --parent <spec-ref> --label ready-for-agent --body-file -`.
+  Wire blocking edges with `rata issue link <ticket-ref> --blocked-by <blocker-ref>`.
+- **Implement the spec**: `/implement-spec` reads the whole set with
+  `rata issue list --parent <spec-ref> --limit 250 --json`, paging with
+  `--after` while `pageInfo.hasNextPage` is true.
+- **Close the spec**: when every ticket is Done, close it with
+  `rata issue close <spec-ref>` and a comment that points at the result.
 
 ## Priorities
 
@@ -103,3 +129,19 @@ Every issue carries a priority:
 - `high`: blocks other work.
 - `medium`: the fallback when no other value applies.
 - `low`: nice-to-have.
+
+## Wayfinding operations
+
+Used by `/wayfinder`. The **map** is a single issue labelled `wayfinder:map`,
+with **child** issues as tickets. Team SKILL carries the `wayfinder:*` labels.
+
+- **Map**: `rata issue create --title "..." --label wayfinder:map --body-file -`.
+- **Child ticket**: `rata issue create --title "..." --parent <map-ref> --label wayfinder:<type> --body-file -`.
+  Types: `wayfinder:research`, `wayfinder:prototype`, `wayfinder:grilling`,
+  `wayfinder:task`.
+- **Blocking**: `rata issue link <child-ref> --blocked-by <blocker-ref>`, or the
+  inverse with `--blocks`.
+- **Frontier query**: `rata issue list --parent <map-ref> --unblocked --unassigned --json`.
+- **Claim**: `rata issue assign --assignee me <ref>`, the session's first write.
+- **Resolve**: comment, close, then append a context pointer to the map's
+  Decisions-so-far with `rata issue update <map-ref> --body-file -`.
