@@ -42,12 +42,12 @@ When PRs are in scope, include only *external* PRs (per tracker config) during d
 
 ## Triage a specific issue or PR
 
-1. **Gather context and check the codebase.** Read the full issue/PR body, comments, labels, prior triage notes (so resolved questions are not re-asked), and diff (for PRs). Explore using `GLOSSARY.md` and local ADRs, and run two checks:
-   - **Redundancy:** search by domain concept (not reporter phrasing) to see if the behavior already exists.
+1. **Gather context and check the codebase.** Read the full issue/PR body, comments, labels, prior triage notes (so resolved questions are not re-asked), and diff (for PRs). Explore the codebase and run two checks:
+   - **Redundancy:** search by concept (not reporter phrasing) to see if the behavior already exists.
    - **Prior rejection:** check `.out-of-scope/*.md` for matching rejected requests.
 2. **Recommend and wait.** Give your category/state recommendation with a brief codebase summary (including whether it already exists) and wait for direction.
 3. **Verify the claim.** Before grilling, reproduce a bug from the reported steps, or check out a PR and run relevant tests/commands. Report `confirmed` (with code path), `failed`, or `insufficient detail` (strong `needs-info` signal). An unverified brief sends implementation after the wrong bug.
-4. **Grill if needed.** Load `grilling` and `domain-modeling` and sharpen until ready, updating `GLOSSARY.md` and ADRs inline.
+4. **Grill if needed.** Load `grilling` and `decisions` and sharpen until ready.
 5. **Apply the outcome:**
    - `ready-for-agent`: post agent brief per [AGENT-BRIEF.md](AGENT-BRIEF.md).
    - `ready-for-human`: same brief shape, naming why it cannot be delegated.

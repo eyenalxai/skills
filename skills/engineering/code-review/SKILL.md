@@ -1,13 +1,13 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs the reviews as parallel sub-agents when both sources exist and reports them side by side. Use when the owner wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs the reviews as parallel sub-agents when both sources exist and reports them side by side."
 ---
 
 # Code review
 
 Two-axis review of `HEAD` against a fixed point, run in two parallel subagents so neither axis biases the other:
 
-- **Standards**: conforms to documented repo standards plus the Fowler smell baseline.
+- **Standards**: conforms to repo coding standards, `api-design` principles where relevant, and the Fowler smell baseline.
 - **Spec**: implements the originating issue, ticket, or spec without gaps or scope creep.
 
 The configured issue tracker must be available; if missing, ask the owner.
@@ -28,14 +28,14 @@ Confirm `git rev-parse <fixed-point>` succeeds and `git diff <fixed-point>...HEA
 
 1. Issue ref in commit messages (`#123`, `Closes #45`, `!67`), fetched via the tracker doc.
 2. Path passed as an argument.
-3. Matching spec file under `docs/`, `specs/`, or `.scratch/`.
+3. Matching spec file under `specs/` or `.scratch/`.
 4. Mission document (for Change or Bug: problem, constraints, rule changes, file scope).
 5. Ticket body and acceptance criteria (for a Feature ticket; parent spec is context).
 6. If none exists, ask the owner. If they confirm there is no spec, skip the Spec subagent and report `no spec available`.
 
 ### 3. Locate standards sources and attach the smell baseline
 
-Find every repo file documenting coding conventions (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, etc.).
+Find every repo file documenting coding conventions (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, etc.). When the diff changes module or API interfaces, also apply `api-design` lenses.
 
 For a **skill change**, standards sources are `AGENTS.md`, `emil-writing-skills`, `emil-unslop-writing`, and sibling skills for terminology consistency. A skill that lists bare rules without reasoning or leaves filler lines that do not steer behavior is a Standards finding.
 
@@ -63,10 +63,12 @@ Spawn both subagents together and wait for their reports:
 - **Spec subagent prompt**: diff command, commit list, spec path or contents, and brief:
   > Report: (a) missing or partial spec requirements; (b) unasked behavior (scope creep); (c) requirements implemented incorrectly. Cite the spec line and diff `file:line` for each finding. Neutral language, no history, under 400 words.
 
-### 5. Aggregate
+### 5. Aggregate and route fixes
 
 Present `## Standards` and `## Spec` side by side, verbatim or lightly cleaned. Never merge or cross-rank findings across axes; a change can pass one and fail the other, and merging hides that.
 
 End with a one-line summary: total findings per axis and the worst issue within each axis (never pick one winner across axes).
+
+Route structural simplification findings (dead wrappers, speculative generality, duplicate state) to `simplify` when fixing them. When presenting the reviewed PR to the owner, load `pr-brief`.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

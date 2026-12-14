@@ -39,7 +39,7 @@ Uses Tailwind and Mermaid from CDNs (requires network when opened). Mix Mermaid 
 
 ## Sections (in exact order)
 
-1. **Header**: repo name, date, and compact visual legend (solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module, rounded box = state, dashed edge = unknown transition). Skip introductory prose.
+1. **Header**: repo name, date, a visible warning banner (`Do not use as source of truth. Exploratory findings only; verify against current code.`), and compact visual legend (solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module, rounded box = state, dashed edge = unknown transition). Skip introductory prose.
 2. **Coverage**: completeness table (area, lifecycles audited, invariants audited, not audited, why), followed by the test inventory summary (category, count, files, keep/delete, plus non-functional checks noted out of scope).
 3. **State machines**: one `<article id="state-NN">` card per lifecycle:
    - Title + badges (`Strong` emerald, `Worth exploring` amber, `Speculative` slate; plus `implicit` or `partly explicit`).
@@ -50,7 +50,7 @@ Uses Tailwind and Mermaid from CDNs (requires network when opened). Mix Mermaid 
 5. **Test suite**: if no deletions, write one line (`No tests outside the policy.`). Otherwise render one `<article id="test-01">` sweep card when deletions cross modules or have no carrying candidate: title, badges (`test`), evidence, before/after counts (`120 -> 40`), one-sentence Problem and Solution, Plan block with deletions grouped by module + replacements, and short Wins bullets.
 6. **Deepening candidates**: one `<article id="deepening-NN">` card per candidate:
    - Title + strength badge + dependency category tag (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
-   - `file:line` evidence (`font-mono text-sm`), side-by-side before/after diagram, one-sentence Problem, one-sentence Solution, one-line Interface change, one-line Deletion test, Plan block, Wins bullets (<=6 words each), and amber ADR callout if applicable.
+   - `file:line` evidence (`font-mono text-sm`), side-by-side before/after diagram, one-sentence Problem, one-sentence Solution, one-line Interface change, one-line Deletion test, Plan block, and Wins bullets (<=6 words each).
    - Zero explanatory paragraphs: if a diagram needs a paragraph, redraw the diagram.
 7. **Top recommendation**: one larger card naming the #1 verdict and why, full execution sequence (#1 expanded, #2 and #3 named, blockers noted), anchor link matching card `id`, and a before/after interface sketch (entry points, invariants, ordering, error modes, internals hidden behind the seam).
 
@@ -73,4 +73,4 @@ Compact bordered block under each finding carrying the [candidate format](MODEL-
 - **Palette**: emerald accent, red for leakage/`none`, amber for warnings/`Worth exploring`. No extra hues.
 - **Diagrams**: ~320px height so before/after sit side by side without scrolling; `text-xs uppercase tracking-wider` schematic labels.
 - **Exact vocabulary**: use only `module`, `interface`, `implementation`, `depth`, `deep`, `shallow`, `seam`, `adapter`, `leverage`, `locality` (plus model terms `state`, `state machine`, `lifecycle`, `transition`, `invariant`, and test terms `test suite`, `test sweep`, `algorithmic logic`, `boundary IO`, `integration flow`). Never substitute `component`, `service`, `unit`, `API`, or `boundary`.
-- **Specificity**: name the actual module and glossary gain in every sentence (`locality: bugs concentrate in OrderIntake`, never "easier to maintain"). Delete any sentence that would survive find-and-replace on the repo name.
+- **Specificity**: name the actual module and structural gain in every sentence (`locality: bugs concentrate in OrderIntake`, never "easier to maintain"). Delete any sentence that would survive find-and-replace on the repo name.

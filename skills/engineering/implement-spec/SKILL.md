@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: "Implement a frontier of two or more tickets as a stack of per-ticket PRs, or one integration PR when the owner asks."
+description: "Crew chief for a frontier of two or more tickets: isolated workers following implement, stacked per-ticket PRs, code-review, and bottom-up pr-brief handback."
 disable-model-invocation: true
 ---
 
@@ -19,22 +19,22 @@ Read the mission document first. Both the **scope and spec gate** and the **tick
 1. **Load the graph.** Read the spec, tickets, mission record, concurrency cap (default 10 unless Decisions overrides it), and PR model (stacked per-ticket PRs by default; one integration PR only if recorded in Decisions).
 2. **Optional shared exploration.** If several tickets touch unfamiliar areas, run one exploration subagent to write shared notes outside the repo (e.g., OS temp dir). One pass is cheaper than repeating the same search in every worker.
 3. **Claim the frontier.** Assign every ready ticket to yourself in the tracker before spawning workers so another session does not grab it. Release the claim if a worker fails before opening a PR.
-4. **Prepare stack bases.**
+4. **Prepare stack bases** using the stacking rule in `implement`:
    - No blockers: branch from `main` (or the mission's named base commit).
    - One unmerged blocker: branch from the blocker's branch once that branch exposes the needed interface (you do not need to wait for the blocker's PR to merge).
    - Multiple blockers: wait until all but one merge, then branch from the last.
    - Integration-PR mode: create the integration branch and branch every worker from it.
-5. **Spawn one worker per frontier ticket** (up to the cap), each in its own worktree/checkout. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch; never copy-paste specs that can drift). Each worker must:
+5. **Spawn one worker per frontier ticket** (up to the cap), each in its own worktree/checkout. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch; never copy-paste specs that can drift). Each worker follows the `implement` build contract:
    - confirm its checkout is based on its stack base;
-   - load `tdd` via the Skill tool when the ticket has a code seam (otherwise run the ticket's named check, or report none);
+   - load `tdd` when the ticket has a code seam (plus `api-design`/`effect` where relevant, and `simplify` if cleanup is warranted);
    - commit to its layer, rebase onto its stack base, and open one PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR; never fail silently).
-6. **Review each PR.** Load `code-review` against each layer's base branch with the ticket as spec source. Run wave reviews concurrently when supported. Never ask a worker still implementing to review its own diff. Fix the findings and shape each PR body with `pr`.
+6. **Review each PR.** Load `code-review` against each layer's base branch with the ticket as spec source. Run wave reviews concurrently when supported. Never ask a worker still implementing to review its own diff. Fix the findings (using `simplify` for structural cleanup) and shape each PR body with `pr`.
 7. **Clean up worktrees.** Remove worker worktrees once branches are pushed and PRs are open, but **keep all branches** until merged (deleting a base branch closes stacked PRs above it).
-8. **Report bottom-up and stop.** List each PR in merge order: URL, base, check state, what changed, what it unlocks, and merge danger. Name the next frontier in plain words (keep head SHAs in the PR). Wait for the owner to merge bottom-up.
+8. **Report bottom-up and stop.** Load `pr-brief` to present each PR in merge order (clickable URL, base branch, size bar, change map, confidence, risk). Name the next frontier in plain words (keep head SHAs in the PR). Wait for the owner to merge bottom-up.
 
 ## Integration PR mode
 
-When the owner requested one integration PR: merge each worker branch into the integration branch (using a merger subagent if needed), run `code-review` against the integration base using the full spec as spec source, shape the single PR body with `pr`, and report it.
+When the owner requested one integration PR: merge each worker branch into the integration branch (using a merger subagent if needed), run `code-review` against the integration base using the full spec as spec source, shape the single PR body with `pr`, and present it with `pr-brief`.
 
 ## After a merge
 

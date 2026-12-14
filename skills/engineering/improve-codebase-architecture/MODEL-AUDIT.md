@@ -39,19 +39,19 @@ Record every gap:
 | Invariant | Where assumed | Current enforcement | Failure mode | Recommended enforcement | Interface change | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 
-- `Current enforcement`: `type`, `schema`, `database constraint`, `transaction`, `runtime guard`, `test`, `documentation`, or `none`. UI-only checks count as `none` (jobs, webhooks, and other clients bypass UI).
+- `Current enforcement`: `type`, `schema`, `database constraint`, `transaction`, `runtime guard`, `test`, `none`. UI-only checks count as `none` (jobs, webhooks, and other clients bypass UI).
 - `Failure mode`: concrete corruption or wrong result, never vague "data inconsistency".
 - `Recommended enforcement`: pick the earliest layer that can enforce it, in order: (1) **type** (branded ID, non-empty list, union), (2) **schema** at the API edge, (3) **database constraint** (unique/FK/check/exclusion; app-only checks lose under concurrency), (4) **transaction** (atomic read-modify-write + side effects), (5) **runtime guard**, (6) **test** (detects, does not block production writes).
-- If an ADR deliberately accepts a gap, cite the ADR and note the tradeoff rather than flagging a violation. Never invent invariants the code does not assume.
+- Never invent invariants the code does not assume.
 
 ## 3. Abstractions and seams
 
-Check three structural failures using `GLOSSARY.md` terms:
+Check three structural failures alongside `api-design`'s six lenses:
 - **Missing**: one concept duplicated across modules that change in lockstep -> consolidate into one deep module.
 - **Premature**: interface with one adapter and one caller -> delete the indirection and inline until a second real adapter exists.
 - **Leaking**: invariants checked by callers outside the module -> pull enforcement behind the seam.
 
-Resolve glossary mismatches first (two glossary terms mapping to one module, or one term scattered across three shallow modules).
+Resolve concept mismatches first (two domain concepts mashed into one module, or one concept scattered across three shallow modules).
 
 ## 4. Finding catalog
 
@@ -113,7 +113,7 @@ Every state, invariant, and deepening candidate uses this shape (test sweeps use
 
 - **Evidence**: `path/file.ts:123` (strongest sites).
 - **Failure mode**: concrete corruption, stuck state, or wrong result.
-- **Current enforcement**: `type | schema | database constraint | transaction | runtime guard | test | documentation | none`.
+- **Current enforcement**: `type | schema | database constraint | transaction | runtime guard | test | none`.
 - **Recommended form**: explicit state representation or enforcement layer.
 - **Interface change**: what callers stop knowing.
 - **Deletion test**: what happens if deleted (`not applicable` for state/invariant).

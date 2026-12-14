@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Shape a PR body with the authorizing gate, evidence, unlock, and merge danger."
+description: "Shape a PR body with the authorizing gate, evidence, unlock, and merge danger, then hand back via pr-brief."
 metadata:
   credits:
     skill: show-me
@@ -11,7 +11,7 @@ metadata:
 
 # PR
 
-Write a crisp, high-signal PR body that lets the owner review and decide the merge fast.
+Write a crisp, high-signal PR body that lets the owner review and decide the merge fast. `pr` authors the GitHub/GitLab PR body; Kit's `pr-brief` handles the chat walkthrough.
 
 ## Check the authorizing gate first
 
@@ -25,9 +25,9 @@ Branch on status:
 - **Any authorizing gate pending:** open the PR as a **draft**, label it a **proposal** in `## Why`, never write "approved", and note in Merge Danger that merging acts as a decision rather than a second approval.
 
 Rules for every PR body:
-- Neutral current state only: never quote conversation words, name deciders, or carry issue/mission history.
+- Neutral current state only: never quote conversation words, name deciders, or carry issue or mission history.
 - For large changes governed by a rule plus file pattern, state the rule and pattern rather than a per-file list.
-- Use `GLOSSARY.md` terms. Skip preambles.
+- Use terms from the codebase. Skip preambles.
 - End with `Closes <issue>` if the PR finishes the issue, or `Refs <issue>` if it stays open.
 
 ## Template
@@ -66,6 +66,6 @@ See [VISUALS.md](VISUALS.md) for diagram, tree, and diff-sketch shapes.
 
 ## Owner handback
 
-Report in chat: PR URL, check state, what changed, what it unlocks, and merge danger. Keep head SHAs in the PR; the owner decides the merge, not the SHA.
+Load `pr-brief` to present the PR in chat (clickable URL, size bar, Mermaid change map, confidence, and risk). Keep head SHAs in the PR; the owner decides the merge, not the SHA.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

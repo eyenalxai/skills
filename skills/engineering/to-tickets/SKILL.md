@@ -19,7 +19,7 @@ Read the tracker doc and triage-label mapping first. If missing, ask the owner.
 
 ### 1. Gather context and surfaces
 
-Work from the conversation or fetch the named spec/issue. Explore the codebase if not already done to map affected modules, routes, schemas, commands, and prefactoring seams. Use `GLOSSARY.md` terms and respect ADRs.
+Work from the conversation or fetch the named spec/issue. Explore the codebase if not already done to map affected modules, routes, schemas, commands, and prefactoring seams. Match terminology to the names already in the codebase.
 
 ### 2. Cut the slices
 
@@ -47,7 +47,7 @@ Show the owner a numbered list with:
 - **Blocked by**: prerequisites (or none)
 - **Delivers**: end-to-end verifiable behavior
 
-Ask whether granularity, blocking edges, surface splits, and stack/merge order look right. Iterate until the owner approves the graph. Record the approval date and neutral decision in the mission record's Tickets gate (never quote words, name deciders, or add history).
+Ask whether granularity, blocking edges, surface splits, and stack/merge order look right, presenting the gate in `decisions` style (clear pick, plain Markdown, no question widgets). Iterate until the owner approves the graph. Record the approval date and neutral decision in the mission record's Tickets gate (never quote words, name deciders, or add history).
 
 ### 4. Publish
 

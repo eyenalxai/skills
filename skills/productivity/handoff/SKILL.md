@@ -15,10 +15,10 @@ Hand off only when the work travels or the current context cannot carry it: cont
 
 ## Outputs
 
-1. **Scratch handoff doc**: save to the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows), never inside the repo. It is session transport, not a deliverable. Reference specs, ADRs, issues, commits, and diffs by path or URL instead of copying them, so nothing drifts. Redact secrets, tokens, and PII. Include a `Suggested skills` section listing the skills to load in order.
+1. **Scratch handoff doc**: save to the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows), never inside the repo. It is session transport, not a deliverable. Reference specs, issues, commits, and diffs by path or URL instead of copying them, so nothing drifts. Redact secrets, tokens, and PII. Include a `Suggested skills` section listing the skills to load in order.
 2. **Next-session prompt (the deliverable)**: end the chat reply with one fenced `text` block ready to copy. This is the only copy of the prompt. Never paste a delivered prompt into an issue, PR, commit, repo file, or mission document, because durable text gets mistaken for owner authority by later sessions.
 
-If the owner passed arguments, focus the handoff on that next-session goal. Inside an active mission, follow the `mission` output contract around the prompt block.
+If the owner passed arguments, focus the handoff on that next-session goal. Inside an active mission, use `catch-up` for any short orientation prose above the prompt block and follow the `mission` output contract.
 
 ## Gate integrity
 
@@ -41,7 +41,7 @@ Never write "the scope is approved" as settled authority, never write "decide th
 - Top references for the next phase by path or URL, marking broken ones `stale: <what changed>`.
 - Ordered skills to load with the Skill tool, plus the stop rule: if a named skill fails to load, stop and name it instead of simulating it.
 - Exact build and check commands.
-- Output contract and handback: answer first, no status header, one plain `Next step:` sentence when the owner must act; open one PR per ticket stacked by edge, run `code-review`, report the stack bottom-up with URL, check state, what changed, what it unlocks, and merge danger (keep head SHAs in the PR).
+- Output contract and handback: answer first, no status header, one plain `Next step:` sentence when the owner must act; open one PR per ticket stacked by edge, run `code-review`, shape the body with `pr`, and present the stack bottom-up via `pr-brief` (keep head SHAs in the PR).
 
 ## What the prompt must exclude
 
@@ -62,7 +62,7 @@ Open PRs (merge order, bottom-up): <urls, or none>. Base commit: <sha>.
 Next frontier: <plain name>: <why it is next and what it unlocks>. Tracking keys live in the mission document.
 References for <phase>: <paths or URLs, with stale marks if broken>.
 Load these skills in order with the Skill tool: <skills>. If any skill fails to load, stop and name it; never simulate its output.
-Checks: <commands>. Open one PR per ticket, stacked by edge, run code-review on each, and report the stack bottom-up (PR URL, check state, what changed, what it unlocks, merge danger). Keep head SHAs in the PR. The owner reviews and merges bottom-up.
+Checks: <commands>. Open one PR per ticket, stacked by edge, run code-review on each, shape each body with pr, and present the stack bottom-up with pr-brief. Keep head SHAs in the PR. The owner reviews and merges bottom-up.
 ```
 
 *(Replace the first line with `No work item record exists; do not create one before the gate.` and include the grill ledger and open questions when handing off before the first gate.)*

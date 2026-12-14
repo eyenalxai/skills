@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 Build a tight, red-capable feedback loop before theorizing. Guessing from code without a repro is the exact failure this skill prevents. Skip a phase only for an explicit reason.
 
-Read `GLOSSARY.md` (if present) and relevant ADRs when exploring the codebase.
+If the problem turns out to be a claimed tool, API, or library limitation rather than broken behavior, load `first-principles` instead of looping on repros. When broad codebase or primary-source evidence is needed before Phase 3, load `research` (which uses `swarm`).
 
 ## Redact every secret
 

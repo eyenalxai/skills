@@ -5,7 +5,7 @@ description: Shared vocabulary for designing deep modules. Use when the owner wa
 
 # Codebase design
 
-Shared vocabulary for designing **deep modules**: substantial behavior hidden behind a small interface, at a clean seam, tested through that interface. Consult this whenever an interface, seam, test surface, or deepening is in question. Do not apply it to naming or style debates; diluting the terms weakens them.
+Shared vocabulary for designing **deep modules**: substantial behavior hidden behind a small interface, at a clean seam, tested through that interface. Kit's `api-design` is the primary guide for API and module design principles (single source of truth, functional core, illegal states, declarative replace, orthogonality, encapsulation); load `api-design` first, and use this skill for deep-module terms, seam strategy, and parallel interface comparisons. Do not apply it to naming or style debates; diluting the terms weakens them.
 
 ## Vocabulary (use exact terms)
 

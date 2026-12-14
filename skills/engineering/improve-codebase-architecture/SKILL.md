@@ -10,7 +10,7 @@ Read-only planning pass with four jobs: deepen shallow modules and shrink interf
 
 Never edit audited production source during this pass; `implement` performs code and test deletions after the gate.
 
-Load `codebase-design` before evaluating candidates and use its exact terms: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Read `GLOSSARY.md` and local ADRs first so domain terms stay consistent and settled decisions are not reopened.
+Load `api-design` first for the six design lenses and disproof-based auditing, then load `codebase-design` for its exact terms: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Route pure deletion and simplification candidates to `simplify`.
 
 ## Process
 
@@ -40,11 +40,13 @@ Rank every surviving candidate on impact, confidence, effort, risk, and dependen
 
 Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) and write two files with one shared run timestamp:
 
-1. `<tmpdir>/architecture-review-<timestamp>.html`: owner report following [HTML-REPORT.md](HTML-REPORT.md), with sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Top recommendation/sequence.
-2. `<tmpdir>/architecture-review-<timestamp>.json`: compact candidate index for `mission`:
+1. `<tmpdir>/architecture-review-<timestamp>.html`: owner report following [HTML-REPORT.md](HTML-REPORT.md), with a visible "Do not use as source of truth" banner in the header and sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Top recommendation/sequence.
+2. `<tmpdir>/architecture-review-<timestamp>.json`: compact candidate index for `mission` (marked `"source_of_truth": false`):
 
 ```json
 {
+  "source_of_truth": false,
+  "warning": "Do not use as source of truth. Exploratory findings only; verify against current code before acting.",
   "run": { "repo": "", "commit": "", "timestamp": "", "report": "" },
   "coverage": [{ "area": "", "lifecycles": [], "invariants": [], "not_audited": [], "why": "" }],
   "sequence": ["deepening-01"],
@@ -82,7 +84,7 @@ Open the HTML report (`xdg-open`, `open`, or `start`), share both absolute paths
 
 Ask whether this is a mission pass or standalone if not already stated:
 
-- **Mission**: feed the plan and JSON index into the mission grill; the gate approves the top candidate or sequence before creating the work item record. Change routes to `implement`; Feature/Fog routes through `to-spec` -> `to-tickets` -> `implement`/`implement-spec`.
-- **Standalone**: load `grilling` on the chosen candidate, run [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) when multiple credible interfaces or callers exist, and record new terms or lasting rejections via `domain-modeling`.
+- **Mission**: feed the plan and JSON index into the mission grill (`grilling` + `decisions`); the gate approves the top candidate or sequence before creating the work item record. Change routes to `implement` (and `simplify` for pure deletion sweeps); Feature/Fog routes through `to-spec` -> `to-tickets` -> `implement`/`implement-spec`.
+- **Standalone**: load `grilling` and `decisions` on the chosen candidate, and run [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) when multiple credible interfaces or callers exist.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

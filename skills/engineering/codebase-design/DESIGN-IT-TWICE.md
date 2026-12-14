@@ -13,7 +13,7 @@ Write a concise problem-space brief the owner can read while subagents run:
 
 ### 2. Spawn competing subagents in parallel
 
-Launch 3 (or 4) subagents simultaneously. Give every subagent the technical pointers (file paths, coupling, dependency category, what sits behind the seam), plus both [SKILL.md](SKILL.md) and `GLOSSARY.md` vocabulary. Assign each a distinct constraint:
+Launch 3 (or 4) subagents simultaneously. Give every subagent the technical pointers (file paths, coupling, dependency category, what sits behind the seam), plus `api-design` principles and [SKILL.md](SKILL.md) vocabulary. Assign each a distinct constraint:
 
 - **Agent 1:** Minimize the interface (1 to 3 entry points; maximize leverage per entry point).
 - **Agent 2:** Maximize flexibility and extension across callers.
