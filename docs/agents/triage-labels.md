@@ -24,8 +24,8 @@ Used by `wayfinder`. These are team-level labels in Linear and share a violet-to
 
 | Label | Color | Meaning |
 | --- | --- | --- |
-| `Wayfinder Map` | `#5B21B6` | The map issue holding the destination and decisions |
-| `Wayfinder Research` | `#7C3AED` | Investigation ticket |
-| `Wayfinder Prototype` | `#A855F7` | Prototype ticket |
-| `Wayfinder Grilling` | `#C026D3` | Grilling decision ticket |
-| `Wayfinder Task` | `#DB2777` | Manual prerequisite ticket |
+| `Map` | `#5B21B6` | The map issue holding the destination and decisions |
+| `Research` | `#7C3AED` | Investigation ticket |
+| `Prototype` | `#A855F7` | Prototype ticket |
+| `Grilling` | `#C026D3` | Grilling decision ticket |
+| `Task` | `#DB2777` | Manual prerequisite ticket |

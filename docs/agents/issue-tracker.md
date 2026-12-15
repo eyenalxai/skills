@@ -132,14 +132,14 @@ Every issue carries a priority:
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a single issue labelled `Wayfinder Map`,
+Used by `/wayfinder`. The **map** is a single issue labelled `Map`,
 with **child** issues as tickets. Team SKILL carries the wayfinder labels and
 their colors are recorded in `docs/agents/triage-labels.md`.
 
-- **Map**: `rata issue create --title "..." --label "Wayfinder Map" --body-file -`.
+- **Map**: `rata issue create --title "..." --label "Map" --body-file -`.
 - **Child ticket**: `rata issue create --title "..." --parent <map-ref> --label "<type>" --body-file -`.
-  Types: `Wayfinder Research`, `Wayfinder Prototype`, `Wayfinder Grilling`,
-  `Wayfinder Task`.
+  Types: `Research`, `Prototype`, `Grilling`,
+  `Task`.
 - **Blocking**: `rata issue link <child-ref> --blocked-by <blocker-ref>`, or the
   inverse with `--blocks`.
 - **Frontier query**: `rata issue list --parent <map-ref> --unblocked --unassigned --json`.
