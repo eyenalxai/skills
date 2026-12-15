@@ -16,6 +16,18 @@ The skills speak in terms of three category roles and six state roles. This file
 
 Every triaged item carries one category label and one state label. Flow: `Needs Triage` -> `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, or `Duplicated`. A reporter reply moves `Needs Info` back to `Needs Triage`.
 
+## Wayfinder labels
+
+Used by `wayfinder`. Create them with the same setup when the skill is installed.
+
+| Label | Color | Meaning |
+| --- | --- | --- |
+| `Wayfinder Map` | `#5B21B6` | The map issue holding the destination and decisions |
+| `Wayfinder Research` | `#7C3AED` | Investigation ticket |
+| `Wayfinder Prototype` | `#A855F7` | Prototype ticket |
+| `Wayfinder Grilling` | `#C026D3` | Grilling decision ticket |
+| `Wayfinder Task` | `#DB2777` | Manual prerequisite ticket |
+
 When a skill names a role, use the corresponding label string from this table.
 
 Edit the "Label in our tracker" and "Color" columns to match the vocabulary this repo uses. Keep related labels in one color family with distinct shades: Needs Triage and Needs Info are warm, Ready For Agent and Ready For Human are green, Cancelled and Duplicated are neutral. Why: a glance at the label tells the reader the role group before the exact state.

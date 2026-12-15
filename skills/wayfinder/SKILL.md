@@ -19,7 +19,7 @@ Use wayfinder when the destination or key decisions are unknown and cannot be se
 - Read the tracker doc's "Wayfinding operations" section first. If no tracker is configured, stop and ask the owner to set one up.
 - **Neutral current state only.** Never quote the conversation, name who decided, or log history in the map, tickets, or comments.
 - **Refer by title.** In every owner-facing line and in `Decisions so far`, name maps and tickets by title (with the URL inside the markdown link), never by a bare id or slug.
-- **Labels.** Map gets `wayfinder:map`. Each child gets exactly one `wayfinder:<type>` label (`research`, `prototype`, `grilling`, or `task`) and no other labels. Never apply `Ready For Agent`; these are decision tickets, not build tickets.
+- **Labels.** Map gets `Wayfinder Map`. Each child gets exactly one type label (`Wayfinder Research`, `Wayfinder Prototype`, `Wayfinder Grilling`, or `Wayfinder Task`) and no other labels. Never apply `Ready For Agent`; these are decision tickets, not build tickets.
 - **Claiming and blocking.** Assign a ticket to yourself before starting it so concurrent sessions stay off it. Use native tracker blocking edges (fall back to body references only if the tracker has none). The **frontier** is open, unblocked, unclaimed child tickets in map order.
 
 ## Ticket types
@@ -28,10 +28,10 @@ Every ticket is **HITL** (requires live owner exchange; never answer the owner's
 
 | Label | Mode | How it resolves |
 | --- | --- | --- |
-| `wayfinder:grilling` | HITL (default) | Load `grilling` and `decisions` and resolve with the owner |
-| `wayfinder:research` | AFK | Run a subagent loading `research` (which uses `swarm`); mark findings "Do not use as source of truth", write to a throwaway `research/<name>` branch (pushed, no PR), and link it from the ticket |
-| `wayfinder:prototype` | HITL | Load `prototype`, build a rough throwaway artifact to react to, link it as an asset |
-| `wayfinder:task` | AFK or HITL | Manual prerequisite unblocking a decision (provisioning access, migrating sample data). Execute directly if AFK, or hand the owner a precise checklist if HITL |
+| `Wayfinder Grilling` | HITL (default) | Load `grilling` and `decisions` and resolve with the owner |
+| `Wayfinder Research` | AFK | Run a subagent loading `research` (which uses `swarm`); mark findings "Do not use as source of truth", write to a throwaway `research/<name>` branch (pushed, no PR), and link it from the ticket |
+| `Wayfinder Prototype` | HITL | Load `prototype`, build a rough throwaway artifact to react to, link it as an asset |
+| `Wayfinder Task` | AFK or HITL | Manual prerequisite unblocking a decision (provisioning access, migrating sample data). Execute directly if AFK, or hand the owner a precise checklist if HITL |
 
 ## Fog vs. ticket vs. out of scope
 
@@ -84,9 +84,9 @@ Invoked with a loose idea. Charting resolves nothing and ends in one session.
 
 1. **Pin the destination.** Load `grilling` and `decisions` to settle the destination first; it defines scope.
 2. **Sweep breadth-first.** Grill across the space to surface open decisions and first steps. If no fog remains, stop and tell the owner this fits a Feature or Change without a map.
-3. **Create the map** (`wayfinder:map`) with Destination, Notes, empty Decisions so far, and coarse fog in Not yet specified.
+3. **Create the map** (`Wayfinder Map`) with Destination, Notes, empty Decisions so far, and coarse fog in Not yet specified.
 4. **Create tickets, then wire edges.** Create all specifiable child issues first so real IDs exist, then wire blocking edges and cross-references in a second pass (placeholder `#<n>` numbers auto-link to wrong issues).
-5. **Start research subagents.** For every `wayfinder:research` ticket just created, run a subagent loading `research` in parallel and push findings to `research/<name>` (no PR), linked from the ticket.
+5. **Start research subagents.** For every `Wayfinder Research` ticket just created, run a subagent loading `research` in parallel and push findings to `research/<name>` (no PR), linked from the ticket.
 6. **Stop.** Present the map and frontier to the owner.
 
 ## Mode 2: work through the map
@@ -95,7 +95,7 @@ Invoked with a map URL or number (ticket optional; if omitted, pick the first fr
 
 1. **Load the map** (index only; fetch specific closed/related ticket bodies on demand).
 2. **Claim the ticket** by assigning it before doing any work.
-3. **Resolve by label.** Read its `wayfinder:<type>` label and load any skills named in the map's Notes (default to `grilling` + `decisions` when unsure).
+3. **Resolve by label.** Read its wayfinder type label (`Wayfinder Research`, `Wayfinder Prototype`, `Wayfinder Grilling`, or `Wayfinder Task`) and load any skills named in the map's Notes (default to `grilling` + `decisions` when unsure).
 4. **Record resolution.** Post the answer as a neutral resolution comment (link assets rather than pasting them), close the ticket, and append the one-line gist + link to the map's `Decisions so far`.
 5. **Update the map.** Graduate newly clear fog into child tickets (create-then-wire) and remove those items from `Not yet specified`. Close and move to `Out of scope` any ticket now past the destination. Update or close tickets invalidated by the decision.
 

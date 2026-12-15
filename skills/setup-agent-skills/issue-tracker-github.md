@@ -42,8 +42,8 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is one issue with **child** issues as tickets. The person is the **owner**.
 
-- **Map**: one issue labeled `wayfinder:map`, holding the Destination / Notes / Decisions so far / Not yet specified / Out of scope body. `gh issue create --label wayfinder:map`.
-- **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). When sub-issues are not enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`, `prototype`, `grilling`, `task`). A claimed ticket is assigned to the owner.
+- **Map**: one issue labeled `Wayfinder Map`, holding the Destination / Notes / Decisions so far / Not yet specified / Out of scope body. `gh issue create --label "Wayfinder Map"`.
+- **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). When sub-issues are not enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `Wayfinder Research`, `Wayfinder Prototype`, `Wayfinder Grilling`, or `Wayfinder Task`. A claimed ticket is assigned to the owner.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues or task list), then drop any child with an open blocker (see **Count open blockers**, or an open issue in the `Blocked by` line) or an assignee. The first in map order wins.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
