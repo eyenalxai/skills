@@ -24,19 +24,19 @@ Move issues (and external PRs when `docs/agents/issue-tracker.md` enables PRs as
 
 ## Roles and state machine
 
-- **Category (pick 1):** `bug` (broken behavior) or `enhancement` (new capability/improvement).
-- **State (pick 1):** `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
-  - For PRs: `ready-for-agent` means a brief is attached for an agent to take the next step on the diff; `ready-for-human` means the owner merges.
-- Every triaged item has **exactly one category and one state**. If states conflict, stop and ask the owner. Map canonical names using `docs/agents/triage-labels.md` (if missing, ask).
-- Standard flow: unlabeled -> `needs-triage` -> `needs-info` | `ready-for-agent` | `ready-for-human` | `wontfix`. Reporter reply moves `needs-info` back to `needs-triage`. Flag unusual owner overrides once before applying.
+- **Category (pick 1):** `Bug` (broken behavior) or `Improvement` (new capability or improvement).
+- **State (pick 1):** `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, `Duplicated`.
+  - For PRs: `Ready For Agent` means a brief is attached for an agent to take the next step on the diff; `Ready For Human` means the owner merges.
+- Every triaged item has **exactly one category and one state**. If states conflict, stop and ask the owner. Resolve tracker label strings through `docs/agents/triage-labels.md` (if missing, ask).
+- Standard flow: unlabeled -> `Needs Triage` -> `Needs Info` | `Ready For Agent` | `Ready For Human` | `Cancelled` | `Duplicated`. Reporter reply moves `Needs Info` back to `Needs Triage`. Flag unusual owner overrides once before applying.
 
 ## Show what needs attention
 
 Query the tracker and present three buckets, oldest first, with counts and one-line summaries:
 
 1. **Unlabeled** (never triaged)
-2. **`needs-triage`** (in evaluation)
-3. **`needs-info`** with reporter activity since the last triage notes
+2. **`Needs Triage`** (in evaluation)
+3. **`Needs Info`** with reporter activity since the last triage notes
 
 When PRs are in scope, include only *external* PRs (per tracker config) during discovery and tag lines `[PR]` or `[issue]`. Explicitly named PRs are always triaged regardless of author. Present the list and let the owner pick.
 
@@ -46,21 +46,22 @@ When PRs are in scope, include only *external* PRs (per tracker config) during d
    - **Redundancy:** search by concept (not reporter phrasing) to see if the behavior already exists.
    - **Prior rejection:** check `.out-of-scope/*.md` for matching rejected requests.
 2. **Recommend and wait.** Give your category/state recommendation with a brief codebase summary (including whether it already exists) and wait for direction.
-3. **Verify the claim.** Before grilling, reproduce a bug from the reported steps, or check out a PR and run relevant tests/commands. Report `confirmed` (with code path), `failed`, or `insufficient detail` (strong `needs-info` signal). An unverified brief sends implementation after the wrong bug.
+3. **Verify the claim.** Before grilling, reproduce a bug from the reported steps, or check out a PR and run relevant tests/commands. Report `confirmed` (with code path), `failed`, or `insufficient detail` (strong `Needs Info` signal). An unverified brief sends implementation after the wrong bug.
 4. **Grill if needed.** Load `grilling` and `decisions` and sharpen until ready.
 5. **Apply the outcome:**
-   - `ready-for-agent`: post agent brief per [AGENT-BRIEF.md](AGENT-BRIEF.md).
-   - `ready-for-human`: same brief shape, naming why it cannot be delegated.
-   - `needs-info`: post Triage Notes using the template below.
-   - `wontfix`: close with explanation:
+   - `Ready For Agent`: post agent brief per [AGENT-BRIEF.md](AGENT-BRIEF.md).
+   - `Ready For Human`: same brief shape, naming why it cannot be delegated.
+   - `Needs Info`: post Triage Notes using the template below.
+   - `Cancelled`: close with explanation:
      - *Already implemented:* point to existing code; do **not** add to `.out-of-scope/`.
      - *Rejected bug:* plain reason, close.
-     - *Rejected enhancement:* add `.out-of-scope/` entry per [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md), link it in the comment, close.
-   - `needs-triage`: apply role (optional comment on partial progress).
+     - *Rejected improvement:* add `.out-of-scope/` entry per [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md), link it in the comment, close.
+   - `Duplicated`: point to the original issue or PR in a comment and close.
+   - `Needs Triage`: apply role (optional comment on partial progress).
 
 ## Quick state override
 
-If the owner says "move #42 to ready-for-agent", skip grilling, confirm the exact label/comment/close changes, and ask whether they want an agent brief before applying.
+If the owner says "move #42 to Ready For Agent", skip grilling, confirm the exact label/comment/close changes, and ask whether they want an agent brief before applying.
 
 ## Needs-info template
 

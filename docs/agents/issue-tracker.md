@@ -113,7 +113,7 @@ A **spec** is an issue that holds a spec. Its tickets are its **child issues**.
 
 - **Publish a spec**: `rata issue create --title "<title>" --body-file -`.
 - **Publish the tickets**: `/to-tickets` creates each ticket as a child issue:
-  `rata issue create --title "..." --parent <spec-ref> --label ready-for-agent --body-file -`.
+  `rata issue create --title "..." --parent <spec-ref> --label "Ready For Agent" --body-file -`.
   Wire blocking edges with `rata issue link <ticket-ref> --blocked-by <blocker-ref>`.
 - **Implement the spec**: `/implement-spec` reads the whole set with
   `rata issue list --parent <spec-ref> --limit 250 --json`, paging with

@@ -83,9 +83,9 @@ The owner may:
 
 ## When to write to `.out-of-scope/`
 
-Write here only when an **enhancement**, not a bug, is *rejected* as `wontfix`. This applies to enhancement PRs exactly as it does to issues: record a rejected PR so the same request does not return as fresh code.
+Write here only when an **Improvement**, not a Bug, is *rejected* as `Cancelled`. This applies to Improvement PRs exactly as it does to issues: record a rejected PR so the same request does not return as fresh code.
 
-Do **not** write here when something is closed as `wontfix` because it is **already implemented**. That is a built feature, not a rejected one; recording it poisons the dedup checks with false rejections. The closing comment points to where the feature lives.
+Do **not** write here when something is closed as `Cancelled` because it is **already implemented**. That is a built feature, not a rejected one; recording it poisons the dedup checks with false rejections. The closing comment points to where the feature lives.
 
 The flow:
 
@@ -94,7 +94,7 @@ The flow:
 3. If one exists, append the new issue to the "Prior requests" list.
 4. If none exists, create a file with the concept name, decision, reason, and first prior request.
 5. Post a comment on the issue explaining the decision and naming the `.out-of-scope/` file.
-6. Close the issue with the `wontfix` label.
+6. Close the issue with the `Cancelled` label.
 
 ## Updating or removing out-of-scope files
 

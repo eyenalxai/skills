@@ -19,7 +19,7 @@ Use wayfinder when the destination or key decisions are unknown and cannot be se
 - Read the tracker doc's "Wayfinding operations" section first. If no tracker is configured, stop and ask the owner to set one up.
 - **Neutral current state only.** Never quote the conversation, name who decided, or log history in the map, tickets, or comments.
 - **Refer by title.** In every owner-facing line and in `Decisions so far`, name maps and tickets by title (with the URL inside the markdown link), never by a bare id or slug.
-- **Labels.** Map gets `wayfinder:map`. Each child gets exactly one `wayfinder:<type>` label (`research`, `prototype`, `grilling`, or `task`) and no other labels. Never apply `ready-for-agent`; these are decision tickets, not build tickets.
+- **Labels.** Map gets `wayfinder:map`. Each child gets exactly one `wayfinder:<type>` label (`research`, `prototype`, `grilling`, or `task`) and no other labels. Never apply `Ready For Agent`; these are decision tickets, not build tickets.
 - **Claiming and blocking.** Assign a ticket to yourself before starting it so concurrent sessions stay off it. Use native tracker blocking edges (fall back to body references only if the tracker has none). The **frontier** is open, unblocked, unclaimed child tickets in map order.
 
 ## Ticket types

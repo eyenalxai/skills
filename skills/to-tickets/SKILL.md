@@ -54,7 +54,7 @@ Ask whether granularity, blocking edges, surface splits, and stack/merge order l
 Publish in dependency order (blockers first) so real IDs exist before wiring edges. Never modify or close the parent spec issue.
 
 - **Local markdown tracker:** one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md` (never one combined file).
-- **Issue tracker (Linear, GitHub, GitLab):** create each ticket as a child/sub-issue of the spec with `ready-for-agent` (unless instructed otherwise), wiring native blocking edges where supported.
+- **Issue tracker (Linear, GitHub, GitLab):** create each ticket as a child/sub-issue of the spec with `Ready For Agent` (unless instructed otherwise), wiring native blocking edges where supported.
 
 Never include specific file paths or code snippets in ticket bodies (they go stale). One exception: a trimmed prototype snippet capturing a decision sharper than prose, marked as coming from a prototype.
 
@@ -68,7 +68,7 @@ Never include specific file paths or code snippets in ticket bodies (they go sta
 **What to build:** <end-to-end behavior from the owner's perspective>
 **Surface owned:** <module, route, schema, or command>
 **Blocked by:** <numbers/titles, or "None (can start immediately)">
-**Status:** ready-for-agent
+**Status:** Ready For Agent
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
