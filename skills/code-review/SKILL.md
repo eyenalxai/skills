@@ -10,7 +10,7 @@ Two-axis review of `HEAD` against a fixed point, run in two parallel subagents s
 - **Standards**: conforms to repo coding standards, `api-design` principles where relevant, and the Fowler smell baseline.
 - **Spec**: implements the originating issue, ticket, or spec without gaps or scope creep.
 
-The configured issue tracker must be available; if missing, ask the owner.
+Issue tracking is Linear. Load the `rata` skill with the Skill tool before reading the originating issue or doing any other Linear operation.
 
 ## Process
 
@@ -26,9 +26,9 @@ Confirm `git rev-parse <fixed-point>` succeeds and `git diff <fixed-point>...HEA
 
 ### 2. Locate the spec source (first match wins)
 
-1. Issue ref in commit messages (`#123`, `Closes #45`, `!67`), fetched via the tracker doc.
+1. Linear issue key in commit messages (for example `Closes <TEAM>-45`), fetched via the `rata` skill.
 2. Path passed as an argument.
-3. Matching spec file under `specs/` or `.scratch/`.
+3. Matching spec file under `specs/`.
 4. Mission document (for Change or Bug: problem, constraints, rule changes, file scope).
 5. Ticket body and acceptance criteria (for a Feature ticket; parent spec is context).
 6. If none exists, ask the owner. If they confirm there is no spec, skip the Spec subagent and report `no spec available`.

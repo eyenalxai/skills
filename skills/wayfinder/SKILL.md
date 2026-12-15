@@ -16,7 +16,7 @@ Use wayfinder when the destination or key decisions are unknown and cannot be se
 
 ## Tracker and writing rules
 
-- Read the tracker doc's "Wayfinding operations" section first. If no tracker is configured, stop and ask the owner to set one up.
+- Read the tracker doc's "Wayfinding operations" section first. If no tracker is configured, stop and ask the owner to set one up. Before any Linear operation, load the `rata` skill with the Skill tool.
 - **Neutral current state only.** Never quote the conversation, name who decided, or log history in the map, tickets, or comments.
 - **Refer by title.** In every owner-facing line and in `Decisions so far`, name maps and tickets by title (with the URL inside the markdown link), never by a bare id or slug.
 - **Labels.** The map issue gets `Map`. Each child gets exactly one type label (`Research`, `Prototype`, `Grilling`, or `Task`) and no other labels. Never apply `Ready For Agent`; these are decision tickets, not build tickets.

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Run a frontier of 2+ ready tickets as **crew chief**: claim ready tickets, spawn one isolated worker subagent per ticket, review each PR, and report the stack bottom-up for the owner to merge. A 1-ticket frontier routes to `implement`.
 
-The mission session loads this skill and acts as crew chief. Never hand off for a phase change; workers already isolate ticket contexts. If the harness cannot isolate checkouts, run tickets sequentially in one checkout and say so; parallel edits in one directory conflict.
+The mission session loads this skill and acts as crew chief. Before any Linear operation, load the `rata` skill with the Skill tool. Never hand off for a phase change; workers already isolate ticket contexts. If the harness cannot isolate checkouts, run tickets sequentially in one checkout and say so; parallel edits in one directory conflict.
 
 ## Gate check
 
@@ -18,7 +18,7 @@ Read the mission document first. Both the **scope and spec gate** and the **tick
 
 1. **Load the graph.** Read the spec, tickets, mission record, concurrency cap (default 10 unless Decisions overrides it), and PR model (stacked per-ticket PRs by default; one integration PR only if recorded in Decisions).
 2. **Optional shared exploration.** If several tickets touch unfamiliar areas, run one exploration subagent to write shared notes outside the repo (e.g., OS temp dir). One pass is cheaper than repeating the same search in every worker.
-3. **Claim the frontier.** Assign every ready ticket to yourself in the tracker before spawning workers so another session does not grab it. Release the claim if a worker fails before opening a PR.
+3. **Claim the frontier.** Assign every ready ticket to yourself in Linear before spawning workers so another session does not grab it. Release the claim if a worker fails before opening a PR.
 4. **Prepare stack bases** using the stacking rule in `implement`:
    - No blockers: branch from `main` (or the mission's named base commit).
    - One unmerged blocker: branch from the blocker's branch once that branch exposes the needed interface (you do not need to wait for the blocker's PR to merge).
@@ -27,7 +27,7 @@ Read the mission document first. Both the **scope and spec gate** and the **tick
 5. **Spawn one worker per frontier ticket** (up to the cap), each in its own worktree/checkout. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch; never copy-paste specs that can drift). Each worker follows the `implement` build contract:
    - confirm its checkout is based on its stack base;
    - load `tdd` when the ticket has a code seam (plus `api-design`/`effect` where relevant, and `simplify` if cleanup is warranted);
-   - commit to its layer, rebase onto its stack base, and open one PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR; never fail silently).
+   - commit to its layer, rebase onto its stack base, and open one GitHub PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR; never fail silently).
 6. **Review each PR.** Load `code-review` against each layer's base branch with the ticket as spec source. Run wave reviews concurrently when supported. Never ask a worker still implementing to review its own diff. Fix the findings (using `simplify` for structural cleanup) and shape each PR body with `pr`.
 7. **Clean up worktrees.** Remove worker worktrees once branches are pushed and PRs are open, but **keep all branches** until merged (deleting a base branch closes stacked PRs above it).
 8. **Report bottom-up and stop.** Load `pr-brief` to present each PR in merge order (clickable URL, base branch, size bar, change map, confidence, risk). Name the next frontier in plain words (keep head SHAs in the PR). Wait for the owner to merge bottom-up.

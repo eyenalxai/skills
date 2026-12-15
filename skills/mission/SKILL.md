@@ -56,7 +56,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
 
 ## Start procedure
 
-1. **Orient.** Read `AGENTS.md` and `docs/agents/issue-tracker.md`. Check the configured tracker for an existing matching issue.
+1. **Orient.** Read `AGENTS.md` and `docs/agents/issue-tracker.md`. Before any Linear operation, load the `rata` skill with the Skill tool. Check Linear for an existing matching issue.
 2. **Classify** with the scope tree above. Do **not** create or update a mission record yet. The one exception is a Fog path, where `wayfinder` creates its map before decision gates.
 3. **Ground facts before asking.** If facts are missing or the codebase is unfamiliar, load `research` (which uses `swarm`) before asking questions. Asking the owner findable facts wastes rounds and builds questions on wrong assumptions.
 4. **Grill.** Load `grilling` and `decisions` (plus `diagnosing-bugs` for a Bug, `first-principles` for a claimed limit, `api-design` when designing module or API shape, or `improve-codebase-architecture` for a full architecture pass). Even when a spec or issue already exists, run a short grill to confirm the open frontier is empty.

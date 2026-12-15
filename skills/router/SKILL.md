@@ -1,6 +1,6 @@
 ---
 name: router
-description: Name the skill or flow that fits, check live tracker and PR state when asked what is next, and return one concrete next step. Use standalone, or inside a mission when the mission needs the next step or recovery.
+description: Name the skill or flow that fits, check live Linear and GitHub PR state when asked what is next, and return one concrete next step. Use standalone, or inside a mission when the mission needs the next step or recovery.
 disable-model-invocation: true
 ---
 
@@ -15,9 +15,9 @@ Before describing what a skill does, performing it, or recommending skipping it,
 "What's next", "what now", and "continue" are state checks, not scope guesses. Walk these steps in order:
 
 1. **Check for an active mission.** If this conversation is in a mission or an active mission document exists, `mission` owns the phase, gate, and handoff decision. Read the record and return its next action. Remember: a mission can be active before its record exists, and a record never grants a gate (only the owner's words in conversation do). Stop here if a mission is active.
-2. **Read standalone state.** Query the configured tracker (never memory), current git branch, and every frontier ticket's PR:
-   - GitHub: `gh pr view <n> --json state,isDraft,baseRefName,mergeable,mergeStateStatus,statusCheckRollup,mergeCommit,headRefOid`
-   - GitLab: `glab mr view <n>` (draft, pipeline, base, merge status)
+2. **Read standalone state.** Query Linear (never memory), current git branch, and every frontier ticket's PR:
+   - Before any Linear operation, load the `rata` skill with the Skill tool and follow it for Linear reads.
+   - GitHub PR: `gh pr view <n> --json state,isDraft,baseRefName,mergeable,mergeStateStatus,statusCheckRollup,mergeCommit,headRefOid`
    - A ticket without a PR is done only if marked completed; canceled or duplicate tickets do not satisfy blocking edges.
 3. **Decide the next step.** A pending gate or open stack outranks the next frontier. Match the first row that applies:
 

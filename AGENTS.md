@@ -27,7 +27,7 @@ This fork keeps the mission-flow skills, utilities, and workflow skills listed i
 
 ### Issue tracker
 
-Linear, team SKILL, personal workspace, via `rata`. See `docs/agents/issue-tracker.md`.
+Linear for issues and specs; GitHub for pull requests. Load the `rata` skill for Linear operations. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
