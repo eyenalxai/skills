@@ -9,7 +9,7 @@ The skills speak in terms of two category roles and six state roles. The canonic
 | `bug` | `Bug` | `#EB5757` | Something is broken |
 | `enhancement` | `Improvement` | `#4EA7FC` | New feature or improvement |
 
-`Bug`, `Improvement`, and `Feature` are workspace-level labels in Linear. Use `Bug` for the bug role and `Improvement` for the enhancement role instead of creating team copies. `Feature` sits outside triage.
+`Bug`, `Improvement`, and `Feature` (#BB87FC) are workspace-level labels in Linear. Use `Bug` for the bug role and `Improvement` for the enhancement role instead of creating team copies. `Feature` sits outside triage and labels larger feature work.
 
 ## State labels
 

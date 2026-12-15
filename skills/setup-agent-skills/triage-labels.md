@@ -20,6 +20,12 @@ The skills speak in terms of two category roles and six state roles. This file m
 | `wontfix` | `Cancelled` | `#828282` | Will not be addressed |
 | `duplicate` | `Duplicated` | `#95A2B3` | Duplicate of an existing issue |
 
+## Workspace labels outside triage
+
+| Label | Color | Meaning |
+| --- | --- | --- |
+| `Feature` | `#BB87FC` | Larger feature work tracked alongside the triage categories |
+
 When a skill names a role, use the corresponding label string from this table.
 
 Edit the "Label in our tracker" and "Color" columns to match the vocabulary this repo uses. Keep related labels in one color family with distinct shades: Needs Triage and Needs Info in the warm family, Ready For Agent and Ready For Human in the green family, Cancelled and Duplicated in the neutral family. Why: a glance at the label tells the reader the role group before the exact state.
