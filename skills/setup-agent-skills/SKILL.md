@@ -35,9 +35,9 @@ Summarize what exists and what is missing. Walk sections A and B sequentially (o
 4. For GitHub/GitLab with no remote yet, wire up `git init` / `git remote add origin <url>` and confirm `gh repo view` or `glab repo view` succeeds before proceeding.
 
 **Section B: Triage labels.** Skip entirely if `triage` is not installed (write nothing). Otherwise ask one question:
-> Keep default triage labels (`Bug`, `Improvement`, `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, `Duplicated`) and their colors? (recommended: **yes**)
+> Keep default labels (`Bug`, `Improvement`, `Feature`, `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, `Duplicated`) and their colors? (recommended: **yes**)
 
-Only collect overrides when the owner says no, so `triage` maps to existing tracker labels instead of creating duplicates. Reuse stock tracker labels that already cover a role, such as Linear workspace labels `Bug` and `Improvement`, and record them in the mapping table.
+Only collect overrides when the owner says no, so `triage` maps to existing tracker labels instead of creating duplicates. Reuse stock tracker labels that already cover a role, such as Linear workspace labels `Bug`, `Improvement`, and `Feature`, and record them in the mapping table.
 
 ### 3. Confirm before writing
 

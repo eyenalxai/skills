@@ -73,7 +73,7 @@ requested the feature. Triage checks these files for matches.
 **Out of scope:**
 - Automated matching (a person confirms the match)
 - Reopening previously rejected features
-- Bug reports (only Improvement rejections go to `.out-of-scope/`)
+- Bug reports (only Improvement and Feature rejections go to `.out-of-scope/`)
 ```
 
 ## Agent brief: PR

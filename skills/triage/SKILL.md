@@ -24,7 +24,7 @@ Move issues (and external PRs when `docs/agents/issue-tracker.md` enables PRs as
 
 ## Roles and state machine
 
-- **Category (pick 1):** `Bug` (broken behavior) or `Improvement` (new capability or improvement).
+- **Category (pick 1):** `Bug` (broken behavior), `Improvement` (existing behavior can be better), or `Feature` (new capability).
 - **State (pick 1):** `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, `Duplicated`.
   - For PRs: `Ready For Agent` means a brief is attached for an agent to take the next step on the diff; `Ready For Human` means the owner merges.
 - Every triaged item has **exactly one category and one state**. If states conflict, stop and ask the owner. Resolve tracker label strings through `docs/agents/triage-labels.md` (if missing, ask).
@@ -55,7 +55,7 @@ When PRs are in scope, include only *external* PRs (per tracker config) during d
    - `Cancelled`: close with explanation:
      - *Already implemented:* point to existing code; do **not** add to `.out-of-scope/`.
      - *Rejected bug:* plain reason, close.
-     - *Rejected improvement:* add `.out-of-scope/` entry per [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md), link it in the comment, close.
+     - *Rejected improvement or feature:* add `.out-of-scope/` entry per [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md), link it in the comment, close.
    - `Duplicated`: point to the original issue or PR in a comment and close.
    - `Needs Triage`: apply role (optional comment on partial progress).
 

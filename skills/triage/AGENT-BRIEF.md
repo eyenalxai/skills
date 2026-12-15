@@ -41,12 +41,12 @@ State what is out of scope. This stops the agent from gold-plating or assuming a
 ```markdown
 ## Agent Brief
 
-**Category:** Bug / Improvement
+**Category:** Bug / Improvement / Feature
 **Summary:** one-line description of what needs to happen
 
 **Current behavior:**
 Describe what happens now. For bugs, this is the broken behavior.
-For improvements, this is the status quo the feature builds on.
+For Improvements and Features, this is the status quo the request builds on.
 
 **Desired behavior:**
 Describe what happens after the agent's work is complete.
@@ -67,4 +67,4 @@ Name the edge cases and error conditions.
 - Adjacent feature that might seem related but is separate
 ```
 
-See [AGENT-BRIEF-EXAMPLES.md](AGENT-BRIEF-EXAMPLES.md) for worked Bug, Improvement, and PR briefs, plus a counterexample.
+See [AGENT-BRIEF-EXAMPLES.md](AGENT-BRIEF-EXAMPLES.md) for worked Bug, Improvement, Feature, and PR briefs, plus a counterexample.

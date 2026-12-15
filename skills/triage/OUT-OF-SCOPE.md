@@ -83,7 +83,7 @@ The owner may:
 
 ## When to write to `.out-of-scope/`
 
-Write here only when an **Improvement**, not a Bug, is *rejected* as `Cancelled`. This applies to Improvement PRs exactly as it does to issues: record a rejected PR so the same request does not return as fresh code.
+Write here only when an **Improvement** or **Feature**, not a Bug, is *rejected* as `Cancelled`. This applies to Improvement and Feature PRs exactly as it does to issues: record a rejected PR so the same request does not return as fresh code.
 
 Do **not** write here when something is closed as `Cancelled` because it is **already implemented**. That is a built feature, not a rejected one; recording it poisons the dedup checks with false rejections. The closing comment points to where the feature lives.
 
