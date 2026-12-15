@@ -27,7 +27,7 @@ Kept in `skills/` like every other skill:
 
 ## Entry point
 
-Run `/setup-agent-skills` once per repo before the first mission. It records the issue tracker and triage labels under `docs/agents/`, and adds an `## Agent skills` block to `AGENTS.md`.
+Run `/setup-agent-skills` once per repo before the first mission. It records Linear issue tracking conventions and triage labels under `docs/agents/`, and adds an `## Agent skills` block to `AGENTS.md`.
 
 ```text
 /mission <request>
@@ -52,7 +52,7 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 
 ### Setup
 
-- **setup-agent-skills**: Configure a repo's issue tracker and triage labels once before the first mission.
+- **setup-agent-skills**: Configure a repo for Linear issue tracking, GitHub pull requests, and triage labels once before the first mission.
 
 ### Mission
 

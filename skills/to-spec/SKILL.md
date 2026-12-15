@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker after the gate in a mission. Synthesize the discussion; never interview."
+description: "Turn the current conversation into a spec and publish it to Linear after the gate in a mission. Synthesize the discussion; never interview."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Synthesize the settled discussion and codebase understanding into a spec. Never re-interview the owner; grilling already settled the decisions, and asking again reopens them.
 
-Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` first. If either is missing, ask the owner.
+Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` first. If either is missing, ask the owner. Before any Linear operation, load the `rata` skill with the Skill tool.
 
 ## Process
 
@@ -16,7 +16,7 @@ Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` first. If
 2. **Pick testing seams.** Prefer an existing seam over a new one, and place seams as high as possible (ideally one seam across the codebase). Record them in **Testing Decisions**. Never ask for a separate seam approval; the scope and spec gate covers them.
 3. **Draft the spec** using the template below. Write in neutral current state only: never quote the conversation, name who decided, or include history.
 4. **Gate and publish:**
-   - **Inside a mission:** keep the spec as a draft in conversation until the scope and spec gate is approved (present the gate using `decisions` conventions). After approval, publish to the tracker with the `Ready For Agent` label (no extra triage needed). On a Feature, add the mission record sections from `mission-template.md` to this same issue (never create a second issue). On a Fog, the map is the record: publish the spec as a separate issue and link it from the map.
+   - **Inside a mission:** keep the spec as a draft in conversation until the scope and spec gate is approved (present the gate using `decisions` conventions). After approval, publish it to Linear with the `Ready For Agent` label (no extra triage needed). On a Feature, add the mission record sections from `mission-template.md` to this same issue (never create a second issue). On a Fog, the map is the record: publish the spec as a separate issue and link it from the map.
    - **Standalone:** the owner's request to write and publish the spec is the approval.
 
 ## Spec template

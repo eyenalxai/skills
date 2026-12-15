@@ -1,14 +1,14 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into tracer-bullet tickets, each declaring its blocking edges, and publish them to the configured tracker.
+description: Break a plan, spec, or the current conversation into tracer-bullet tickets, each declaring its blocking edges, and publish them to Linear.
 disable-model-invocation: true
 ---
 
 # To tickets
 
-Cut an approved spec into tracer-bullet vertical slices, each declaring the surface it owns and its blocking edges, then publish to the configured tracker.
+Cut an approved spec into tracer-bullet vertical slices, each declaring the surface it owns and its blocking edges, then publish them to Linear.
 
-Read the tracker doc and triage-label mapping first. If missing, ask the owner.
+Read the tracker doc and triage-label mapping first. If missing, ask the owner. Before any Linear operation, load the `rata` skill with the Skill tool.
 
 ## Gate check
 
@@ -19,7 +19,7 @@ Read the tracker doc and triage-label mapping first. If missing, ask the owner.
 
 ### 1. Gather context and surfaces
 
-Work from the conversation or fetch the named spec/issue. Explore the codebase if not already done to map affected modules, routes, schemas, commands, and prefactoring seams. Match terminology to the names already in the codebase.
+Work from the conversation or fetch the named Linear spec or issue. Explore the codebase if not already done to map affected modules, routes, schemas, commands, and prefactoring seams. Match terminology to the names already in the codebase.
 
 ### 2. Cut the slices
 
@@ -53,28 +53,11 @@ Ask whether granularity, blocking edges, surface splits, and stack/merge order l
 
 Publish in dependency order (blockers first) so real IDs exist before wiring edges. Never modify or close the parent spec issue.
 
-- **Local markdown tracker:** one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md` (never one combined file).
-- **Issue tracker (Linear, GitHub, GitLab):** create each ticket as a child/sub-issue of the spec with `Ready For Agent` (unless instructed otherwise), wiring native blocking edges where supported.
+Create each ticket in Linear as a child issue of the spec with `Ready For Agent` (unless instructed otherwise), and wire native blocking edges. Load the `rata` skill for all Linear writes.
 
 Never include specific file paths or code snippets in ticket bodies (they go stale). One exception: a trimmed prototype snippet capturing a decision sharper than prose, marked as coming from a prototype.
 
-### Templates
-
-**Local file:**
-
-```markdown
-# <NN>: <Ticket title>
-
-**What to build:** <end-to-end behavior from the owner's perspective>
-**Surface owned:** <module, route, schema, or command>
-**Blocked by:** <numbers/titles, or "None (can start immediately)">
-**Status:** Ready For Agent
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-```
-
-**Tracker issue:**
+### Template
 
 ```markdown
 ## Parent

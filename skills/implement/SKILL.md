@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Build one approved ticket or change and deliver one reviewable PR. A frontier of 2+ ready tickets routes to `implement-spec` so the crew chief owns the graph and stack. This file is also the canonical single-ticket worker contract used by `implement-spec` workers.
 
-If the owner passes a ticket reference, fetch it from the tracker and refer to it by title in replies (never by bare id). If the reference is ambiguous, ask.
+If the owner passes a ticket reference, load the `rata` skill with the Skill tool, fetch the ticket from Linear, and refer to it by title in replies (never by bare id). If the reference is ambiguous, ask. Load the `rata` skill before any later Linear operation too.
 
 ## 1. Check the gate before the first edit
 
@@ -40,7 +40,7 @@ One ticket, one PR.
 - **Cleanup when warranted:** after tests pass, load `simplify` if the change introduced redundant wrappers, duplicate state, or unnecessary indirection. Skip it on small, already-clean edits.
 - **Repo commands:** run the build and check commands the repo documents. If none exist, say so in the PR; never invent one.
 - **New decisions:** if building reveals a missing decision, stop and walk it with the owner using `decisions` instead of guessing.
-- **Review and PR:** once built, load `code-review` and fix the findings (routing structural cleanup findings to `simplify`), then load `pr` to shape the PR body. Commit to the current branch and open one PR against its stack base (with `Closes <ticket>`).
+- **Review and PR:** once built, load `code-review` and fix the findings (routing structural cleanup findings to `simplify`), then load `pr` to shape the PR body. Commit to the current branch and open one GitHub PR against its stack base (with `Closes <ticket>`).
 
 ## 4. Handback
 

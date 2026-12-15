@@ -1,8 +1,8 @@
 # Writing agent briefs
 
-An agent brief is a structured comment posted on a GitHub issue or PR when it moves to `Ready For Agent`. It is the authoritative specification an AFK agent works from. The original body and discussion are context; the brief is the contract.
+An agent brief is a structured comment posted on a Linear issue when it moves to `Ready For Agent`. It is the authoritative specification an AFK agent works from. The original issue body and discussion are context; the brief is the contract.
 
-The brief states what the agent does, on both surfaces: for an issue, build the change from nothing; for a PR, finish the existing diff, close gaps, and address review points. The principles are the same on both surfaces.
+The brief states what the agent builds and how the result is verified.
 
 ## Principles
 
@@ -29,7 +29,7 @@ Describe what the system does, not how to implement it. The agent explores the c
 
 The agent needs to know when it is done. Every agent brief carries concrete, testable acceptance criteria. Each criterion is independently verifiable.
 
-- Do: "Running `gh issue list --label "Needs Triage"` returns issues that have been through initial classification."
+- Do: "Listing Linear issues with the `Needs Triage` label returns issues that have been through initial classification."
 - Do not: "Triage works correctly."
 
 ### Explicit scope boundaries

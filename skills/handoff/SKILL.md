@@ -53,7 +53,7 @@ Never write "the scope is approved" as settled authority, never write "decide th
 ## Starting shape
 
 ```text
-Find the work item issue in team <team> by its title: <title>. Run /mission continue.
+Find the work item issue in Linear by its title: <title>. Load the rata skill before querying Linear. Run /mission continue.
 Goal: <goal>.
 Current gate: <gate>, reached with <method>. Open gate: <pending | approved, confirm it still holds | not used>.
 Rule changes: <list or pattern>. File scope: <list or pattern>. Out of scope: <what is out>.
