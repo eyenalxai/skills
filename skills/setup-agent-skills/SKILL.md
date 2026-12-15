@@ -35,9 +35,9 @@ Summarize what exists and what is missing. Walk sections A and B sequentially (o
 4. For GitHub/GitLab with no remote yet, wire up `git init` / `git remote add origin <url>` and confirm `gh repo view` or `glab repo view` succeeds before proceeding.
 
 **Section B: Triage labels.** Skip entirely if `triage` is not installed (write nothing). Otherwise ask one question:
-> Keep default triage labels (`bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`)? (recommended: **yes**)
+> Keep default triage labels (`Bug`, `Improvement`, `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, `Duplicated`) and their colors? (recommended: **yes**)
 
-Only collect overrides when the owner says no, so `triage` maps to existing tracker labels instead of creating duplicates.
+Only collect overrides when the owner says no, so `triage` maps to existing tracker labels instead of creating duplicates. Reuse stock tracker labels that already cover a role, such as Linear workspace labels `Bug` and `Improvement`, and record them in the mapping table.
 
 ### 3. Confirm before writing
 
@@ -68,7 +68,11 @@ Write `docs/agents/*.md` from the templates in this folder:
 - [triage-labels.md](./triage-labels.md)
 - Or write `docs/agents/issue-tracker.md` from the owner's description for another tracker.
 
-When Section B ran on GitHub or GitLab, create any missing labels with `gh label create` / `glab label create`.
+When Section B ran, create any missing labels with the colors from the template. Reuse labels already present in the tracker instead of creating duplicates.
+
+- GitHub: `gh label create "<label>" --color "<hex without #>"`
+- GitLab: `glab label create --name "<label>" --color "<#hex>"`
+- Linear: `rata admin label create --name "<label>" --color "<#hex>" --team <team-key> --if-not-exists`
 
 ### 5. Finish
 

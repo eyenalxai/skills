@@ -31,4 +31,4 @@ Linear, team SKILL, personal workspace, via `rata`. See `docs/agents/issue-track
 
 ### Triage labels
 
-Default state labels; `bug` maps to `Bug` and `enhancement` maps to `Improvement`. See `docs/agents/triage-labels.md`.
+Triage roles map to `Bug`, `Improvement`, `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, and `Duplicated`, with color families recorded for each label. See `docs/agents/triage-labels.md`.

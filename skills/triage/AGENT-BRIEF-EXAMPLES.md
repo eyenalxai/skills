@@ -2,12 +2,12 @@
 
 The examples below apply the principles in [AGENT-BRIEF.md](AGENT-BRIEF.md).
 
-## Agent brief: bug
+## Agent brief: Bug
 
 ```markdown
 ## Agent Brief
 
-**Category:** bug
+**Category:** Bug
 **Summary:** Skill description truncation drops mid-word, producing broken output
 
 **Current behavior:**
@@ -36,16 +36,16 @@ appends "..." to indicate truncation.
 - Multi-line description support
 ```
 
-## Agent brief: enhancement
+## Agent brief: Improvement
 
 ```markdown
 ## Agent Brief
 
-**Category:** enhancement
+**Category:** Improvement
 **Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
 
 **Current behavior:**
-When a feature request is rejected, the issue is closed with a `wontfix` label
+When a feature request is rejected, the issue is closed with a `Cancelled` label
 and a comment. No persistent record of the decision or reasoning exists.
 Future similar requests require the owner to recall or search for the
 prior discussion.
@@ -63,7 +63,7 @@ requested the feature. Triage checks these files for matches.
   and matches incoming issues against them by concept similarity
 
 **Acceptance criteria:**
-- [ ] Closing a feature as wontfix creates or updates a file in `.out-of-scope/`
+- [ ] Closing a feature as Cancelled creates or updates a file in `.out-of-scope/`
 - [ ] The file includes the decision, reasoning, and link to the closed issue
 - [ ] If a matching `.out-of-scope/` file exists, the new issue is
       appended to its "Prior requests" list rather than creating a duplicate
@@ -73,7 +73,7 @@ requested the feature. Triage checks these files for matches.
 **Out of scope:**
 - Automated matching (a person confirms the match)
 - Reopening previously rejected features
-- Bug reports (only enhancement rejections go to `.out-of-scope/`)
+- Bug reports (only Improvement rejections go to `.out-of-scope/`)
 ```
 
 ## Agent brief: PR
@@ -83,7 +83,7 @@ For a PR, "Current behavior" describes the state of the diff, and the brief asks
 ```markdown
 ## Agent Brief
 
-**Category:** enhancement
+**Category:** Improvement
 **Summary:** Finish the contributor's `--json` output flag for `triage list`
 
 **Current behavior:**
