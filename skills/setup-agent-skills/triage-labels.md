@@ -2,17 +2,11 @@
 
 The skills speak in terms of two category roles and six state roles. This file maps those roles to the label strings this repo's issue tracker uses. The canonical label is the stable role key the skills use; the tracker label is the human-facing name in the tracker.
 
-## Category labels
-
 | Canonical label | Label in our tracker | Color | Meaning |
 | --- | --- | --- | --- |
 | `bug` | `Bug` | `#EB5757` | Something is broken |
 | `enhancement` | `Improvement` | `#4EA7FC` | New feature or improvement |
-
-## State labels
-
-| Canonical label | Label in our tracker | Color | Meaning |
-| --- | --- | --- | --- |
+| `feature` | `Feature` | `#BB87FC` | Larger feature work |
 | `needs-triage` | `Needs Triage` | `#F2C94C` | The owner needs to evaluate this issue |
 | `needs-info` | `Needs Info` | `#F2994A` | Waiting on the reporter for more information |
 | `ready-for-agent` | `Ready For Agent` | `#4CB782` | Fully specified, ready for an agent to run unattended |
@@ -20,11 +14,7 @@ The skills speak in terms of two category roles and six state roles. This file m
 | `wontfix` | `Cancelled` | `#828282` | Will not be addressed |
 | `duplicate` | `Duplicated` | `#95A2B3` | Duplicate of an existing issue |
 
-## Workspace labels outside triage
-
-| Label | Color | Meaning |
-| --- | --- | --- |
-| `Feature` | `#BB87FC` | Larger feature work tracked alongside the triage categories |
+Triage assigns one of `Bug` or `Improvement` as the category and one state label. `Feature` is an existing workspace label and is not assigned by triage.
 
 When a skill names a role, use the corresponding label string from this table.
 
