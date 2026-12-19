@@ -20,7 +20,7 @@ Read the mission record if one exists. State neutrally whether the authorizing g
 
 ### 1. Pin the fixed point
 
-Use the owner's ref (commit SHA, branch, tag, `main`, or `HEAD~5`). For a stacked ticket, use the PR's base branch so only this layer's diff is reviewed. If none was named, ask.
+Use the owner's ref (commit SHA, branch, tag, `main`, or `HEAD~5`). For a stacked PR, use the PR's base branch so only this layer's diff is reviewed. If none was named, ask.
 
 Confirm `git rev-parse <fixed-point>` succeeds and `git diff <fixed-point>...HEAD` is non-empty before spawning subagents. Capture `git log <fixed-point>..HEAD --oneline`.
 
@@ -69,6 +69,6 @@ Present `## Standards` and `## Spec` side by side, verbatim or lightly cleaned. 
 
 End with a one-line summary: total findings per axis and the worst issue within each axis (never pick one winner across axes).
 
-Route structural simplification findings (dead wrappers, speculative generality, duplicate state) to `simplify` when fixing them. When presenting the reviewed PR to the owner, load `pr-brief`.
+Route structural simplification findings (dead wrappers, speculative generality, duplicate state) to `simplify` when fixing them. When presenting the reviewed PR to the owner, load `pr-brief` (bottom-up for a stack).
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

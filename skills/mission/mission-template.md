@@ -83,7 +83,7 @@ Settled decisions only (grill ledger stays in chat until the gate).
 
 - spec: <issue or url>
 - tickets: <urls>
-- PRs: <urls>
+- PRs: <urls, bottom-up merge order for stacks>
 
 ## Follow-ups
 

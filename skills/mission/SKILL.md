@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Mission
 
-Single entry point for a piece of work: from raw request through research, grilling, design, implementation, and review, ending at one reviewable PR per ticket.
+Drive one piece of work from raw request through research, grilling, design, implementation, and review to reviewable PRs, stacked when layers depend on each other.
 
 Every skill named here is a file to load with the Skill tool before producing its output; summaries here are orientation only. If a skill fails to load, stop and name it. Never simulate its output.
 
@@ -46,9 +46,11 @@ Is something broken?
 | --- | --- | --- | --- | --- |
 | **Fog** | `wayfinder`, `grilling`, `decisions` | map, decision gates, `to-spec` draft, scope and spec gate, `to-tickets`, build | Decisions, Scope and spec, Tickets, PR | One PR per ticket, stacked by edge |
 | **Feature** | `grilling`, `decisions` | grill, `to-spec` draft, scope and spec gate, `to-tickets`, build | Scope and spec, Tickets, PR | One PR per ticket, stacked by edge |
-| **Change** | `grilling`, `decisions` | grill, scope and understanding gate, `implement` | Scope and understanding, PR | One PR |
-| **Bug** | `diagnosing-bugs`, `grilling`, `decisions` | repro + grill, scope and understanding gate, `implement` | Scope and understanding, PR | One PR |
+| **Change** | `grilling`, `decisions` | grill, scope and understanding gate, `implement` | Scope and understanding, PR | One PR, or a small stack of dependent layers |
+| **Bug** | `diagnosing-bugs`, `grilling`, `decisions` | repro + grill, scope and understanding gate, `implement` | Scope and understanding, PR | One PR, or a small stack of dependent layers |
 | **Trivial** | `grilling`, `decisions` (short) | short grill, scope and understanding gate, `implement` | Scope and understanding, PR | One PR |
+
+Use stacked PRs when work has dependent layers (blocking ticket edges, or an enabling refactor followed by a behavior change) so each diff stays small and reviewable. Keep a cohesive single-layer edit as one PR.
 
 Any gate that does not belong to the scope is marked `not used`, never `skipped`. When the owner explicitly chooses one PR for multi-session work, record that choice and stay on the Change path; never silently grow a PR.
 
@@ -64,7 +66,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
    - On Fog: load `wayfinder` and resolve every decision ticket first; the map is the record.
    - Load `to-spec` and draft the spec in conversation as a proposal. Do not publish it yet.
 6. **Present the first gate and stop.** Format the gate call with `decisions` conventions (clear pick, concrete scope or spec, plain Markdown, no question widgets).
-   - Change / Bug / Trivial: present the problem, constraints, rule changes, file scope (list for small changes, pattern plus exceptions for large ones), flow, and what implementation unlocks.
+   - Change / Bug / Trivial: present the problem, constraints, rule changes, file scope (list for small changes, pattern plus exceptions for large ones), flow (including stack layers when splitting the change), and what implementation unlocks.
    - Feature / Fog: present the scope together with the spec draft (solution, user stories, implementation decisions, testing seams, out of scope).
    - Wait for the owner's words. An understanding that does not exist yet cannot be approved, and cutting tickets from an unapproved spec multiplies unapproved decisions.
 7. **Write the record after approval.** Use `./mission-template.md`.
@@ -89,7 +91,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
 | Tickets | `to-tickets` | Ticket graph with surface ownership and edges | Tickets |
 | Build | `implement` (1) or `implement-spec` (2+), `tdd`, `effect` (Effect repos), `simplify` (when warranted) | Code and PRs, one per ticket, stacked by edge | PR |
 | Review | `code-review`, `simplify` | Standards and Spec findings | PR |
-| PR | `pr` (body), `pr-brief` (walkthrough) | PR body and one-screen reviewer brief | PR |
+| PR | `pr` (body), `pr-brief` (walkthrough) | PR body and one-screen brief (bottom-up for stacks) | PR |
 | Status | `catch-up` | Short plain-English status summary | Current gate |
 | Handoff | `handoff`, `catch-up` | Next-session chat prompt | Current gate |
 
@@ -123,6 +125,6 @@ At a handoff boundary: update the record (if it exists), deliver the prompt in c
 - **Status replies.** Use `catch-up` for `/mission status` and orientation check-ins.
 - **One action line.** When the owner must act, end with one plain sentence: `Next step: <action>`.
 - **Missing rationale.** When the why behind a step is missing from the record, spec, ticket, and code, stop and ask instead of inventing one.
-- **PR and stack handback.** Load `pr-brief` to present each PR (clickable URL, size bar, change map, confidence, risk). For stacks, report bottom-up in merge order with each layer's base branch, and name the next frontier in plain words. Keep head SHAs in the PR. If asked to merge, use a merge commit.
+- **PR and stack handback.** Load `pr-brief` to present each PR (clickable URL, base branch, size bar, change map, confidence, risk). For stacks, present layers bottom-up in merge order and name the next frontier in plain words. Keep head SHAs in the PR. When asked to merge, use a merge commit; on a stack, retarget the next layer to `main` and rebase any layers above onto the branch beneath them.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

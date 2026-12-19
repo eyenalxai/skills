@@ -35,13 +35,13 @@ Never write "the scope is approved" as settled authority, never write "decide th
 - Work item issue title and team (never its tracking key or URL), or `No work item record exists; do not create one before the gate` plus the grill ledger and open questions.
 - Goal, why the next step is next, and what it unlocks.
 - Scope, settled decisions, rejected options (marked `Do not re-offer` with reason), and session plan.
-- Base commit, open PRs in bottom-up merge order, stack order, next frontier in plain words, and remaining blocking edges. A stacked ticket can start once its blocker's branch exposes the needed interface; a ticket with multiple blockers waits until all but one merge, then stacks on the last.
+- Base commit, open PRs in bottom-up merge order (with each PR's base branch when stacked), next frontier in plain words, and remaining blocking edges. A dependent ticket can stack once its blocker's branch exposes the needed interface; a ticket with multiple blockers waits until all but one merge, then stacks on the last.
 - Current gate, how it was reached, and its status (`pending`, `approved, confirm it still holds`, or `not used`).
 - Approved rule changes and file scope (a file list for small changes; a pattern plus exceptions for large ones).
 - Top references for the next phase by path or URL, marking broken ones `stale: <what changed>`.
 - Ordered skills to load with the Skill tool, plus the stop rule: if a named skill fails to load, stop and name it instead of simulating it.
 - Exact build and check commands.
-- Output contract and handback: answer first, no status header, one plain `Next step:` sentence when the owner must act; open one PR per ticket stacked by edge, run `code-review`, shape the body with `pr`, and present the stack bottom-up via `pr-brief` (keep head SHAs in the PR).
+- Output contract and handback: answer first, no status header, one plain `Next step:` sentence when the owner must act; open one PR per ticket or layer (stacked when dependent), run `code-review` against each PR's base branch, shape each body with `pr`, and present via `pr-brief` (bottom-up for stacks; keep head SHAs in the PR).
 
 ## What the prompt must exclude
 
@@ -58,11 +58,11 @@ Goal: <goal>.
 Current gate: <gate>, reached with <method>. Open gate: <pending | approved, confirm it still holds | not used>.
 Rule changes: <list or pattern>. File scope: <list or pattern>. Out of scope: <what is out>.
 Rejected options (do not re-offer): <option: reason>.
-Open PRs (merge order, bottom-up): <urls, or none>. Base commit: <sha>.
+Open PRs (bottom-up merge order): <url -> base, or none>. Base commit: <sha>.
 Next frontier: <plain name>: <why it is next and what it unlocks>. Tracking keys live in the mission document.
 References for <phase>: <paths or URLs, with stale marks if broken>.
 Load these skills in order with the Skill tool: <skills>. If any skill fails to load, stop and name it; never simulate its output.
-Checks: <commands>. Open one PR per ticket, stacked by edge, run code-review on each, shape each body with pr, and present the stack bottom-up with pr-brief. Keep head SHAs in the PR. The owner reviews and merges bottom-up.
+Checks: <commands>. Open one PR per ticket or layer (stacked when dependent), run code-review against each PR's base branch, shape each body with pr, and present with pr-brief. Keep head SHAs in the PR. The owner reviews and merges, bottom-up for stacks.
 ```
 
 *(Replace the first line with `No work item record exists; do not create one before the gate.` and include the grill ledger and open questions when handing off before the first gate.)*

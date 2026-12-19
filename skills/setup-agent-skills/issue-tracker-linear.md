@@ -20,3 +20,5 @@ Load the `rata` skill with the Skill tool before the first Linear operation, and
 ## Pull requests
 
 Pull requests live on GitHub. Link each PR to its Linear issue from the branch name, PR title, or PR body, and close the issue with a closing word such as `Closes <issue-key>` when the PR completes it. Use `Refs <issue-key>` when the issue stays open. Keep one issue per PR; when a PR spans issues, name each one after `Closes`.
+
+Use stacked PRs when work has dependent tickets or separable layers, such as an enabling refactor before a behavior change; keep a cohesive edit as one PR targeting `main`. Base the bottom PR on `main` (or the mission's base commit) and each layer above on the branch beneath it so every PR shows only its own diff. Merge bottom-up. After each merge, retarget the next PR to `main`, rebase it onto `origin/main`, and rebase each layer above onto the updated branch beneath it. Keep each base branch until every PR stacked on it merges, because GitHub closes PRs whose base branch is deleted.

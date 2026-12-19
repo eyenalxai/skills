@@ -29,10 +29,10 @@ Before describing what a skill does, performing it, or recommending skipping it,
 | A blocking PR is open and unmergeable | Rebase or resolve conflicts |
 | A blocking PR is green and mergeable | Brief with `pr-brief`; owner merges bottom-up for stacks |
 | A blocking PR is closed unmerged | Walk the choice with `decisions` |
-| A stack's bottom PR just merged | Retarget next layer to `main`, fetch `origin`, rebase on the merge commit |
+| A stack's bottom PR just merged | Retarget next layer to `main`, fetch `origin`, rebase it onto `origin/main`, then rebase any layers above onto the branch beneath them |
 | A frontier is unblocked | Load `implement` (1 ticket) or `implement-spec` (2+ tickets) |
 
-Stacking rule: a dependent ticket can stack on its single blocker's branch once that branch exposes the needed interface; a ticket with multiple blockers waits for all but one to merge, then stacks on the last.
+Stacking rule: independent work branches from `main`; dependent work stacks on its single blocker's branch once that branch exposes the needed interface; work with multiple blockers waits until all but one merge, then stacks on the last.
 
 4. **Check session fit.** Stay in the current session for reviews, fixes, PRs, gates, and builds (`implement-spec` workers already isolate parallel tickets). Recommend `/handoff` only when work moves to another directory or harness, needs a side context, or context is nearly full; when choosing handoff, load `handoff` and deliver the prompt in chat.
 

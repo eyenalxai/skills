@@ -16,6 +16,7 @@ A personal skill set for the mission flow, including the workflow skills it buil
 - Never reproduce conversation words directly or name who decided in any artifact (issues, comments, PR bodies, commits, specs, tickets, handoffs, reviews). State decisions in neutral, general language. Each artifact-producing skill repeats this rule because skills can load independently.
 - Gates depend on scope: Change, Bug, and Trivial have only the scope and understanding gate and the PR gate (`not used` for spec/ticket gates, never `skipped`).
 - Keep `README.md` in sync whenever a skill is added, renamed, or removed.
+- Use stacked PRs when work spans dependent tickets or layers (such as an enabling refactor before a behavior change), with each PR targeting the branch it builds on and layers merged bottom-up. Keep cohesive single-layer edits as one PR.
 - Install with `bunx --bun skills add eyenalxai/skills -g -s '*' -a universal -y`.
 - This fork targets the universal agent.
 
