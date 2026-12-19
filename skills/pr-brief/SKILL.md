@@ -1,30 +1,35 @@
 ---
 name: pr-brief
-description: "Walk the user through a single PR or branch on one screen: verdict, size bar, Mermaid change map, confidence, and risk."
+description: "Walk the user through a PR, branch, or PR stack on one screen: verdict, size bar, Mermaid change map, confidence, and risk."
 ---
 
 # PR brief
 
-One PR per message. The reviewer should know what it does, how big it is and where it lands in ten seconds, before reading any detail.
+One PR per brief. The reviewer should know what it does, how big it is, and where it lands in ten seconds, before reading any detail. For a stack, brief each layer separately in bottom-up merge order against its own base branch.
 
 ## Gather (never guess)
 
 Suggested reruns are not proof the tests passed. Inspect the branch directly:
 
 ```sh
-B=$(git merge-base origin/main HEAD)
-git log --oneline $B..HEAD          # every commit must belong to this PR
-git diff --numstat $B HEAD          # bucket by top folder under src/, plus tests, docs/scripts, config
+BASE=$(gh pr view <n> --json baseRefName -q .baseRefName)   # or main for a local branch
+git fetch origin "$BASE"
+B=$(git merge-base "origin/$BASE" HEAD)
+git log --oneline "$B..HEAD"        # every commit must belong to this PR
+git diff --numstat "$B" HEAD        # bucket by top folder under src/, plus tests, docs/scripts, config
 ```
 
-Before writing the brief, check that the commit list holds only this PR's work. Stray commits, such as unreviewed visible work riding along or already-shipped commits from an old base, are a blocker. Say so on the first line and stop.
+Diff against the PR's own base branch. Diffing a stacked layer against `main` pulls lower layers into the commit list and inflates the size bar.
+
+Before writing the brief, check that the commit list holds only this PR's work. Stray commits, such as unreviewed visible work riding along, commits already in the base branch, or lower-layer commits from an un-rebased stack, are a blocker. Say so on the first line and stop.
 
 ## Format
 
 ```
-### <PR title in plain words> · <branch> · <status: ready / in review / needs you>
+### <PR title in plain words> · <branch> -> <base> · <status: ready / in review / needs you>
 
 **PR:** [#12345](https://github.com/<owner>/<repo>/pull/12345) · preview link if there is one
+**Stack:** layer <N> of <M> · <merges first | after [#<prev>](<url>)> · unlocks <next layer> *(stacked PRs only)*
 
 **What changes for people:** one sentence.
 **Ask:** ship / review the video / pick an option. -> My pick: ...
@@ -48,6 +53,7 @@ Before writing the brief, check that the commit list holds only this PR's work. 
 ## Rules
 
 - Always link the PR as a full clickable URL on the line under the heading, plus a preview link if one exists. Never just "#12345".
+- Show the base branch in the heading. For a stack, brief each layer separately in bottom-up merge order so each review stays scoped to one diff.
 - Plain words first. Use file names only in the table and the diagram.
 - The size bar is real-code vs tests vs docs. Focus on how much of it is app code.
 - Put **Confidence** and **Risk** on their own separate lines so both stand out immediately.

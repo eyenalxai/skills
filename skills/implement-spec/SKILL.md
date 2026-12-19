@@ -16,29 +16,24 @@ Read the mission document first. Both the **scope and spec gate** and the **tick
 
 ## Steps
 
-1. **Load the graph.** Read the spec, tickets, mission record, concurrency cap (default 10 unless Decisions overrides it), and PR model (stacked per-ticket PRs by default; one integration PR only if recorded in Decisions).
+1. **Load the graph.** Read the spec, tickets, mission record, and concurrency cap (default 10 unless Decisions overrides it). Each ticket delivers one PR, branched from `main` when independent or stacked on its blocker's branch when dependent.
 2. **Optional shared exploration.** If several tickets touch unfamiliar areas, run one exploration subagent to write shared notes outside the repo (e.g., OS temp dir). One pass is cheaper than repeating the same search in every worker.
 3. **Claim the frontier.** Assign every ready ticket to yourself in Linear before spawning workers so another session does not grab it. Release the claim if a worker fails before opening a PR.
-4. **Prepare stack bases** using the stacking rule in `implement`:
+4. **Prepare branch bases** using the rule in `implement`:
    - No blockers: branch from `main` (or the mission's named base commit).
    - One unmerged blocker: branch from the blocker's branch once that branch exposes the needed interface (you do not need to wait for the blocker's PR to merge).
    - Multiple blockers: wait until all but one merge, then branch from the last.
-   - Integration-PR mode: create the integration branch and branch every worker from it.
 5. **Spawn one worker per frontier ticket** (up to the cap), each in its own worktree/checkout. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch; never copy-paste specs that can drift). Each worker follows the `implement` build contract:
-   - confirm its checkout is based on its stack base;
+   - confirm its checkout is based on its target base branch;
    - load `tdd` when the ticket has a code seam (plus `api-design`/`effect` where relevant, and `simplify` if cleanup is warranted);
-   - commit to its layer, rebase onto its stack base, and open one GitHub PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR; never fail silently).
+   - commit to its layer, rebase onto its base branch, and open one GitHub PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR; never fail silently).
 6. **Review each PR.** Load `code-review` against each layer's base branch with the ticket as spec source. Run wave reviews concurrently when supported. Never ask a worker still implementing to review its own diff. Fix the findings (using `simplify` for structural cleanup) and shape each PR body with `pr`.
 7. **Clean up worktrees.** Remove worker worktrees once branches are pushed and PRs are open, but **keep all branches** until merged (deleting a base branch closes stacked PRs above it).
 8. **Report bottom-up and stop.** Load `pr-brief` to present each PR in merge order (clickable URL, base branch, size bar, change map, confidence, risk). Name the next frontier in plain words (keep head SHAs in the PR). Wait for the owner to merge bottom-up.
 
-## Integration PR mode
-
-When the owner requested one integration PR: merge each worker branch into the integration branch (using a merger subagent if needed), run `code-review` against the integration base using the full spec as spec source, shape the single PR body with `pr`, and present it with `pr-brief`.
-
 ## After a merge
 
-Retarget the next layer's PR to `main`, fetch `origin`, and rebase it on the merge commit. If the merge unblocks new tickets, start them up to the cap (stay in this session if context holds; otherwise hand off). If asked to merge, use a merge commit.
+When a stack's bottom PR merges, retarget the next layer's PR to `main`, fetch `origin`, and rebase that branch onto `origin/main`. Then rebase each layer above onto the updated branch beneath it so every open PR shows only its own diff. If the merge unblocks new tickets, start them up to the cap (stay in this session if context holds; otherwise hand off). If asked to merge, use a merge commit.
 
 Once every ticket is merged, close the parent spec issue with a neutral comment linking the merged PRs (ticket PRs close tickets, not the spec).
 

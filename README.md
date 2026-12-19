@@ -22,7 +22,7 @@ Kept in `skills/` like every other skill:
 - **simplify**: Behavior-preserving deletion of unnecessary concepts, state, and indirection (used during build and review when warranted).
 - **first-principles**: Breaking through claimed tool, API, or library limitations (loaded from `diagnosing-bugs`, `research`, `grilling`).
 - **catch-up**: Short plain-English status summaries (used by `/mission status`, `router`, and `handoff`).
-- **pr-brief**: One-screen PR walkthrough with verdict, size bar, Mermaid change map, confidence, and risk (used for PR handback after `pr`).
+- **pr-brief**: One-screen PR or stack walkthrough with verdict, size bar, Mermaid change map, confidence, and risk (used for PR handback after `pr`).
 - **effect**: Production Effect v4 TypeScript guide (loaded when touching Effect code).
 
 ## Entry point
@@ -42,7 +42,7 @@ A mission:
 - runs ready frontiers up to a cap of 10 tickets, stacking dependent tickets by blocking edge;
 - builds a 1-ticket frontier with `implement` and a multi-ticket frontier with `implement-spec` (one subagent worker per ticket where checkouts can be isolated), handing off only when work travels or context fills up;
 - keeps one work item record and reference index updated only at boundaries, in neutral current-state language with no history;
-- ends at one PR per ticket, shaped by `pr`, presented with `pr-brief`, and merged bottom-up for stacks.
+- ends at one PR per ticket or layer (stacked when work builds on unmerged layers), shaped by `pr`, presented with `pr-brief`, and merged bottom-up for stacks.
 
 Commands: `/mission continue`, `/mission status`, `/mission handoff`, `/mission done`.
 
@@ -67,11 +67,11 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 - **prototype**: Build throwaway logic or UI prototypes to answer a concrete design question fast.
 - **to-spec**: Synthesize settled decisions into a spec draft without re-interviewing, published after the scope and spec gate.
 - **to-tickets**: Cut an approved spec into vertical tracer-bullet tickets with surface ownership and blocking edges.
-- **implement**: Canonical single-ticket worker contract: build one approved ticket with `tdd` at agreed seams, run `simplify` when warranted, run `code-review`, shape the PR with `pr`, and hand back via `pr-brief`.
+- **implement**: Canonical single-ticket worker contract: build one approved ticket or change (single PR, or a small stack of dependent layers) with `tdd` at agreed seams, run `simplify` when warranted, run `code-review`, shape each PR with `pr`, and hand back via `pr-brief`.
 - **implement-spec**: Crew chief for frontiers of 2+ tickets: isolated subagent workers following `implement`, stacked by edge, per-PR review, bottom-up `pr-brief` handback.
 - **tdd**: Strict vertical-slice red-green loop run at approved seams.
 - **code-review**: Two-axis review (Standards and Spec) in parallel subagents reported side by side.
-- **pr**: Shape the pull request body with gate status, visual summary, before/after evidence, unlock, and merge danger, handing back via `pr-brief`.
+- **pr**: Shape a pull request body (single or stacked) with gate status, visual summary, before/after evidence, unlock, and merge danger, handing back via `pr-brief`.
 - **diagnosing-bugs**: Tight repro loop, minimization, ranked hypotheses, targeted instrumentation, and gated regression fix.
 - **triage**: Verify incoming issues and external PRs and write agent-ready briefs.
 - **codebase-design**: Deep-module vocabulary and parallel `DESIGN-IT-TWICE.md` interface comparisons, paired with `api-design`.
@@ -84,7 +84,7 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 - **api-design**: Six lenses for API and module boundary design and auditing.
 - **simplify**: Behavior-preserving deletion of unnecessary concepts, state, and indirection.
 - **first-principles**: Breaking through claimed tool, API, or library limitations.
-- **pr-brief**: One-screen PR walkthrough with verdict, size bar, change map, confidence, and risk.
+- **pr-brief**: One-screen PR or stack walkthrough with verdict, size bar, change map, confidence, and risk.
 - **effect**: Production Effect v4 TypeScript guide.
 
 ### Handoff

@@ -30,6 +30,12 @@ Rules for every PR body:
 - Use terms from the codebase. Skip preambles.
 - End with `Closes <issue>` if the PR finishes the issue, or `Refs <issue>` if it stays open.
 
+## Stacked PRs
+
+When work splits into dependent layers, target the bottom PR at `main` (or the mission's base commit) and each layer above at the branch beneath it so GitHub renders only that layer's diff.
+
+A stack shares the mission's authorizing gates, and merging each layer bottom-up approves that layer's PR gate. In `## Why`, note the layer's position and link the PR below. In `## What this unlocks`, name the next layer or capability. Use `Closes <issue>` on the PR that finishes its ticket or change, and `Refs <issue>` on lower layers that leave the issue or parent spec open.
+
 ## Template
 
 ```markdown
@@ -66,6 +72,6 @@ See [VISUALS.md](VISUALS.md) for diagram, tree, and diff-sketch shapes.
 
 ## Owner handback
 
-Load `pr-brief` to present the PR in chat (clickable URL, size bar, Mermaid change map, confidence, and risk). Keep head SHAs in the PR; the owner decides the merge, not the SHA.
+Load `pr-brief` to present the PR in chat (clickable URL, base branch, size bar, Mermaid change map, confidence, and risk). For a stack, present each layer bottom-up in merge order. Keep head SHAs in the PR; the owner decides the merge, not the SHA.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

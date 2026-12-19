@@ -7,7 +7,7 @@ description: "Walk the user through open decisions strictly one per message in p
 
 Walk the user through open decisions **strictly one per message** so they build the mental model fast and decide in their own words (often by voice, at a desk or on a phone).
 
-For a status summary before making calls, use `catch-up`. When the decision is about a fresh pull request or branch to review or merge, brief it first: a clickable link, how big it is, which areas it touches, a small call-path diagram, the proof, and the risk.
+For a status summary before making calls, use `catch-up`. When the decision is about a fresh pull request, PR stack, or branch to review or merge, brief it first: a clickable link, how big it is, which areas it touches, a small call-path diagram, the proof, and the risk.
 
 ## The loop
 
