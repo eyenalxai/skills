@@ -94,6 +94,6 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 ### Utilities
 
 - **pushback**: Check a challenged claim with a falsifiable test before replying; stop on failure and leave preferences to the owner.
-- **improve-codebase-architecture**: Audit shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests with `api-design` and `simplify`; produce an HTML report and ranked JSON plan marked not source of truth.
+- **improve-codebase-architecture**: Audit shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests with `api-design` and `simplify`; render the full plan in chat with Mermaid diagrams and write a ranked JSON plan marked not source of truth.
 - **to-questionnaire**: Turn a decision you cannot answer alone into a crisp discovery questionnaire for one recipient.
 - **wait-what**: Stop and re-pitch the last message in plain English.
