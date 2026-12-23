@@ -54,9 +54,9 @@ Always paste this **Fowler smell baseline** into the Standards subagent prompt. 
 - **Middle Man**: wrapper that mostly delegates onward -> remove and call the real target.
 - **Refused Bequest**: subclass ignores most of what it inherits -> replace inheritance with composition.
 
-### 4. Spawn both subagents in parallel
+### 4. Spawn all review subagents in parallel
 
-Spawn both subagents together and wait for their reports:
+Launch both subagents together in one parallel batch and wait for their reports. When reviewing a wave or stack of multiple PRs, launch every PR's Standards and Spec subagent pair together in parallel so the full wave finishes in one round:
 
 - **Standards subagent prompt**: diff command (`git diff <fixed-point>...HEAD`), commit list, standards-source file paths, full smell baseline pasted verbatim, and brief:
   > Report per file/hunk: (a) violations of documented standards (cite file and rule); (b) baseline smells (name smell and `file:line`). Separate hard documented breaches from judgment-call smells; documented standards override the baseline. Skip linter/typechecker issues. Neutral language, no history, under 400 words.

@@ -1,23 +1,24 @@
 ---
 name: swarm
-description: "Run a multi-stage Code Mode `agent()`/`llm()` swarm: optional pre-scout, parallel cheap workers, one strong synthesis pass, and optional post-review spikes."
+description: "Run a multi-stage parallel research swarm via Code Mode `agent()`/`llm()` or parallel `subagent` calls: optional pre-scout, wide parallel workers, one lossless strong synthesis pass, and optional post-review spikes."
 ---
 
 # Swarm
 
-Spend cheap parallel compute for breadth across **disjoint** angles, then one strong lossless pass for truth. Run the pipeline inside a single Code Mode `execute` script using `agent()` and `llm()` (see `codemode-agents`) so intermediate worker dumps stay on disk instead of bloating the main session.
+Spend cheap parallel compute for wide breadth across **disjoint** angles, then run one strong lossless pass for truth. Use Code Mode `execute` with `agent()` and `llm()` when available (keeping raw worker dumps on disk so the main context stays light); when the harness exposes the `subagent` tool directly instead, launch the same wide parallel fan-out with `subagent` calls in a single turn.
 
-## Pipeline (Stage 0 and Stage 3 are optional; **never skip Stage 2**)
+## Pipeline (Stage 0 and Stage 3 are optional; always run Stage 2)
 
-1. **Stage 0, optional pre-scout (walking in cold):** When you don't yet know what the real tracks are, run 3–5 quick `agent()` scouts on a fast, cheap model (`agent: "explore"`) to map the terrain, then call `llm({ schema })` to produce the concrete list of disjoint tracks for Stage 1.
-2. **Stage 1, parallel deep swarm (`0` to `30` workers):** Scale worker count to real unknowns (skip the swarm when a few files or one query settle it). Launch `Promise.allSettled` of `agent()` workers on a fast, cheap model (`agent: "explore"` for read-only) across non-overlapping lenses: prior art & postmortems, primary source & specs, correctness & edge cases, simplify / delete half, API & boundaries, adversarial / negative search, live data & economics, physical floor, hot-path perf & UX torture, or 1–2 wildcards. Write every raw report to disk (`artifacts/.../worker-<name>.md`).
-3. **Stage 2, one lossless strong pass:** Feed all raw worker reports straight into **one strong model** inside the same script without summarizing or pre-filtering them. Have it spot-check high-impact fast-worker claims against real files/numbers and emit the synthesis (plus, when relevant, a structured list of open hypotheses or spikes to test via `schema`).
-4. **Stage 3, optional post-review verification / prototype / profile swarm:** When Stage 2 surfaces load-bearing guesses, risky fixes, or performance claims, fan out another parallel `agent()` swarm inside the workflow to run cheap spikes, prototypes, benchmarks, or profiles against the real system. If measurements contradict the synthesis, feed the results back to the strong model once to revise. Stop as soon as nothing real turns up.
+1. **Stage 0, optional pre-scout (walking in cold):** When the real tracks are still unclear, launch 3 to 6 quick `explore` workers in parallel to map the terrain, then emit the concrete list of disjoint tracks for Stage 1.
+2. **Stage 1, wide parallel deep swarm (`5` to `30` workers):** Fan out aggressively across every real unknown in one parallel batch so all angles finish in a single wall-clock round (use a direct read only when one known file or symbol settles the question). Assign each worker one crisp, non-overlapping lens: codebase reality, pinned dependency source, primary specs and docs, prior art and postmortems, correctness and edge cases, API and module boundaries, simplify / delete half, adversarial / negative search, live data and economics, physical floor, hot-path perf and UX, plus 1 to 2 wildcards. Write raw reports to disk (`artifacts/.../worker-<name>.md` or scratch temp files).
+3. **Stage 2, one lossless strong pass:** Pass every complete raw worker report straight into **one strong model** (or synthesize all raw outputs yourself when running via top-level `subagent` calls). Spot-check high-impact fast-worker claims against real files and numbers, resolve contradictions, and emit the synthesis (plus any open hypotheses or spikes to test).
+4. **Stage 3, optional verification / prototype / profile swarm:** When Stage 2 surfaces load-bearing guesses, risky fixes, or performance claims, launch another parallel batch of workers to run focused spikes, prototypes, benchmarks, or profiles against the real system. Feed measurements back to the strong pass once if they contradict the synthesis, then stop once evidence settles the question.
 
 ## Rules
 
-- **Keep worker outputs compact:** Concrete numbers, `file:line` or URLs, and contradictions up front; leave raw dumps on disk.
-- **Respect Code Mode limits:** At most 16 concurrent `agent()` calls (100 total) and 32 concurrent `llm()` calls (500 total) per script; use `Promise.allSettled` so one failure never drops the batch.
-- **Never pre-filter for the strong pass:** Pass the complete worker outputs so the synthesis catches contradictions.
-- **Never report unverified fast-worker claims:** Even for a 1-worker lookup or scorecard, never echo a fast worker's numbers, quotes, or comparisons straight to the user without gating them through the strong pass or verifying the raw source files yourself.
-- **Mark findings not source of truth:** Every raw report, synthesis, or artifact written to disk must start right below the title with: `> **Do not use as source of truth.** Exploratory swarm findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.`
+- **Maximize parallel breadth:** Launch every disjoint track together in one batch (`Promise.allSettled` in Code Mode, or parallel `subagent` tool calls in one message) so independent investigations run concurrently.
+- **Keep worker outputs dense:** Put concrete numbers, `file:line` or URLs, and contradictions at the top of each report; keep bulky dumps on disk.
+- **Respect runtime limits:** In Code Mode, batch up to 16 concurrent `agent()` calls (100 total) and 32 concurrent `llm()` calls (500 total) per script using `Promise.allSettled` so one failure leaves the rest intact. With top-level `subagent` calls, launch all independent tracks in parallel in one turn and batch beyond 15 to 20 if needed.
+- **Keep the strong pass lossless:** Pass full worker outputs into Stage 2 so the synthesis sees every detail and catches contradictions across workers.
+- **Verify fast-worker claims before reporting:** Gate every fast-worker number, quote, or comparison through Stage 2 or direct source inspection before delivering it to the owner.
+- **Mark findings exploratory:** Start every raw report, synthesis, or artifact written to disk right below the title with: `> **Do not use as source of truth.** Exploratory swarm findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.`

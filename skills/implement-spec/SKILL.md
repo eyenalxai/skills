@@ -16,18 +16,18 @@ Read the mission document first. Both the **scope and spec gate** and the **tick
 
 ## Steps
 
-1. **Load the graph.** Read the spec, tickets, mission record, and concurrency cap (default 10 unless Decisions overrides it). Each ticket delivers one PR, branched from `main` when independent or stacked on its blocker's branch when dependent.
-2. **Optional shared exploration.** If several tickets touch unfamiliar areas, run one exploration subagent to write shared notes outside the repo (e.g., OS temp dir). One pass is cheaper than repeating the same search in every worker.
-3. **Claim the frontier.** Assign every ready ticket to yourself in Linear before spawning workers so another session does not grab it. Release the claim if a worker fails before opening a PR.
+1. **Load the graph.** Read the spec, tickets, mission record, and concurrency cap (default 20 unless Decisions overrides it). Each ticket delivers one PR, branched from `main` when independent or stacked on its blocker's branch when dependent.
+2. **Optional shared exploration.** If several tickets touch unfamiliar areas, launch parallel exploration subagents to write shared notes outside the repo (e.g., OS temp dir). One shared pass is faster than repeating the same search in every worker.
+3. **Claim the frontier.** Assign every ready ticket to yourself in Linear before spawning workers so another session stays off them. Release the claim if a worker fails before opening a PR.
 4. **Prepare branch bases** using the rule in `implement`:
    - No blockers: branch from `main` (or the mission's named base commit).
-   - One unmerged blocker: branch from the blocker's branch once that branch exposes the needed interface (you do not need to wait for the blocker's PR to merge).
+   - One unmerged blocker: branch from the blocker's branch once that branch exposes the needed interface so dependent layers run in parallel.
    - Multiple blockers: wait until all but one merge, then branch from the last.
-5. **Spawn one worker per frontier ticket** (up to the cap), each in its own worktree/checkout. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch; never copy-paste specs that can drift). Each worker follows the `implement` build contract:
+5. **Launch the full frontier in parallel** (up to 20 workers per wave), one isolated worker subagent per ready ticket in its own worktree/checkout. Launch the whole ready batch together in one turn so independent tickets progress concurrently. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch). Each worker follows the `implement` build contract:
    - confirm its checkout is based on its target base branch;
    - load `tdd` when the ticket has a code seam (plus `api-design`/`effect` where relevant, and `simplify` if cleanup is warranted);
-   - commit to its layer, rebase onto its base branch, and open one GitHub PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR; never fail silently).
-6. **Review each PR.** Load `code-review` against each layer's base branch with the ticket as spec source. Run wave reviews concurrently when supported. Never ask a worker still implementing to review its own diff. Fix the findings (using `simplify` for structural cleanup) and shape each PR body with `pr`.
+   - commit to its layer, rebase onto its base branch, and open one GitHub PR against that base with `Closes <ticket>` (or report the branch and blocker if it cannot open a PR).
+6. **Review every wave PR in parallel.** Load `code-review` against each layer's base branch with the ticket as spec source. Launch Standards and Spec review subagents concurrently across every open PR in the wave, using fresh review subagents independent from the implementing workers. Fix findings (using `simplify` for structural cleanup) and shape each PR body with `pr`.
 7. **Clean up worktrees.** Remove worker worktrees once branches are pushed and PRs are open, but **keep all branches** until merged (deleting a base branch closes stacked PRs above it).
 8. **Report bottom-up and stop.** Load `pr-brief` to present each PR in merge order (clickable URL, base branch, size bar, change map, confidence, risk). Name the next frontier in plain words (keep head SHAs in the PR). Wait for the owner to merge bottom-up.
 
