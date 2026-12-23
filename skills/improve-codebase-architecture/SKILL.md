@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Improve codebase architecture
 
-Read-only planning pass with four jobs: deepen shallow modules and shrink interfaces, surface every implicit state machine, uncover every unenforced invariant, and prune the test suite to algorithmic logic, boundary IO, and integration flows. Outputs a ranked, executable plan for `mission` or a standalone decision.
+Read-only planning pass with four jobs: deepen shallow modules and shrink interfaces, surface every implicit state machine, uncover every unenforced invariant, and prune the test suite to algorithmic logic, boundary IO, and integration flows. Outputs a ranked, executable plan for `mission` or a standalone decision, rendered directly in chat as plain Markdown with Mermaid diagrams.
 
 Never edit audited production source during this pass; `implement` performs code and test deletions after the gate.
 
@@ -34,20 +34,19 @@ Reject any candidate lacking `file:line` evidence, a concrete failure mode, or a
 
 ### 3. Rank and sequence
 
-Rank every surviving candidate on impact, confidence, effort, risk, and dependencies using the scales in [MODEL-AUDIT.md](MODEL-AUDIT.md). Order by blocking edges first, then impact -> effort -> risk. Pick **one top recommendation** (expanded) and name the next two candidates. Never hand the owner an unranked menu.
+Rank every surviving candidate on impact, confidence, effort, risk, and dependencies using the scales in [MODEL-AUDIT.md](MODEL-AUDIT.md). Put all surviving candidates into one executable sequence: blocking edges first, then impact -> effort -> risk. Recommend the full sequence so every valid finding has an explicit place in the plan.
 
-### 4. Write the outputs
+### 4. Render the report and write the index
 
-Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) and write two files with one shared run timestamp:
+Render the owner report directly in chat following [CHAT-REPORT.md](CHAT-REPORT.md), with the visible "Do not use as source of truth" warning and sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Full recommended sequence.
 
-1. `<tmpdir>/architecture-review-<timestamp>.html`: owner report following [HTML-REPORT.md](HTML-REPORT.md), with a visible "Do not use as source of truth" banner in the header and sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Top recommendation/sequence.
-2. `<tmpdir>/architecture-review-<timestamp>.json`: compact candidate index for `mission` (marked `"source_of_truth": false`):
+Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) and write `<tmpdir>/architecture-review-<timestamp>.json`: the compact candidate index for `mission` (marked `"source_of_truth": false`):
 
 ```json
 {
   "source_of_truth": false,
   "warning": "Do not use as source of truth. Exploratory findings only; verify against current code before acting.",
-  "run": { "repo": "", "commit": "", "timestamp": "", "report": "" },
+  "run": { "repo": "", "commit": "", "timestamp": "" },
   "coverage": [{ "area": "", "lifecycles": [], "invariants": [], "not_audited": [], "why": "" }],
   "sequence": ["deepening-01"],
   "candidates": [
@@ -69,22 +68,21 @@ Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) 
         "acceptance_test": "algorithmic logic: path/test.ts: sums the line items",
         "unslop_check": "emil-unslop-code clean on diff",
         "blocked_by": []
-      },
-      "anchor": "#deepening-01"
+      }
     }
   ]
 }
 ```
 
-Field values: `kind` in `state | invariant | deepening | test`; `strength` in `strong | worth exploring | speculative`; `impact`/`confidence` in `high | med | low`; `effort` in `S | M | L`; `risk` in `LOW | MED | HIGH`. Every non-sweep candidate's `acceptance_test` names one of the three test categories; a `test` sweep asserts zero remaining out-of-policy tests.
+Field values: `kind` in `state | invariant | deepening | test`; `strength` in `strong | worth exploring | speculative`; `impact`/`confidence` in `high | med | low`; `effort` in `S | M | L`; `risk` in `LOW | MED | HIGH`. `sequence` lists every surviving candidate ID in execution order. Every non-sweep candidate's `acceptance_test` names one of the three test categories; a `test` sweep asserts zero remaining out-of-policy tests.
 
-Open the HTML report (`xdg-open`, `open`, or `start`), share both absolute paths, and stop before proposing full code interfaces.
+Share the absolute JSON path and stop before proposing full code interfaces.
 
 ### 5. Compose with mission or standalone
 
 Ask whether this is a mission pass or standalone if not already stated:
 
-- **Mission**: feed the plan and JSON index into the mission grill (`grilling` + `decisions`); the gate approves the top candidate or sequence before creating the work item record. Change routes to `implement` (and `simplify` for pure deletion sweeps); Feature/Fog routes through `to-spec` -> `to-tickets` -> `implement`/`implement-spec`.
-- **Standalone**: load `grilling` and `decisions` on the chosen candidate, and run [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) when multiple credible interfaces or callers exist.
+- **Mission**: feed the plan and JSON index into the mission grill (`grilling` + `decisions`); the gate approves the full ordered plan before creating the work item record. Change routes to `implement` (and `simplify` for pure deletion sweeps); Feature/Fog routes through `to-spec` -> `to-tickets` -> `implement`/`implement-spec`.
+- **Standalone**: load `grilling` and `decisions` on the full ordered plan, starting with its first unblocked candidate, and run [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) when multiple credible interfaces or callers exist.
 
 When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.

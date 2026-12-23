@@ -20,7 +20,7 @@ For each entity, reconstruct:
 
 Answer: implicit states, external vs. internal events, where guards live, whether side effects run inside or after transitions, persistence shape, representable illegal transitions, unreachable legal transitions, and retry/concurrency/out-of-order behavior. Mark undecided edges `unknown`; never invent plausible transitions.
 
-Render one compact Mermaid `stateDiagram-v2` per entity (dashed edges for unknown/unenforced transitions).
+Render the current state machine and the recommended one as compact Mermaid `stateDiagram-v2` diagrams in the report (dashed edges for unknown/unenforced transitions).
 
 Recommend the smallest representation that eliminates illegal states:
 1. **Typed state union + pure `transition(state, event)`**: default for in-process logic.
@@ -96,7 +96,7 @@ Score every candidate on five explicit axes (never collapse into one score that 
 - **Risk**: `LOW` | `MED` | `HIGH` + one-line reason.
 - **Dependency**: blocking candidate IDs or `none`.
 
-Sequence by `blocked_by` first, then `impact` (high -> low), `effort` (S -> L), `risk` (LOW -> HIGH). Defer `HIGH`-risk items unless they block other candidates. Expand #1 as the top recommendation and name #2 and #3.
+Sequence by `blocked_by` first, then `impact` (high -> low), `effort` (S -> L), `risk` (LOW -> HIGH). Place `HIGH`-risk items last unless they block another candidate. Include and expand every surviving candidate in the recommended sequence.
 
 ## Coverage table
 
@@ -109,7 +109,7 @@ Pair with the test inventory summary from [TEST-POLICY.md](TEST-POLICY.md).
 
 Every state, invariant, and deepening candidate uses this shape (test sweeps use [TEST-POLICY.md](TEST-POLICY.md)):
 
-### [KIND-NN] Short imperative title
+**[KIND-NN] Short imperative title**
 
 - **Evidence**: `path/file.ts:123` (strongest sites).
 - **Failure mode**: concrete corruption, stuck state, or wrong result.
