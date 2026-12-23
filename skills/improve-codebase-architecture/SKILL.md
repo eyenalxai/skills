@@ -34,11 +34,11 @@ Reject any candidate lacking `file:line` evidence, a concrete failure mode, or a
 
 ### 3. Rank and sequence
 
-Rank every surviving candidate on impact, confidence, effort, risk, and dependencies using the scales in [MODEL-AUDIT.md](MODEL-AUDIT.md). Put every surviving candidate into one executable sequence: blocking edges first, then impact -> effort -> risk. Recommend the full sequence; never cap it at a top-N subset because dropped findings leave valid work unowned. Never hand the owner an unordered menu.
+Rank every surviving candidate on impact, confidence, effort, risk, and dependencies using the scales in [MODEL-AUDIT.md](MODEL-AUDIT.md). Put all surviving candidates into one executable sequence: blocking edges first, then impact -> effort -> risk. Recommend the full sequence so every valid finding has an explicit place in the plan.
 
 ### 4. Render the report and write the index
 
-Render the owner report directly in chat following [CHAT-REPORT.md](CHAT-REPORT.md), with the visible "Do not use as source of truth" warning and sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Full recommended sequence. Never write or open an HTML report.
+Render the owner report directly in chat following [CHAT-REPORT.md](CHAT-REPORT.md), with the visible "Do not use as source of truth" warning and sections in order: Coverage (including test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Full recommended sequence.
 
 Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) and write `<tmpdir>/architecture-review-<timestamp>.json`: the compact candidate index for `mission` (marked `"source_of_truth": false`):
 
@@ -74,9 +74,9 @@ Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) 
 }
 ```
 
-Field values: `kind` in `state | invariant | deepening | test`; `strength` in `strong | worth exploring | speculative`; `impact`/`confidence` in `high | med | low`; `effort` in `S | M | L`; `risk` in `LOW | MED | HIGH`. `sequence` lists every candidate ID in execution order, never a subset. Every non-sweep candidate's `acceptance_test` names one of the three test categories; a `test` sweep asserts zero remaining out-of-policy tests.
+Field values: `kind` in `state | invariant | deepening | test`; `strength` in `strong | worth exploring | speculative`; `impact`/`confidence` in `high | med | low`; `effort` in `S | M | L`; `risk` in `LOW | MED | HIGH`. `sequence` lists every surviving candidate ID in execution order. Every non-sweep candidate's `acceptance_test` names one of the three test categories; a `test` sweep asserts zero remaining out-of-policy tests.
 
-Share the absolute JSON path and stop before proposing full code interfaces. The owner report lives in chat only; do not create a report file or browser artifact.
+Share the absolute JSON path and stop before proposing full code interfaces.
 
 ### 5. Compose with mission or standalone
 

@@ -96,7 +96,7 @@ Score every candidate on five explicit axes (never collapse into one score that 
 - **Risk**: `LOW` | `MED` | `HIGH` + one-line reason.
 - **Dependency**: blocking candidate IDs or `none`.
 
-Sequence by `blocked_by` first, then `impact` (high -> low), `effort` (S -> L), `risk` (LOW -> HIGH). Keep `HIGH`-risk items last unless they block another candidate; never drop them from the sequence. Expand every candidate into the full plan; never recommend only #1 or name just the next two.
+Sequence by `blocked_by` first, then `impact` (high -> low), `effort` (S -> L), `risk` (LOW -> HIGH). Place `HIGH`-risk items last unless they block another candidate. Include and expand every surviving candidate in the recommended sequence.
 
 ## Coverage table
 
