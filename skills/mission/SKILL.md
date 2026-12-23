@@ -60,7 +60,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
 
 1. **Orient.** Read `AGENTS.md` and `docs/agents/issue-tracker.md`. Before any Linear operation, load the `rata` skill with the Skill tool. Check Linear for an existing matching issue.
 2. **Classify** with the scope tree above. Do **not** create or update a mission record yet. The one exception is a Fog path, where `wayfinder` creates its map before decision gates.
-3. **Ground facts before asking.** If facts are missing or the codebase is unfamiliar, load `research` (which uses `swarm`) before asking questions. Asking the owner findable facts wastes rounds and builds questions on wrong assumptions.
+3. **Ground facts before asking.** If facts are missing or the codebase is unfamiliar, load `research` (which uses `swarm`) and fan out parallel subagents across every disjoint unknown before asking questions. Grounding facts in parallel saves rounds and keeps questions accurate.
 4. **Grill.** Load `grilling` and `decisions` (plus `diagnosing-bugs` for a Bug, `first-principles` for a claimed limit, `api-design` when designing module or API shape, or `improve-codebase-architecture` for a full architecture pass). Even when a spec or issue already exists, run a short grill to confirm the open frontier is empty.
 5. **Draft design (Feature / Fog).**
    - On Fog: load `wayfinder` and resolve every decision ticket first; the map is the record.
@@ -74,7 +74,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
    - When claiming an existing issue, append the record sections without overwriting the original report.
 8. **Route the build.**
    - Change, Bug, Trivial, or a 1-ticket frontier: load `implement`.
-   - Feature or Fog after `to-tickets` and the Tickets gate, with 2+ ready tickets: load `implement-spec` (mission session acts as crew chief, spawns up to 10 subagent workers stacked by blocking edge, reviews each PR, reports bottom-up).
+   - Feature or Fog after `to-tickets` and the Tickets gate, with 2+ ready tickets: load `implement-spec` (mission session acts as crew chief, launches the full ready frontier in parallel up to 20 isolated subagent workers stacked by blocking edge, runs `code-review` across all wave PRs in parallel, and reports bottom-up).
 
 ## Phase contracts
 
@@ -104,7 +104,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
 ## Record hygiene and references
 
 - **Snapshot at boundaries only.** Update the record at a gate, at a handoff, on a scope change, or to fix a false record. Never post per-decision comments; the PR carries its own status.
-- **Frontier cap.** Default concurrency cap is 10 ready tickets per wave. Never queue a ready ticket behind an unmerged PR when the graph allows it to run or stack. Record any owner-chosen cap override in Decisions.
+- **Frontier cap.** Default concurrency cap is 20 ready tickets per wave. Launch every ready ticket in the frontier in one parallel batch (up to the cap), stacking dependent tickets on their blocker branch as soon as that branch exposes the interface. Record any owner-chosen cap override in Decisions.
 - **References.** Track every load-bearing path or URL (code, vendor source, API docs, research, architecture plans) in the record's References table with reason and phase. Verify each entry at session start and mark broken ones `stale: <what changed>`.
 - **Scope changes.** Reclassify cleanly when fog appears, collapses, or grows past one session. Rewrite the record's scope, gates, frontier, and next step to the new current state without narrating the old scope.
 

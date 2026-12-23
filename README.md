@@ -39,7 +39,7 @@ A mission:
 - grounds facts with `research` (`swarm`) before asking questions;
 - runs the grill with `grilling` and `decisions` (one decision per message);
 - gates scope, spec, fog decisions, tickets, and PRs on your approval;
-- runs ready frontiers up to a cap of 10 tickets, stacking dependent tickets by blocking edge;
+- runs ready frontiers up to a cap of 20 tickets, stacking dependent tickets by blocking edge;
 - builds a 1-ticket frontier with `implement` and a multi-ticket frontier with `implement-spec` (one subagent worker per ticket where checkouts can be isolated), handing off only when work travels or context fills up;
 - keeps one work item record and reference index updated only at boundaries, in neutral current-state language with no history;
 - ends at one PR per ticket or layer (stacked when work builds on unmerged layers), shaped by `pr`, presented with `pr-brief`, and merged bottom-up for stacks.
