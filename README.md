@@ -57,6 +57,7 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 ### Mission
 
 - **mission**: Drive work from request to reviewable PRs with scope classification, research, grilling, gates, frontier planning, references, and handoffs.
+- **full-send**: Owner-invoked mode for `mission` that approves every gate after its checklist passes, picks recommended options, reviews each PR, and merges bottom-up without prompts.
 - **router**: Pick the right skill or check live tracker/PR state and return the single next step.
 
 ### Flow
