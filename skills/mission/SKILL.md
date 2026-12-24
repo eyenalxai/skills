@@ -54,18 +54,18 @@ Use stacked PRs when work has dependent layers (blocking ticket edges, or an ena
 
 Any gate that does not belong to the scope is marked `not used`, never `skipped`. When the owner explicitly chooses one PR for multi-session work, record that choice and stay on the Change path; never silently grow a PR.
 
-Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (claimed tool, API, or library limits), `api-design` (module or API boundary design), `improve-codebase-architecture` (full architecture pass before the grill, carrying its plan and index in), `prototype` (question needs runnable code), `simplify` (behavior-preserving deletion and cleanup).
+Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (claimed tool, API, or library limits), `api-design` (module or API boundary design), `improve-codebase-architecture` (full architecture pass before the grill, writing its full report and index to temp and collapsing its brief into the mission's opening brief so one handback carries the full fact base), `prototype` (question needs runnable code), `simplify` (behavior-preserving deletion and cleanup).
 
 ## Start procedure
 
 1. **Orient.** Read `AGENTS.md` and `docs/agents/issue-tracker.md`. Before any Linear operation, load the `rata` skill with the Skill tool. Check Linear for an existing matching issue.
 2. **Classify** with the scope tree above. Do **not** create or update a mission record yet. The one exception is a Fog path, where `wayfinder` creates its map before decision gates.
 3. **Ground facts before asking.** If facts are missing or the codebase is unfamiliar, load `research` (which uses `swarm`) and fan out parallel subagents across every disjoint unknown before asking questions. Grounding facts in parallel saves rounds and keeps questions accurate.
-4. **Grill.** Load `grilling` and `decisions` (plus `diagnosing-bugs` for a Bug, `first-principles` for a claimed limit, `api-design` when designing module or API shape, or `improve-codebase-architecture` for a full architecture pass). Even when a spec or issue already exists, run a short grill to confirm the open frontier is empty.
+4. **Grill.** Load `grilling` and `decisions` (plus `diagnosing-bugs` for a Bug, `first-principles` for a claimed limit, `api-design` when designing module or API shape, or `improve-codebase-architecture` for a full architecture pass). When `improve-codebase-architecture` or `research` runs in the same mission, collapse the available architecture brief, research takeaways, and the first gate (or Decision 1) into a single chat brief so one handback carries the full fact base. Even when a spec or issue already exists, run a short grill to confirm the open frontier is empty.
 5. **Draft design (Feature / Fog).**
    - On Fog: load `wayfinder` and resolve every decision ticket first; the map is the record.
    - Load `to-spec` and draft the spec in conversation as a proposal. Do not publish it yet.
-6. **Present the first gate and stop.** Format the gate call with `decisions` conventions (clear pick, concrete scope or spec, plain Markdown, no question widgets).
+6. **Present the first gate and stop.** Combine it into the step 4 one-screen brief when an architecture pass or research ran so the owner receives one handback. Use `decisions` conventions: clear pick, concrete scope or spec, and plain Markdown.
    - Change / Bug / Trivial: present the problem, constraints, rule changes, file scope (list for small changes, pattern plus exceptions for large ones), flow (including stack layers when splitting the change), and what implementation unlocks.
    - Feature / Fog: present the scope together with the spec draft (solution, user stories, implementation decisions, testing seams, out of scope).
    - Wait for the owner's words. An understanding that does not exist yet cannot be approved, and cutting tickets from an unapproved spec multiplies unapproved decisions.
@@ -82,7 +82,7 @@ Optional detours: `research` (missing facts, runs `swarm`), `first-principles` (
 | --- | --- | --- | --- |
 | Classify | `mission` | Scope and flow | Scope and understanding |
 | Map | `wayfinder` | Decision map | Decision gates |
-| Architecture survey | `improve-codebase-architecture`, `api-design`, `simplify` | Plan and candidate index | Scope and understanding |
+| Architecture survey | `improve-codebase-architecture`, `api-design`, `simplify` | Full report, JSON candidate index, and combined one-screen brief | Scope and understanding |
 | Research | `research`, `swarm` | Cited findings marked not source of truth | Scope and understanding |
 | Limits | `first-principles` | Evidence-backed seam and spike plan | Scope and understanding |
 | Grill and gates | `grilling`, `decisions` | Shared understanding, settled decisions | Scope and understanding |
