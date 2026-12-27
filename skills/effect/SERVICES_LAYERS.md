@@ -59,14 +59,14 @@ export { UserRepo } from "./user-repo.js"
 
 Guidance:
 
-- Do not name the tag class `UserRepo` inside `user-repo.ts`; the module namespace is the domain name.
+- Do not name the tag class `UserRepo` inside `user-repo.ts`. The module namespace is the domain name.
 - Single-file modules self-export their canonical namespace at the bottom: `export * as UserRepo from "./user-repo.js"`.
-- Sibling modules import that namespace from the owning leaf; they do not import through their own aggregate barrel.
+- Sibling modules import that namespace from the owning leaf. They do not import through their own aggregate barrel.
 - Folder and package barrels relay established leaf identities with `export { UserRepo } from "./user-repo.js"`.
-- The resulting `UserRepo.UserRepo === UserRepo` self-reference is harmless; do not use it.
-- Export only intentional surface; keep local schemas, row codecs, helpers, and implementation details unexported.
+- The resulting `UserRepo.UserRepo === UserRepo` self-reference is harmless. Do not use it.
+- Export only intentional surface. Keep local schemas, row codecs, helpers, and implementation details unexported.
 - Do not introduce TypeScript `namespace` declarations for organization.
-- Use a named service class such as `class UserRepo extends Context.Service...` when an external library or existing codebase does not use module namespace style. Upstream docs use that form with `static readonly layer`; in house-style repositories the module namespace with a free `layer` wins.
+- Use a named service class such as `class UserRepo extends Context.Service...` when an external library or existing codebase does not use module namespace style. Upstream docs use that form with `static readonly layer`. In house-style repositories the module namespace with a free `layer` wins.
 
 ## Layer Constructors
 
@@ -89,7 +89,7 @@ Guidance:
 
 ## Background Fibers And Keyed Locks
 
-Layer-owned long-lived consumers follow `STREAMS.md`: a layer that only runs background work is `Layer.effectDiscard(...)` with `Effect.forkScoped` inside. For background work started by an operation, create a `FiberHandle` (one job), `FiberMap` (one job per key), or `FiberSet` in the layer so the layer scope interrupts it.
+Layer-owned long-lived consumers follow `STREAMS.md`. A layer that only runs background work is `Layer.effectDiscard(...)` with `Effect.forkScoped` inside. For background work started by an operation, create a `FiberHandle` (one job), `FiberMap` (one job per key), or `FiberSet` in the layer so the layer scope interrupts it.
 
 `run` forks with the caller's context, including the caller's `Scope`. Wrap the child in `Effect.scoped(...)` so its resources belong to the child, not to the short operation that started it.
 
@@ -101,7 +101,7 @@ const start = Effect.fn("Executions.start")(function* (id: ExecutionId) {
 })
 ```
 
-For per-key mutual exclusion, use an `RcMap` of single-permit semaphores; idle keys are released instead of growing a lock map.
+For per-key mutual exclusion, use an `RcMap` of single-permit semaphores. Idle keys are released instead of growing a lock map.
 
 ```ts
 const locks = yield* RcMap.make({ lookup: (_: string) => Effect.succeed(Semaphore.makeUnsafe(1)) })
@@ -123,7 +123,7 @@ export class PoolMap extends LayerMap.Service<PoolMap>()("@app/PoolMap", {
 const users = yield* listUsers.pipe(Effect.provide(PoolMap.get(tenantId)))
 ```
 
-`listUsers` depends only on `DatabasePool.Service`; `PoolMap.layer` is provided once in the runtime layer, and `PoolMap.invalidate(key)` forces a rebuild on next use. For keyed values and resources that are not layers, read `CACHING.md`.
+`listUsers` depends only on `DatabasePool.Service`. `PoolMap.layer` is provided once in the runtime layer, and `PoolMap.invalidate(key)` forces a rebuild on next use. For keyed values and resources that are not layers, read `CACHING.md`.
 
 ## Runtime Wiring
 
@@ -136,7 +136,7 @@ const users = yield* listUsers.pipe(Effect.provide(PoolMap.get(tenantId)))
 ## Runtime Ownership
 
 - Use one module-scoped `ManagedRuntime` per process or isolate, shared by every handler. Do not create runtimes per request.
-- Never dispose it when the host has no shutdown hook (serverless isolates); warm reuse is the point.
+- Never dispose it when the host has no shutdown hook (serverless isolates). Warm reuse is the point.
 - Layers are memoized for the runtime's lifetime. Pass requests, execution contexts, and per-request connections as operation arguments, never through layers.
 - When a heavy dependency must not block cheap paths, build a cheap tier and a heavy tier that extends it. The heavy tier reuses the cheap tier's built services, and its build failure leaves the cheap tier serving.
 - Runtimes share built layers through one `MemoMap`. Memoization is by layer reference, so both runtimes must name the same `ControlLayer` value, not two calls of a layer factory.
@@ -178,7 +178,7 @@ Guidance:
 - Wrappers go in as extra arguments, never as `.pipe(...)` on the `Effect.fn(...)` result.
 - When inference widens or a signature should be pinned, annotate the generator: `function* (id: UserId): Effect.fn.Return<User, NotFound> { ... }`.
 - Use transforms when the wrapper needs original arguments.
-- Do not build long clever pipelines; one or two transforms is usually enough.
+- Do not build long clever pipelines. One or two transforms is usually enough.
 - Do not use this for local branch-level handling inside the workflow.
 
 ## Operation Error Helpers

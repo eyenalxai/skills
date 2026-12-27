@@ -13,7 +13,7 @@ If the question is about logic or state rather than appearance, this is the wron
 
 ## Two sub-shapes
 
-A UI prototype is easier to judge when it sits against the rest of the app: real header, real sidebar, real data, real density. A throwaway route is a vacuum: every variant looks fine in isolation.
+A UI prototype is easier to judge when it sits against the rest of the app with a real header, real sidebar, real data, and real density. A throwaway route is a vacuum because every variant looks fine in isolation.
 
 ### Sub-shape A: adjustment to an existing page (default)
 
@@ -27,7 +27,7 @@ Use this shape only when the thing being prototyped has no existing page to live
 
 Create a **throwaway route** following the routing convention the project already uses. Never invent a new top-level structure. Why: a new top-level structure is a production decision the prototype has not earned. Name it so it reads as a prototype (include `prototype` in the path or filename). Why: a stray merge must be obvious to a reader. Use the same `?variant=` pattern.
 
-Before you commit to sub-shape B, check again: no existing page can host this? An empty route hides design problems that a populated one exposes.
+Before you commit to sub-shape B, check again. No existing page can host this? An empty route hides design problems that a populated one exposes.
 
 In both sub-shapes the floating bottom bar is identical.
 
@@ -41,7 +41,7 @@ Write down the plan in one line, in the prototype's location or a top-of-file co
 
 > "Three variants of the settings page, switchable via `?variant=`, on the existing `/settings` route."
 
-This works whether the owner is here to push back or not. Why: the question stays checkable later.
+This works whether the owner is here now or returning to it later. Why: the question stays checkable.
 
 ### 2. Generate radically different variants
 
@@ -70,7 +70,7 @@ return (
 );
 ```
 
-For sub-shape A, keep all existing data fetching above the switcher; only the rendered subtree changes per variant.
+For sub-shape A, keep all existing data fetching above the switcher. Only the rendered subtree changes per variant.
 
 For sub-shape B, the throwaway route under `/prototype/<name>` mounts the same switcher.
 
@@ -87,7 +87,7 @@ Behavior:
 - Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router) so the variant is shareable and reload-stable.
 - Keyboard: `←` and `→` also cycle. Do not intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
 - Make it visually distinct from the page (a high-contrast pill, subtle shadow) so it does not read as part of the design being evaluated.
-- Hide it in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge cannot ship the bar to users.
+- Hide it in production builds. Gate on `process.env.NODE_ENV !== 'production'` or an equivalent check so a stray prototype merge cannot ship the bar to users.
 
 Put the switcher in a single shared component so both sub-shapes reuse it. Locate it where shared UI lives in the project.
 
@@ -97,16 +97,16 @@ Surface the URL and the `?variant=` keys. The owner flips through when they get 
 
 ### 6. Capture the answer and clean up
 
-Once a variant wins, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest to the throwaway branch, not main:
+Once a variant wins, capture the answer (which variant and why), then capture the prototype the way [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest to the throwaway branch, not main:
 
-- **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from main.
-- **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from main.
+- **Sub-shape A**: fold the winner into the existing page. Drop the losing variants and the switcher from main.
+- **Sub-shape B**: promote the winning variant to a real route. Drop the throwaway route and the switcher from main.
 
 The full set of variants is the primary source, so it lands on the throwaway branch, not the bin. Variant components and the switcher left in main rot fast and confuse the next reader.
 
 ## Anti-patterns
 
 - **Variants that differ only in color or copy.** That is a tweak, not a prototype. Real variants disagree about structure.
-- **Sharing too much code between variants.** A shared `<Header>` is fine; a shared `<Layout>` defeats the point. Each variant is free to throw out the layout.
-- **Wiring variants to real mutations.** Read-only prototypes are fine. If a variant needs to mutate, point it at a stub: the question is "what does this look like", not "does the backend work".
+- **Sharing too much code between variants.** A shared `<Header>` is fine. A shared `<Layout>` defeats the point. Each variant is free to throw out the layout.
+- **Wiring variants to real mutations.** Read-only prototypes are fine. If a variant needs to mutate, point it at a stub because the question is "what does this look like", not "does the backend work".
 - **Promoting the prototype directly to production.** The variant code was written under prototype constraints (no tests, minimal error handling). Rewrite it when you fold it in.

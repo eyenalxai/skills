@@ -3,7 +3,7 @@
 The `.out-of-scope/` directory in a repo stores persistent records of rejected feature requests. It serves two purposes:
 
 1. **Institutional memory**: why a feature was rejected, so the reasoning is not lost when the issue closes.
-2. **Deduplication**: when a new issue matches a prior rejection, the skill surfaces the previous decision instead of re-litigating it.
+2. **Deduplication**: when a new issue matches a prior rejection, triage surfaces the previous decision instead of re-litigating it.
 
 ## Directory structure
 
@@ -20,7 +20,7 @@ One file per **concept**, not per issue. Multiple issues requesting the same thi
 
 Write the file as a short design document, not a database entry. Use paragraphs, code samples, and examples so the reasoning is clear to someone encountering it for the first time.
 
-````markdown
+~~~markdown
 # Dark Mode
 
 This project does not support dark mode or user-facing theming.
@@ -51,7 +51,7 @@ interface ThemeConfig {
 - #42: "Add dark mode support"
 - #87: "Night theme for accessibility"
 - #134: "Dark theme option"
-````
+~~~
 
 ### Naming the file
 
@@ -59,13 +59,13 @@ Use a short, descriptive kebab-case name for the concept: `dark-mode.md`, `plugi
 
 ### Writing the reason
 
-The reason must be substantive: state why, not "we do not want this". A durable reason names:
+The reason must be substantive. State why, not "we do not want this". A durable reason names:
 
-- Project scope or philosophy ("This project focuses on X; theming is a downstream concern")
+- Project scope or philosophy ("This project focuses on X. Theming is a downstream concern")
 - Technical constraints ("Supporting this requires Y, which conflicts with the Z architecture")
 - Strategic decisions ("We chose A over B because...")
 
-The reason must be durable. Avoid temporary circumstances ("we are too busy right now"); those are deferrals, not rejections.
+The reason must be durable. Avoid temporary circumstances ("we are too busy right now"). Those are deferrals, not rejections.
 
 ## When to check `.out-of-scope/`
 
@@ -79,13 +79,13 @@ The owner may:
 
 - **Confirm**: add the new issue to the existing file's "Prior requests" list, then close it.
 - **Reconsider**: delete or update the out-of-scope file, and the issue proceeds through normal triage.
-- **Disagree**: the issues are related but distinct; proceed with normal triage.
+- **Disagree**: the issues are related but distinct. Proceed with normal triage.
 
 ## When to write to `.out-of-scope/`
 
-Write here only when an **Improvement** or **Feature**, not a Bug, is *rejected* as `Cancelled`. This applies to Improvement and Feature PRs exactly as it does to issues: record a rejected PR so the same request does not return as fresh code.
+Write here only when an **Improvement** or **Feature**, not a Bug, is *rejected* as `Cancelled`. This applies to Improvement and Feature PRs exactly as it does to issues. Record a rejected PR so the same request does not return as fresh code.
 
-Do **not** write here when something is closed as `Cancelled` because it is **already implemented**. That is a built feature, not a rejected one; recording it poisons the dedup checks with false rejections. The closing comment points to where the feature lives.
+Do **not** write here when something is closed as `Cancelled` because it is **already implemented**. That is a built feature, not a rejected one. Recording it poisons the dedup checks with false rejections. The closing comment points to where the feature lives.
 
 The flow:
 
@@ -101,5 +101,5 @@ The flow:
 When the owner changes their mind about a previously rejected concept:
 
 - Delete the `.out-of-scope/` file.
-- Do not reopen old issues; they are historical records.
+- Do not reopen old issues. They are historical records.
 - The new issue that triggered the reconsideration proceeds through normal triage.

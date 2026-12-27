@@ -1,12 +1,12 @@
 <!--
-Work item issue (mission document). Create or claim only after the first gate.
-Exception: on a Fog path, wayfinder creates the map before decision gates and
-that map becomes the record; add gate status and next step to the map body.
+Work item issue (mission document). Create or claim the record after the first gate.
+Exception: on a Fog path, fog mapping creates the map before decision gates and
+that map becomes the record. Add gate status and next step to the map body.
 
 Rules:
-- Neutral language only: never quote conversation words or name who decided.
-- Current state only: no history, prior attempts, prior sessions, or handoff log.
-- Snapshot only: update at gates, handoffs, scope changes, or to fix errors.
+- Neutral language: omit conversation quotes and decider names.
+- Current state: omit history, prior attempts, prior sessions, and session logs.
+- Snapshot: update at gates, session boundaries, scope changes, or error fixes.
 -->
 
 # <title>
@@ -19,65 +19,65 @@ Exit: PRs for review and merge
 
 ## Problem
 
-<The failure or need in plain terms. Link the source. No history.>
+<The failure or need in plain terms. Link the source. Omit history.>
 
 ## Flow
 
-- [ ] grill: <rounds, source>
-- [ ] map: <url>
-- [ ] decisions: <issue or url>
-- [ ] spec: <issue or url>
-- [ ] tickets: <urls>
-- [ ] implement <ticket or frontier>: <PR urls>
-- [ ] code-review <PR or stack>: <findings summary>
+- [ ] requirements grilling: <rounds, source>
+- [ ] fog mapping: <url>
+- [ ] one-decision-per-message calls: <issue or url>
+- [ ] spec drafting: <issue or url>
+- [ ] ticket graph cutting: <urls>
+- [ ] single-ticket implementation or parallel multi-ticket implementation <ticket or frontier>: <PR urls>
+- [ ] two-axis code review <PR or stack>: <findings summary>
 - [ ] merge <PR or stack>: <commit>
 
 ## Gates
 
-Keep only the rows for this scope (mark any excluded gate `not used` if shown, never `skipped`). Status is `pending`, `approved`, or `not used`.
+Keep only the rows for this scope. Mark any excluded gate `not used` if shown because `skipped` is not a valid state. Status is `pending`, `approved`, or `not used`.
 
 | Scope | Gate | Method | Document | Status | Date |
 | --- | --- | --- | --- | --- | --- |
-| Fog | Decisions | wayfinder | <map> | pending | |
-| Fog | Scope and spec | grill and spec draft | <spec> | pending | |
-| Fog | Tickets | ticket graph review | <tickets> | pending | |
-| Fog | PR | code-review and merge | <PR> | pending | |
-| Feature | Scope and spec | grill and spec draft | <spec> | pending | |
-| Feature | Tickets | ticket graph review | <tickets> | pending | |
-| Feature | PR | code-review and merge | <PR> | pending | |
-| Change | Scope and understanding | grill | <issue> | pending | |
-| Change | PR | code-review and merge | <PR> | pending | |
-| Bug | Scope and understanding | grill and repro | <issue> | pending | |
-| Bug | PR | code-review and merge | <PR> | pending | |
-| Trivial | Scope and understanding | short grill and issue | <issue> | pending | |
-| Trivial | PR | code-review and merge | <PR> | pending | |
+| Fog | Decisions | fog mapping | <map> | pending | |
+| Fog | Scope and spec | requirements grilling and spec drafting | <spec> | pending | |
+| Fog | Tickets | ticket graph cutting review | <tickets> | pending | |
+| Fog | PR | two-axis code review and merge | <PR> | pending | |
+| Feature | Scope and spec | requirements grilling and spec drafting | <spec> | pending | |
+| Feature | Tickets | ticket graph cutting review | <tickets> | pending | |
+| Feature | PR | two-axis code review and merge | <PR> | pending | |
+| Change | Scope and understanding | requirements grilling | <issue> | pending | |
+| Change | PR | two-axis code review and merge | <PR> | pending | |
+| Bug | Scope and understanding | requirements grilling and reproduction diagnosis | <issue> | pending | |
+| Bug | PR | two-axis code review and merge | <PR> | pending | |
+| Trivial | Scope and understanding | short requirements grilling and issue | <issue> | pending | |
+| Trivial | PR | two-axis code review and merge | <PR> | pending | |
 
 ## Session plan
 
 | Session | Work | Exit |
 | --- | --- | --- |
-| 1 | Classify, grill, draft spec and cut tickets (Feature/Fog), present gate | Gate decision |
-| 2 | Implement the frontier (cap 20, stacked by edge), review all wave PRs in parallel | Stack PRs open for bottom-up merge |
-| 3 | (Only if context cannot carry next frontier) Run next unblocked frontier | Next stack PRs open |
+| 1 | Classify, run requirements grilling, draft the spec, and cut tickets (Feature/Fog), then present the gate | Gate decision |
+| 2 | Run single-ticket or parallel multi-ticket implementation for the frontier (cap 20, stacked by edge), and review all wave PRs with two-axis code review in parallel | Stack PRs open for bottom-up merge |
+| 3 | (Only if context cannot carry the next frontier) Run parallel multi-ticket implementation for the next unblocked frontier | Next stack PRs open |
 
-Default concurrency cap is 20. Record any override in Decisions. For Change, Bug, or Trivial, session 1 stops at the scope and understanding gate and there is no spec or ticket step.
+Default concurrency cap is 20. Record any override in Decisions. For Change, Bug, or Trivial, session 1 ends at the scope and understanding gate and skips spec drafting and ticket graph cutting.
 
 ## References
 
 | Reference | Why | Path or URL | Phase |
 | --- | --- | --- | --- |
 
-Verify at session start; mark broken entries `stale: <what changed>`.
+Verify entries at session start and mark broken entries `stale: <what changed>`.
 
 ## Decisions
 
-Settled decisions only (grill ledger stays in chat until the gate).
+Record settled decisions only because the requirements grilling ledger stays in chat until the gate.
 
 - <decision>. Why: <reason>. Alternative: <rejected option, or "no alternative: <reason>">. Status: settled. Record: <issue>.
 
 ## Rejected options
 
-- <option>: <reason>. Do not re-offer.
+- <option>: <reason>. Exclude this option from future proposals.
 
 ## Outputs
 
@@ -91,7 +91,7 @@ Settled decisions only (grill ledger stays in chat until the gate).
 
 ## Next step
 
-- Skill to load: <skill>
+- Capability to load: <capability label>
 - Gate: <gate>
 - Method: <method>
 - Why: <why this step is next>

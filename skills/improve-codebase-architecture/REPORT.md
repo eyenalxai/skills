@@ -1,21 +1,23 @@
 # Report and brief format
 
-Specification for `improve-codebase-architecture` outputs: a one-screen brief sent in chat (matching `pr-brief`) and the full owner report written to `<tmpdir>/architecture-review-<timestamp>.md` alongside `<tmpdir>/architecture-review-<timestamp>.json`.
+Specification for architecture survey outputs: a one-screen brief sent in chat matching the PR walkthrough shape and the full owner report written to `<tmpdir>/architecture-review-<timestamp>.md` alongside `<tmpdir>/architecture-review-<timestamp>.json`.
 
-Follow the plain-Markdown rules in [catch-up](../catch-up/SKILL.md), [decisions](../decisions/SKILL.md), and [pr-brief](../pr-brief/SKILL.md).
+> **Do not use as source of truth.** Exploratory research findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.
+
+Follow plain-Markdown rules for status summaries, one-decision-per-message calls, and PR walkthroughs.
 
 ## Chat brief
 
 Send this one-screen brief in chat after writing the full report and JSON candidate index to the OS temp directory. The owner gets what changes, how big the plan is, how solid the evidence is, and the next call in ten seconds, while the report file carries every table, diagram, and plan block.
 
 ```markdown
-### <Architecture plan title in plain words> · <repo> @ <short-sha> · <standalone | mission: <Scope>>
+### <Architecture plan title in plain words> · <repo> @ <short-sha> · <standalone | workflow: <Scope>>
 
-**Do not use as source of truth.** Exploratory findings only; verify against current code before acting.
+> **Do not use as source of truth.** Exploratory research findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.
 
 **What changes for people:** one sentence naming the concrete user or maintainer outcome once the plan lands.
-**Ask:** <confirm full ordered plan | pick starting slice | mission gate or Decision 1> -> My pick: <choice>.
-**Research:** <key takeaways and contradictions when a research pass ran>
+**Ask:** <confirm full ordered plan | pick starting slice | active workflow gate or Decision 1> -> My pick: <choice>.
+**Evidence:** <key takeaways and contradictions when an evidence gathering pass ran>
 
 **Plan:** <N> candidates · state <n> · invariant <n> · deepening <n> · test <n> · tests <before> -> <after>
 `state ███░░░░░░░ invariant ████░░░░░░ deepening ██░░░░░░░░ test █░░░░░░░░░`
@@ -35,22 +37,22 @@ Send this one-screen brief in chat after writing the full report and JSON candid
 
 ### Chat brief rules
 
-- Keep chat to this single one-screen brief; store transition tables, invariant rows, full candidate blocks, plan blocks, and first-step interface sketches in the temp report file so the session stays scannable.
-- Give each non-zero plan category and each confidence level its own ten-block bar (`█` filled, `░` empty), filled proportionally so candidate mix and confidence read at a glance. Show only non-zero levels because an empty segment adds noise and leaves the picture unchanged. Map JSON `med` to `medium` here so the label matches `pr-brief`.
-- Lead with plain words in the brief; keep `file:line` citations and internal symbol names inside the temp report file and JSON index so the brief stays readable in chat and citations stay with the full report.
+- Keep chat to this single one-screen brief. Store transition tables, invariant rows, full candidate blocks, plan blocks, and first-step interface sketches in the temp report file so the session stays scannable.
+- Give each non-zero plan category and each confidence level its own ten-block bar (`█` filled, `░` empty), filled proportionally so candidate mix and confidence read at a glance. Show only non-zero levels because an empty segment adds noise and leaves the picture unchanged. Map JSON `med` to `medium` here so the label matches the PR walkthrough.
+- Lead with plain words in the brief. Keep `file:line` citations and internal symbol names inside the temp report file and JSON index so the brief stays readable in chat and citations stay with the full report.
 - Put `**Confidence:**` and `**Risk:**` on separate lines so both stand out immediately.
-- When `mission` is active, collapse the architecture brief, research takeaways when a research pass ran, and the mission's first gate (or Decision 1 via `decisions`) into this one brief. Set the heading tag to `mission: <Scope>`, list decisive research takeaways and contradictions under `**Research:**` when a research pass ran, fold research verification depth into `**Confidence:**`, and put the mission gate call or Decision 1 in `**Ask:**`. Why: pairing architecture and research with a mission yields one owner-facing handback.
+- When a multi-phase gated workflow is active, collapse the architecture brief, evidence gathering takeaways when an evidence gathering pass ran, and the workflow's first gate (or first decision call from one-decision-per-message calls) into this one brief. Set the heading tag to `workflow: <Scope>`, list decisive evidence gathering takeaways and contradictions under `**Evidence:**` when an evidence gathering pass ran, fold evidence gathering verification depth into `**Confidence:**`, and put the workflow gate call or Decision 1 in `**Ask:**`. Why: pairing architecture and evidence gathering with a gated workflow yields one owner-facing handback.
 
 ## Full report file
 
 Write `<tmpdir>/architecture-review-<timestamp>.md` with these rules:
 
-- Open with one bold line naming the repo, commit, and date, followed by the warning: **Do not use as source of truth.** Exploratory findings only; verify against current code before acting.
+- Open with one bold line naming the repo, commit, and date, followed by the canonical warning banner above.
 - Separate sections with bold labels and single blank lines so mobile spacing stays tight.
 - Render the six sections in order: Coverage (including the test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Full recommended sequence.
 - Lead with plain English and reserve paths, `file:line` evidence, and symbol names for tables and candidate blocks.
 - Keep table cells short for phone readability and stick to the fixed audit columns.
-- Keep plans at seam level; specs own implementation code.
+- Keep plans at seam level. Specs own implementation code.
 
 ## Vocabulary and specificity
 
@@ -93,7 +95,7 @@ One block per candidate:
 
 - Bold title with strength and dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
 - `file:line` evidence.
-- Two short before/after Mermaid diagrams (or one diagram with the broken step marked `✗`). Make each diagram self-explanatory; redraw any diagram that needs an explanatory paragraph.
+- Two short before/after Mermaid diagrams (or one diagram with the broken step marked `✗`). Make each diagram self-explanatory. Redraw any diagram that needs an explanatory paragraph.
 - One-sentence Problem and Solution, one-line Interface change, one-line Deletion test, plan block, and Wins bullets (6 words max each).
 
 ## Plan block
@@ -104,16 +106,16 @@ Under each finding, render the action fields from the [candidate format](MODEL-A
 - **Steps**: seam-level steps
 - **Tests deleted**: grouped by module with replacements, or `none`
 - **Acceptance test**: `<category>: <test file>: <case>`, or `zero out-of-policy tests` for a test sweep
-- **Unslop check**: `emil-unslop-code` clean on diff
+- **Unslop check**: clean on diff
 - **Blocked by**: candidate IDs or `none`
 - **Rank**: `impact / confidence / effort / risk (<why>)`
 
 ## Diagram patterns
 
-Write all diagrams as fenced Mermaid blocks of 12 nodes max with short labels so they stay phone-readable. Use the smallest diagram that replaces prose; use a compact table for wider content.
+Write all diagrams as fenced Mermaid blocks of 12 nodes max with short labels so they stay phone-readable. Use the smallest diagram that replaces prose. Use a compact table for wider content.
 
 - **`flowchart LR` / `sequenceDiagram`**: tangled call chains, dependency order, or multi-hop round trips. Quote edge labels in pipe form (`-->|"label"|`, `-.->|"leak"|`) so periods parse cleanly.
-- **`stateDiagram-v2`**: lifecycles before and after; dashed edges for unknown or unenforced transitions.
+- **`stateDiagram-v2`**: lifecycles before and after, with dashed edges for unknown or unenforced transitions.
 - **Styling**: use Mermaid `classDef` for red leakage and dark deep modules, and repeat the meaning in the edge label or node text so color stays redundant.
 - **Structure**: use subgraphs for module boundaries and call-tree collapse.
 - **Size**: split into two before/after diagrams when one chart gets crowded.

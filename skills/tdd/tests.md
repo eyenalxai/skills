@@ -2,7 +2,7 @@
 
 ## Tests that survive refactors
 
-**At the seam**: test through the real interface, not a mock of an internal part.
+Test through the real interface at the seam, not a mock of an internal part.
 
 ```typescript
 // GOOD: Tests observable behavior
@@ -23,7 +23,7 @@ Characteristics:
 
 ## Tests coupled to internals
 
-**Implementation-detail tests**: coupled to internal structure.
+Implementation-detail tests couple to internal structure.
 
 ```typescript
 // BAD: Tests implementation details
@@ -59,7 +59,7 @@ test("createUser makes user retrievable", async () => {
 });
 ```
 
-**Tautological tests**: the expected value restates the implementation, so the test passes by construction.
+Tautological tests restate the implementation in the expected value, so they pass by construction.
 
 ```typescript
 // BAD: Expected value is recomputed the way the code computes it

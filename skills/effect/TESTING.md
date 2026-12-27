@@ -35,7 +35,7 @@ it.effect.prop("send records every message", [Schema.String], ([id]) =>
 - Use test layers and `ConfigProvider` rather than global mutation.
 - Use `TestClock.adjust(duration)` / `TestClock.setTime(epochMillis)` for sleeps, schedules, retries, leases, and timeouts.
 - Fork sleeping effects before advancing `TestClock`.
-- Avoid arbitrary `Effect.sleep(...)` in tests; it usually makes tests slow and flaky.
+- Avoid arbitrary `Effect.sleep(...)` in tests. It usually makes tests slow and flaky.
 - Assert console output with `TestConsole.logLines` / `errorLines`.
 - Assert typed failures, rollback, interruption, finalization, retry bounds, idempotency, concurrency laws, and malformed persistence where relevant.
 
@@ -59,7 +59,7 @@ it.effect("gives up after a minute", () =>
 
 ## Shared Layers
 
-`Effect.provide(testLayer)` inside a test builds a fresh layer for that test. `layer(testLayer)("name", (it) => { ... })` builds it once for the block and tears it down in `afterAll`, so state carries from one test to the next; pass `{ buildPerTest: true }` to keep the block form with a fresh build per test.
+`Effect.provide(testLayer)` inside a test builds a fresh layer for that test. `layer(testLayer)("name", (it) => { ... })` builds it once for the block and tears it down in `afterAll`, so state carries from one test to the next. Pass `{ buildPerTest: true }` to keep the block form with a fresh build per test.
 
 ```ts
 layer(Notifier.testLayer)("Notifier", (it) => {
@@ -105,9 +105,9 @@ it.effect("publishes exactly once", () =>
 
 ## Latch Vs Deferred
 
-`Latch.make()` starts closed; `latch.open` releases current and future `latch.await` / `latch.whenOpen` waiters, and `latch.close` re-arms it. `Latch.makeUnsafe(false)` / `latch.openUnsafe()` are the synchronous variants for non-Effect construction sites.
+`Latch.make()` starts closed. `latch.open` releases current and future `latch.await` / `latch.whenOpen` waiters, and `latch.close` re-arms it. `Latch.makeUnsafe(false)` / `latch.openUnsafe()` are the synchronous variants for non-Effect construction sites.
 
-Signal settlement with a `Latch`, not by pushing an exit through a `Deferred` error channel: completing a `Deferred` with an exit whose cause contains an interrupt interrupts the suspended waiters it resumes (documented on `Deferred.interrupt`). When some consumers want the outcome, store it as a success value (`Deferred<Exit.Exit<A, E>>`) and let them `Effect.flatten` it.
+Signal settlement with a `Latch`, not by pushing an exit through a `Deferred` error channel. Completing a `Deferred` with an exit whose cause contains an interrupt interrupts the suspended waiters it resumes (documented on `Deferred.interrupt`). When some consumers want the outcome, store it as a success value (`Deferred<Exit.Exit<A, E>>`) and let them `Effect.flatten` it.
 
 ## First-Class App Test Stubs
 
@@ -160,11 +160,11 @@ export const testLayer = Layer.effectContext(
 
 Guidance:
 
-- Name layer definitions in camelCase ending in `Layer`: `testLayer`, `emptyConfigLayer`, `inMemoryLayer`. Do not use suffix-first names like `layerTest` (upstream docs do; the house name wins).
+- Name layer definitions in camelCase ending in `Layer`: `testLayer`, `emptyConfigLayer`, `inMemoryLayer`. Do not use suffix-first names like `layerTest` (upstream docs do, but the house name wins).
 - The same object should back both the real `Service` tag and `TestService` tag.
 - Production code depends only on the real service tag.
 - Tests use `TestService` for control and inspection.
-- Hold fake state once (one `Ref` of recorded values) and derive every read from it; assert the resulting state rather than an ordered call log where the law allows.
+- Hold fake state once (one `Ref` of recorded values) and derive every read from it. Assert the resulting state rather than an ordered call log where the law allows.
 - Use function-valued service members, including zero-argument operations, so `Effect.fn` fits naturally.
 - Use `Layer.succeed` for complete dead-simple static test implementations.
 - Use `Layer.mock` only for tiny local partial mocks where omitted members should fail loudly if used.

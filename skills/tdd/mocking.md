@@ -13,7 +13,7 @@ Never mock:
 - Internal collaborators
 - Anything you control
 
-Why: a mock at an internal boundary tests the mock, not the code.
+A mock at an internal boundary tests the mock, not the code.
 
 ## Designing for mockability
 

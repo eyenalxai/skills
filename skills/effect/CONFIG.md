@@ -30,20 +30,20 @@ export const layerFromEnvironment = Layer.effect(
 - `Config<T>` is yieldable and reads the current `ConfigProvider` reference.
 - The default provider is `ConfigProvider.fromEnv()`.
 - Use `Config.Redacted(...)` for credentials.
-- Use `Config.schema(codec, path)` for refined or branded values; `Config.mapEffect(...)` for a transformation that can fail with a `ConfigError`.
+- Use `Config.schema(codec, path)` for refined or branded values. Use `Config.mapEffect(...)` for a transformation that can fail with a `ConfigError`.
 - Use `Config.all({ ... })` to read a group as one config and `Config.nested("prefix")` to scope a config under a path.
 - Use `Config.option(...)` for semantic absence.
-- Use `Config.withDefault(...)` for missing-data defaults only; malformed values still fail.
+- Use `Config.withDefault(...)` for missing-data defaults only. Malformed values still fail.
 - Use `Config.orElse(...)` only when intentionally catching any config parse failure.
 - Use `Config.unwrap(...)` / `Config.Wrap<T>` for `layerConfig(...)` helpers.
 
 ## Providers
 
 - Use `ConfigProvider.layer(provider)` to replace the active provider for an app or suite.
-- Use `ConfigProvider.layerAdd(provider)` for fallbacks; pass `{ asPrimary: true }` when the added provider must override the current provider.
+- Use `ConfigProvider.layerAdd(provider)` for fallbacks. Pass `{ asPrimary: true }` when the added provider must override the current provider.
 - Use `ConfigProvider.fromUnknown({ ... })` for deterministic test config from a plain object, and `ConfigProvider.fromEnvRecord({ ... })` when the test should exercise environment-variable naming and string parsing.
 - Use `ConfigProvider.fromEnv(...)` for environment variables.
-- Use `ConfigProvider.fromDotEnv({ path })` for `.env` files and `ConfigProvider.fromDir({ rootPath })` for mounted secret directories. Both are effects that need `FileSystem` (`fromDir` also `Path`); pass them straight to `ConfigProvider.layer(...)`.
+- Use `ConfigProvider.fromDotEnv({ path })` for `.env` files and `ConfigProvider.fromDir({ rootPath })` for mounted secret directories. Both are effects that need `FileSystem` (`fromDir` also `Path`). Pass them straight to `ConfigProvider.layer(...)`.
 - Use `ConfigProvider.constantCase` when camelCase schema keys should read `SCREAMING_SNAKE_CASE` env vars.
 - Use `ConfigProvider.nested(...)` to scope a provider under a prefix.
 - Treat `.env`, directory, and environment providers as startup/boundary sources, not business-workflow reads.

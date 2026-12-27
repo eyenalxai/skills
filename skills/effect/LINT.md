@@ -1,6 +1,6 @@
 # Effect Lint Pack
 
-Oxlint rules for TypeScript and Effect v4: the vendored anti-slop rules (provenance in `anti-slop/UPSTREAM.md`) and the `kit-effect` plugin. `lint/` is the canonical pack; repositories commit a synced copy so CI stays hermetic. Change rules here, then re-sync copies.
+Oxlint rules for TypeScript and Effect v4, the vendored anti-slop rules (provenance in `anti-slop/UPSTREAM.md`) and the `kit-effect` plugin. `lint/` is the canonical pack. Repositories commit a synced copy so CI stays hermetic. Change rules here, then re-sync copies.
 
 ## Presets
 
@@ -16,7 +16,7 @@ bun <pack>/sync.ts scripts/lint --ts-only           # plain TypeScript only (no 
 bun <pack>/sync.ts scripts/lint --ts-only --check   # report drift against the plain-TypeScript pack
 ```
 
-The full copy holds every pack file except `sync.ts`; `--ts-only` omits `kit-effect/`, `anti-slop/effect/`, and `recommended.json`.
+The full copy holds every pack file except `sync.ts`. `--ts-only` omits `kit-effect/`, `anti-slop/effect/`, and `recommended.json`.
 
 ## Wire A Repository
 
@@ -41,4 +41,4 @@ Upstream Effect docs use `Schema.Class`, unnamespaced tags (`"app/Users"`, `"Not
 
 ## `kit-effect/effect-run-at-edges`
 
-Allows `Effect.run*` and `ManagedRuntime.make` only in files matching its `edges` globs (relative to the working directory). `recommended.json` enables it with no edges; each repository lists its entry points, platform adapters, and composition roots in `.oxlintrc.json` and turns the rule off for tests and scripts by override. Anywhere else, return the Effect, or disable the line with a reason.
+Allows `Effect.run*` and `ManagedRuntime.make` only in files matching its `edges` globs (relative to the working directory). `recommended.json` enables it with no edges. Each repository lists its entry points, platform adapters, and composition roots in `.oxlintrc.json` and turns the rule off for tests and scripts by override. Anywhere else, return the Effect, or disable the line with a reason.

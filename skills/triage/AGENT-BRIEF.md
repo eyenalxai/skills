@@ -1,6 +1,6 @@
 # Writing agent briefs
 
-An agent brief is a structured comment posted on a Linear issue when it moves to `Ready For Agent`. It is the authoritative specification an AFK agent works from. The original issue body and discussion are context; the brief is the contract.
+An agent brief is a structured comment posted on a Linear issue when it moves to `Ready For Agent`. It is the authoritative specification an AFK agent works from. The original issue body and discussion are context. The brief is the contract.
 
 The brief states what the agent builds and how the result is verified.
 
@@ -12,7 +12,7 @@ The issue may sit in `Ready For Agent` for days or weeks, and the codebase chang
 
 - Do describe interfaces, types, and behavioral contracts.
 - Do name specific types, function signatures, or config shapes the agent looks for or modifies.
-- Do not reference file paths: they go stale.
+- Do not reference file paths. They go stale.
 - Do not reference line numbers.
 - Do not assume the current implementation structure stays the same.
 
@@ -22,7 +22,7 @@ Describe what the system does, not how to implement it. The agent explores the c
 
 - Do: "The `SkillConfig` type accepts an optional `schedule` field of type `CronExpression`."
 - Do not: "Open src/types/skill.ts and add a schedule field on line 42."
-- Do: "When the owner runs `/triage` with no arguments, they see a summary of issues needing attention."
+- Do: "When the owner runs triage with no arguments, they see a summary of issues needing attention."
 - Do not: "Add a switch statement in the main handler function."
 
 ### Complete acceptance criteria

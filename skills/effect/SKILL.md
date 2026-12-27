@@ -1,6 +1,6 @@
 ---
 name: effect
-description: "Opinionated guide for building production TypeScript applications with Effect v4. Use when implementing Effect workflows, services, layers, schemas, configuration, schedules, caches, streams, HTTP clients, or tests."
+description: "Apply production Effect v4 TypeScript guidance. Use when writing or reviewing Effect v4 TypeScript code."
 ---
 
 # Effect
@@ -17,8 +17,8 @@ The installed package is the source of truth for API shape. This skill holds hou
 
 Examples here are typechecked against `effect@4.1.6`. Repositories pin anything from `4.0.0-rc.*` to `4.1.x`, so confirm an API exists in the pinned `src/` before writing it (`@since` tags are a hint, not proof):
 
-- `4.0.0`+ exports subsystems at top-level paths (`effect/http`, `effect/http-api`, `effect/rpc`, `effect/sql`, `effect/persistence`, `effect/reactivity`, `effect/ai`, ...); `4.0.0-rc.*` pins use `effect/unstable/http` and friends.
-- `TestClock`, `TestConsole`, and `TestSchema` come from `effect/testing` on every v4 pin; `it.effect` comes from `@effect/vitest`.
+- `4.0.0`+ exports subsystems at top-level paths (`effect/http`, `effect/http-api`, `effect/rpc`, `effect/sql`, `effect/persistence`, `effect/reactivity`, `effect/ai`, ...). `4.0.0-rc.*` pins use `effect/unstable/http` and friends.
+- `TestClock`, `TestConsole`, and `TestSchema` come from `effect/testing` on every v4 pin. `it.effect` comes from `@effect/vitest`.
 
 ## House Style Versus Upstream Docs
 
@@ -30,11 +30,11 @@ The bundled `AGENTS.md` and `ai-docs/` teach upstream style. Take API shape from
 | Tags `"app/Users"`, `"NotFound"` | `Module.Name` or `@scope/Name` on every service, reference, and error tag | `kit-effect/require-namespaced-tag` |
 | Domain-named class with `static readonly layer` | File-local `Service`, free `layer`, module self-export | `kit-effect/require-self-export` |
 
-An error's tag string is its runtime `_tag`: `Schema.TaggedError<NotFound>()("UserRepo.NotFound", ...)` is caught with `Effect.catchTag("UserRepo.NotFound", ...)`. (A repository may wrap error classes with its own helper; follow the local convention.)
+An error's tag string is its runtime `_tag`, so `Schema.TaggedError<NotFound>()("UserRepo.NotFound", ...)` is caught with `Effect.catchTag("UserRepo.NotFound", ...)`. A repository may wrap error classes with its own helper. Follow the local convention.
 
 ## Lint Pack
 
-The house rules above are enforced by an Oxlint pack: vendored anti-slop rules plus a `kit-effect` plugin. Repositories commit a synced copy and extend `recommended.json` (Effect) or `recommended-ts.json` (plain TypeScript). The pack itself is not published here; read [LINT.md](LINT.md) for its presets and rules before wiring a repository, approving or proposing a rule, or configuring `effect-run-at-edges`.
+The house rules above are enforced by an Oxlint pack with vendored anti-slop rules plus a `kit-effect` plugin. Repositories commit a synced copy and extend `recommended.json` (Effect) or `recommended-ts.json` (plain TypeScript). The pack itself is not published here. Read [LINT.md](LINT.md) for its presets and rules before wiring a repository, approving or proposing a rule, or configuring `effect-run-at-edges`.
 
 ```bash
 bun <pack>/sync.ts scripts/lint          # copy the pack into a repository
@@ -58,30 +58,30 @@ If a task spans several branches, read all matching files before editing.
 
 ## Design Lenses
 
-`api-design` owns the six general principles; load it when shaping a module, API, or codebase structure. Effect expresses them this way:
+Six general principles apply when shaping a module, API, or codebase structure. Effect expresses them this way:
 
-- **Single source of truth:** one schema per contract; derive the rest (`typeof X.Type`, `.fields`, `Schema.fieldsAssign`).
-- **Functional core, imperative shell:** decisions are pure functions returning plain values, `Result`, or closed unions; services and layers are the shell. The core gets `it.prop`, the shell gets `it.effect`.
-- **Parse, don't validate:** decode once at the boundary into branded schemas and closed unions; inner functions take `UserId`, never `string`.
-- **Declarative replace:** a single owner sets whole values (`Ref.set`, `SubscriptionRef.set`); policies are values (`Schedule`, `Layer`), not loops and call sequences.
+- **Single source of truth:** one schema per contract. Derive the rest (`typeof X.Type`, `.fields`, `Schema.fieldsAssign`).
+- **Functional core, imperative shell:** decisions are pure functions returning plain values, `Result`, or closed unions. Services and layers are the shell. The core gets `it.prop`, the shell gets `it.effect`.
+- **Parse at the boundary:** decode once at the boundary into branded schemas and closed unions. Inner functions take `UserId` in place of `string`.
+- **Declarative replace:** a single owner sets whole values (`Ref.set`, `SubscriptionRef.set`). Represent policies as values (`Schedule`, `Layer`) in place of loops and call sequences.
 - **Orthogonality:** one concern per combinator (`Schedule` for retry, `Effect.timeout`, a `concurrency` option, `Effect.fn` for tracing), composed at the call site instead of a sibling function per combination.
-- **Encapsulation:** a module is `Interface` + `Service` + `layer`; the layer hides storage, transport, TTL, and retry policy. `Layer.provide` hides a dependency; `Layer.provideMerge` exposes one on purpose.
+- **Encapsulation:** a module is `Interface` + `Service` + `layer`. The layer hides storage, transport, TTL, and retry policy. `Layer.provide` hides a dependency. `Layer.provideMerge` exposes one on purpose.
 
 ## House Defaults And Gotchas
 
-Only what the bundled `AGENTS.md` and linter do not already say:
+The following house defaults and gotchas supplement the bundled `AGENTS.md` and linter:
 
-- **Pure code stays pure:** use `Result.gen` or plain functions for synchronous parsing and decisions; do not drag pure code into `Effect`.
+- **Pure code stays pure:** use `Result.gen` or plain functions for synchronous parsing and decisions, keeping `Effect` at the I/O boundary.
 - **Closed unions:** model state machines, decisions, and variant payloads as a closed discriminated union with a named discriminator (e.g., `kind` / `outcome`) consumed by an exhaustive `switch`. Use `Data.TaggedEnum` only when you need structural equality/hashing, and `Schema.TaggedUnion` for wire/persisted variants.
-- **Time:** the pure core takes `now` as a parameter; the shell reads `Clock` / `DateTime.now` once per operation (avoiding `Date.now()` and preventing two reads in one decision from straddling a window).
-- **`Context.Reference`:** never give a plausible-looking default to a `Reference` carrying required authority, credentials, policies, or services, because a layer graph that forgets to provide it will silently run on the default.
-- **Async caching:** never hand-roll an async `Map` cache; use `Cache.make` with an explicit `timeToLive` or exit-aware `Cache.makeWith` (the default TTL is infinite and **caches failures**). A bounded synchronous `Map` behind a module constructor taking explicit `now` is fine in pure/hot-path code.
-- **Streams & HTTP gotchas:** `Stream.callback` needs its own cleanup finalizer; `HttpClient.withRateLimiter` retries `429` forever unless you set `times`.
-- **Logs:** lowercase dotted event names (`"workspace.setup_failed"`) with structured fields via `Effect.annotateLogs`; use `Effect.annotateLogsScoped` to attach a decision to the request's existing event instead of emitting a second log line.
-- **Errors & validation:** prefer typed-error recovery (`catchTag`, `catchIf`) over `catchCause` (which also catches defects). Decode untrusted input with `Schema.decodeUnknownEffect`; construct typed values with `schema.makeEffect` (fails with `SchemaIssue.Issue`) or throwing `schema.make`.
+- **Time:** the pure core takes `now` as a parameter. The shell reads `Clock` / `DateTime.now` once per operation (avoiding `Date.now()` and preventing two reads in one decision from straddling a window).
+- **`Context.Reference`:** require explicit provision for a `Reference` carrying authority, credentials, policies, or services, because a plausible-looking default lets a layer graph that forgets to provide it run silently on the default.
+- **Async caching:** use `Cache.make` with an explicit `timeToLive` or exit-aware `Cache.makeWith` for async caches (the default TTL is infinite and **caches failures**). A bounded synchronous `Map` behind a module constructor taking explicit `now` is fine in pure/hot-path code.
+- **Streams & HTTP gotchas:** `Stream.callback` needs its own cleanup finalizer. `HttpClient.withRateLimiter` retries `429` forever unless you set `times`.
+- **Logs:** lowercase dotted event names (`"workspace.setup_failed"`) with structured fields via `Effect.annotateLogs`. Use `Effect.annotateLogsScoped` to attach a decision to the request's existing event instead of emitting a second log line.
+- **Errors & validation:** prefer typed-error recovery (`catchTag`, `catchIf`) over `catchCause` (which also catches defects). Decode untrusted input with `Schema.decodeUnknownEffect`. Construct typed values with `schema.makeEffect` (fails with `SchemaIssue.Issue`) or throwing `schema.make`.
 
 ## Boundary Rules
 
-- **Truthful reads:** catch or retry only when the boundary has a truthful response. `Effect.option` or `orElseSucceed(() => undefined)` on a read turns an outage into a normal-looking absence; return a value that states the read failed.
+- **Truthful reads:** catch or retry only when the boundary has a truthful response. `Effect.option` or `orElseSucceed(() => undefined)` on a read turns an outage into a normal-looking absence. Return a value that states the read failed.
 - **Idempotent, accounted retries:** retry only proven-idempotent operations, and treat every retry as a real dispatch that goes through the same rate limits, concurrency gates, and accounting as the first attempt.
 - **Visible exhaustion:** let exhausted failures remain visible unless the boundary has a real fallback.

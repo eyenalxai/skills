@@ -19,14 +19,14 @@ export interface User extends Schema.Schema.Type<typeof User> {}
 Guidance:
 
 - Add `.annotate({ identifier: "User" })` only when tooling consumes it: HTTP API, RPC, OpenAPI/JSON Schema, docs, diagnostics, or codegen.
-- `schema.make(...)` and `schema.makeEffect(...)` both apply constructor defaults and validate; they differ in how failure surfaces.
+- `schema.make(...)` and `schema.makeEffect(...)` both apply constructor defaults and validate. They differ in how failure surfaces.
 - Use `schema.make(...)` where a throw is acceptable. It throws an `Error` with the generic message `"Schema validation failed"` and the issue in `cause`.
-- Use `schema.makeEffect(...)` when construction failure should stay in the Effect error channel. It fails with a bare `SchemaIssue.Issue`, not the `SchemaError` the decode helpers use; map it to a domain error at the boundary.
+- Use `schema.makeEffect(...)` when construction failure should stay in the Effect error channel. It fails with a bare `SchemaIssue.Issue`, not the `SchemaError` the decode helpers use. Map it to a domain error at the boundary.
 - Decode unknown input at boundaries with `Schema.decodeUnknownEffect(...)` by default. It fails with `SchemaError`, whose `.message` is the formatted issue.
 - When the input is already typed as the schema's encoded side, use the non-`Unknown` variants (`Schema.decodeEffect`, `Schema.encodeEffect`) instead of widening to `unknown`.
 - Use `Schema.decodeUnknownSync(...)` only in scripts, tests, or startup paths where throwing is acceptable.
 - Use `Schema.decodeUnknownOption(...)` only when mismatch details are intentionally discarded.
-- Use `Schema.decodeUnknownResult(...)` for pure code that wants explicit success/failure without Effect; compose several pure steps with `Result.gen`.
+- Use `Schema.decodeUnknownResult(...)` for pure code that wants explicit success/failure without Effect. Compose several pure steps with `Result.gen`.
 - Data from outside the program (HTTP bodies, RPC payloads, storage rows, plugin/SDK values typed `unknown`) goes through a named Schema (`Schema.is`, `Schema.decodeUnknown*`), never a chain of `Predicate.*`/`in` checks. `Predicate.isString`/`isNumber`/`isObject`/... only narrow unions the program already typed, or serve generic value walkers.
 
 ## Field And Contract Reuse
@@ -73,10 +73,10 @@ export type UserId = typeof UserId.Type
 const id = UserId.make("u1")
 ```
 
-- Put constraints before `Schema.brand(...)`; the brand is type-only, so generated or rebuilt schemas need `brand` reapplied.
-- Function signatures take the branded type (`(id: UserId) => ...`); only the boundary that decodes holds the raw `string`. This is what makes the one decode a proof.
-- Use `Schema.fromBrand("UserId", UserIdBrand)` only when the project already models brands with `Brand` constructors; the identifier must equal the constructor's single brand key.
-- Do not use `Schema.Opaque` for primitive newtypes; it is the object-model abstraction.
+- Put constraints before `Schema.brand(...)`. The brand is type-only, so generated or rebuilt schemas need `brand` reapplied.
+- Function signatures take the branded type (`(id: UserId) => ...`). Only the boundary that decodes holds the raw `string`. This is what makes the one decode a proof.
+- Use `Schema.fromBrand("UserId", UserIdBrand)` only when the project already models brands with `Brand` constructors. The identifier must equal the constructor's single brand key.
+- Do not use `Schema.Opaque` for primitive newtypes. It is the object-model abstraction.
 
 ## Variants
 
@@ -112,13 +112,13 @@ const label = Event.match(event, {
 
 When to model an algebra, and when a boolean or literal is enough, is decided in `SKILL.md` (Algebra-First Modeling). The mechanics:
 
-- Prefer a plain closed union with a named discriminator (e.g., `kind`) and an exhaustive `switch` for internal decisions; reach for `Data.TaggedEnum` when you need structural equality/hashing, and do not add a Schema solely for matching utilities.
+- Prefer a plain closed union with a named discriminator (e.g., `kind`) and an exhaustive `switch` for internal decisions. Reach for `Data.TaggedEnum` when you need structural equality/hashing, and do not add a Schema solely for matching utilities.
 - Use `Schema.TaggedStruct` for reusable variants that need runtime schema behavior.
 - Use `Schema.TaggedUnion` when the union needs decoding, encoding, persistence, wire validation, JSON Schema derivation, or schema composition. It provides `.cases.X.make`, `.match`, and `.guards`.
 - Prefer a principled split over forcing one representation everywhere: Data internally, Schema at boundaries.
 - For custom discriminants, use a `Schema.Union` of `Schema.Struct({ kind: Schema.tag(...) })` members plus `Schema.toTaggedUnion("kind")`.
 - If the encoded contract omits the discriminant, use `Schema.tagDefaultOmit(...)` deliberately.
-- Avoid `Schema.Class` and `Schema.TaggedClass` for new data models. This is a house rule (`kit-effect/no-schema-class`); upstream docs model with `Schema.Class`.
+- Avoid `Schema.Class` and `Schema.TaggedClass` for new data models. This is a house rule (`kit-effect/no-schema-class`). Upstream docs model with `Schema.Class`.
 
 ## Principal Values And Statics
 
@@ -130,7 +130,7 @@ Do not force this shape onto bags of co-equal concepts. A module such as `Channe
 
 ## Pure Parsing
 
-Synchronous parsing and validation with no services stays out of `Effect`: `Result.gen` gives the same early-return generator style.
+Synchronous parsing and validation with no services stays out of `Effect`. `Result.gen` gives the same early-return generator style.
 
 ```ts
 const parseWindow = (input: unknown): Result.Result<Window, InvalidWindow> =>
@@ -145,7 +145,7 @@ const parseWindow = (input: unknown): Result.Result<Window, InvalidWindow> =>
 
 ## Errors
 
-`Schema.TaggedError` is the explicit class exception for typed Effect errors. Instances are yieldable: inside `Effect.gen` / `Effect.fn`, fail with `return yield* new MyError(...)`, not `Effect.fail(new MyError(...))`.
+`Schema.TaggedError` is the explicit class exception for typed Effect errors. Instances are yieldable. Inside `Effect.gen` / `Effect.fn`, fail with `return yield* new MyError(...)`, not `Effect.fail(new MyError(...))`.
 
 The string argument is the runtime `_tag`, and it is namespaced (`kit-effect/require-namespaced-tag`). Match on the whole string.
 
@@ -170,5 +170,5 @@ Guidance:
 - Map infrastructure failures into domain-specific tagged errors at service boundaries.
 - Include operation labels when they help diagnose adapter, persistence, provider, or transport failures.
 - Use schema unions for public API or transport error surfaces.
-- Use `Schema.Defect()` for `cause` fields that hold a thrown or rejected value; it accepts anything and encodes lossily for JSON boundaries. Use `Schema.ErrorInstance()` when the field only ever holds an `Error`. Both omit stack traces unless given `{ includeStack: true }`.
+- Use `Schema.Defect()` for `cause` fields that hold a thrown or rejected value. It accepts anything and encodes lossily for JSON boundaries. Use `Schema.ErrorInstance()` when the field only ever holds an `Error`. Both omit stack traces unless given `{ includeStack: true }`.
 - Preserve interruption when catching broad causes at ingress, worker, or stream boundaries.
