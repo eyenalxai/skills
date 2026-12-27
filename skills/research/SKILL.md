@@ -1,24 +1,23 @@
 ---
 name: research
-description: Investigate a question against pinned source code and primary docs using wide parallel subagents via the swarm pipeline, and capture cited findings marked not source of truth.
+description: Investigate a question against pinned source code and primary docs using wide parallel subagents, and capture cited findings marked not source of truth.
 ---
 
 # Research
 
-Investigate a question against primary sources and capture cited findings. Every findings file written by this skill is exploratory and carries a visible "do not use as source of truth" warning.
+Investigate a question against primary sources and capture cited findings. Every findings file written by this skill is exploratory and carries the warning banner below.
 
-## Execution with `swarm`
+## Parallel execution
 
-Default to wide parallel subagent fan-out via `swarm` whenever a question spans multiple files, dependencies, options, or domains. Load `swarm` with the Skill tool and launch all disjoint tracks together in one parallel batch (typically 5 to 15+ workers for broad or greenfield investigations, scaling with the number of independent unknowns):
+Delegate every multi-file, large-file (over ~300 lines), directory, sibling or dependency repo, research doc, or multi-skill read ("read every X skill") to parallel read-only subagents in one batch. Keep main-session reads limited to one small known file or symbol, or exact line-range spot-checks of worker findings. Why: raw source volume in the main session evicts decision state, while parallel subagents keep main context light.
 
-- Slice Stage 1 into non-overlapping lenses: codebase reality, pinned dependency source, primary specs and docs, prior art, edge cases, failure modes, and UX or integration constraints.
-- Always run Stage 2 (one lossless strong synthesis pass) over every complete raw worker output so contradictions surface and every high-impact claim is verified against primary sources before reporting.
-- When Code Mode `agent()`/`llm()` is present, run the swarm inside `execute`; when the harness exposes the `subagent` tool directly, launch the full parallel batch of read-only `subagent` calls in one turn and run the verification pass over all raw outputs yourself.
-- Reserve direct single-file reads for a single known file or symbol.
-- Load `first-principles` when testing whether a claimed tool, API, or library limitation is real.
-- When paired with `wayfinder`, run parallel research subagents immediately to ground the map and resolve `Research` tickets.
+- **Stage 1, parallel fan-out:** Slice the unknowns into disjoint lenses (codebase reality, pinned dependency source, primary specs and docs, prior art, edge cases, failure modes, integration constraints) and launch all tracks together in one batch (5 to 15+ workers for broad investigations). Use Code Mode `agent()`/`llm()` inside `execute` when available; otherwise launch parallel read-only `subagent` calls in one turn.
+- **Disk-backed worker dumps:** Each worker writes its raw notes to a scratch file (`/tmp/opencode/` or OS temp) with the warning banner at the top and returns a dense, bounded, cited summary (`file:line`, commit or version, contradictions, gaps).
+- **Stage 2, lossless synthesis:** Pass every complete raw worker report through one strong synthesis pass. In Code Mode, pass the disk reports to one strong pass; with direct `subagent` calls, synthesize in a subagent reading the scratch files (or synthesize the bounded summaries and spot-check exact line ranges) so raw dumps stay out of main context. Resolve contradictions and verify high-impact claims against primary sources.
 
 ## Code before web (for software questions)
+
+Run every step below inside parallel subagents; keep main-session reads to exact line-range spot-checks.
 
 1. **Check disk first.** Read the manifest and lockfile for the exact pinned version. Inspect repo code, examples, installed dependency source, vendored copies, or a path the owner named. Pinned source is what actually runs.
 2. **Fetch upstream if disk source is missing or minified.** Clone or fetch the upstream repo at the pinned tag or commit.
@@ -82,6 +81,5 @@ Status: answered | partial | conflict
 - [ ] Every findings file carries the "Do not use as source of truth" warning at the top.
 - [ ] Every claim carries a file/line or URL/section citation plus date and version.
 - [ ] Pinned source code was read for code claims, or its absence is stated.
-- [ ] Strong-pass verification ran on all fast-worker outputs; conflicts and missing facts are surfaced.
-
-When the owner challenges a finding, a recommendation, or a fact, load `pushback` before you reply.
+- [ ] Strong-pass verification ran on all worker outputs; conflicts and missing facts are surfaced.
+- [ ] Multi-file, large-file, external-repo, and multi-skill reads ran in parallel subagents with raw dumps on disk.
