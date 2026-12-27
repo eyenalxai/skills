@@ -2,7 +2,7 @@
 
 Use this when reading runtime configuration, env vars, `.env` files, provider-specific settings, or writing `layerConfig(...)` helpers.
 
-Read runtime configuration through Effect `Config` recipes and provider layers, not direct `process.env` access inside application logic.
+Read runtime configuration through Effect `Config` recipes and provider layers. Application logic reads config through those recipes and layers in place of direct `process.env` access.
 
 ```ts
 export const dataDirectoryConfig = Config.schema(
@@ -46,7 +46,7 @@ export const layerFromEnvironment = Layer.effect(
 - Use `ConfigProvider.fromDotEnv({ path })` for `.env` files and `ConfigProvider.fromDir({ rootPath })` for mounted secret directories. Both are effects that need `FileSystem` (`fromDir` also `Path`). Pass them straight to `ConfigProvider.layer(...)`.
 - Use `ConfigProvider.constantCase` when camelCase schema keys should read `SCREAMING_SNAKE_CASE` env vars.
 - Use `ConfigProvider.nested(...)` to scope a provider under a prefix.
-- Treat `.env`, directory, and environment providers as startup/boundary sources, not business-workflow reads.
+- Treat `.env`, directory, and environment providers as startup/boundary sources, and read business workflow config through services and layers.
 
 ## Layer Config Helpers
 

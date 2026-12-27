@@ -11,12 +11,12 @@ Follow plain-Markdown rules for status summaries, one-decision-per-message calls
 Send this one-screen brief in chat after writing the full report and JSON candidate index to the OS temp directory. The owner gets what changes, how big the plan is, how solid the evidence is, and the next call in ten seconds, while the report file carries every table, diagram, and plan block.
 
 ```markdown
-### <Architecture plan title in plain words> · <repo> @ <short-sha> · <standalone | workflow: <Scope>>
+### <Architecture plan title in plain words> · <repo> @ <short-sha> · <standalone | mission: <Scope>>
 
 > **Do not use as source of truth.** Exploratory research findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.
 
 **What changes for people:** one sentence naming the concrete user or maintainer outcome once the plan lands.
-**Ask:** <confirm full ordered plan | pick starting slice | active workflow gate or Decision 1> -> My pick: <choice>.
+**Ask:** <confirm full ordered plan | pick starting slice | mission gate or Decision 1> -> My pick: <choice>.
 **Evidence:** <key takeaways and contradictions when an evidence gathering pass ran>
 
 **Plan:** <N> candidates · state <n> · invariant <n> · deepening <n> · test <n> · tests <before> -> <after>
@@ -41,13 +41,13 @@ Send this one-screen brief in chat after writing the full report and JSON candid
 - Give each non-zero plan category and each confidence level its own ten-block bar (`█` filled, `░` empty), filled proportionally so candidate mix and confidence read at a glance. Show only non-zero levels because an empty segment adds noise and leaves the picture unchanged. Map JSON `med` to `medium` here so the label matches the PR walkthrough.
 - Lead with plain words in the brief. Keep `file:line` citations and internal symbol names inside the temp report file and JSON index so the brief stays readable in chat and citations stay with the full report.
 - Put `**Confidence:**` and `**Risk:**` on separate lines so both stand out immediately.
-- When a multi-phase gated workflow is active, collapse the architecture brief, evidence gathering takeaways when an evidence gathering pass ran, and the workflow's first gate (or first decision call from one-decision-per-message calls) into this one brief. Set the heading tag to `workflow: <Scope>`, list decisive evidence gathering takeaways and contradictions under `**Evidence:**` when an evidence gathering pass ran, fold evidence gathering verification depth into `**Confidence:**`, and put the workflow gate call or Decision 1 in `**Ask:**`. Why: pairing architecture and evidence gathering with a gated workflow yields one owner-facing handback.
+- When a mission is active, collapse the architecture brief, evidence gathering takeaways when an evidence gathering pass ran, and the mission's first gate (or first decision call from one-decision-per-message calls) into this one brief. Set the heading tag to `mission: <Scope>`, list decisive evidence gathering takeaways and contradictions under `**Evidence:**` when an evidence gathering pass ran, fold evidence gathering verification depth into `**Confidence:**`, and put the mission gate call or Decision 1 in `**Ask:**`. Why: pairing architecture and evidence gathering with an active mission yields one owner-facing handback.
 
 ## Full report file
 
 Write `<tmpdir>/architecture-review-<timestamp>.md` with these rules:
 
-- Open with one bold line naming the repo, commit, and date, followed by the canonical warning banner above.
+- Open with one bold line naming the repo, commit, and date, followed by the exact warning banner `> **Do not use as source of truth.** Exploratory research findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.`
 - Separate sections with bold labels and single blank lines so mobile spacing stays tight.
 - Render the six sections in order: Coverage (including the test inventory summary), State machines, Invariants, Test suite, Deepening candidates, and Full recommended sequence.
 - Lead with plain English and reserve paths, `file:line` evidence, and symbol names for tables and candidate blocks.
@@ -106,7 +106,7 @@ Under each finding, render the action fields from the [candidate format](MODEL-A
 - **Steps**: seam-level steps
 - **Tests deleted**: grouped by module with replacements, or `none`
 - **Acceptance test**: `<category>: <test file>: <case>`, or `zero out-of-policy tests` for a test sweep
-- **Unslop check**: clean on diff
+- **Unslop check**: rules are affirmative with reasons, punctuation uses periods and commas, no semicolons, dashes, or filler lines
 - **Blocked by**: candidate IDs or `none`
 - **Rank**: `impact / confidence / effort / risk (<why>)`
 

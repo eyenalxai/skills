@@ -1,6 +1,6 @@
 # Visuals
 
-Pick the smallest view that makes the key point clear. Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the owner's current question or the options to resolve the current discussion point. Use the fewest visuals that answer the question. Never use every shape below.
+Pick the smallest view that makes the key point clear. Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the owner's current question or the options to resolve the current discussion point. Use the fewest visuals that answer the question and choose only the shapes a change needs because every extra shape dilutes the key point.
 
 ## Visual shapes
 

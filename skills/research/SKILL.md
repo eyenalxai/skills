@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Run evidence gathering with pinned citations and parallel read-only research subagents. Use when a question spans multiple files, dependencies, docs, or external repositories, or the user asks for research."
+description: Evidence gathering with pinned citations. Investigate a question against primary sources using parallel read-only research subagents and capture cited findings marked not source of truth. Use when a question spans multiple files, dependencies, docs, or external repositories, or the user asks for research.
 ---
 
 # Research
@@ -22,7 +22,7 @@ Run one wide parallel fan-out whenever a question spans multiple files, dependen
 
 ## Worker output contract
 
-- Write every raw worker output to a report file under `/tmp/opencode/` with the warning banner right below the title.
+- Write every raw worker output to a report file under `/tmp/opencode/`.
 - Each worker returns a dense, bounded, cited summary with `file:line`, commit or version, contradictions, and gaps. Keep the full raw dump in the report file.
 - Start every raw report, synthesis, or artifact written to disk right below the title with the warning banner below.
 
@@ -93,10 +93,9 @@ Status: answered | partial | conflict
 
 ## Check before delivering
 
-- [ ] Every findings file carries the "Do not use as source of truth" warning at the top.
+- [ ] Every findings file carries the warning banner at the top.
 - [ ] Every claim carries a file/line or URL/section citation plus date and version.
 - [ ] Pinned source code was read for code claims, or its absence is stated.
 - [ ] Stage 2 lossless synthesis ran on all raw worker outputs, with conflicts and missing facts surfaced.
-- [ ] Raw worker dumps live in scratch files with the warning banner, and workers returned dense, bounded, cited summaries.
-- [ ] Multi-file, large-file, sibling-repo, and multi-skill reading ran in parallel subagents, and main-session work stayed to bounded summaries and spot-checks.
-- [ ] Main context contains only bounded summaries and spot-checks, while raw worker dumps stay on disk.
+- [ ] Raw worker dumps live in `/tmp/opencode/` scratch files, and workers returned dense, bounded, cited summaries.
+- [ ] Multi-file, large-file, external-repo, and multi-skill reading ran in parallel subagents, so the main context holds only bounded summaries and spot-checks.

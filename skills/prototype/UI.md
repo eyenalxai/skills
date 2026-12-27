@@ -25,7 +25,7 @@ If the prototype is for something that has no page yet but naturally lives insid
 
 Use this shape only when the thing being prototyped has no existing page to live inside, such as an entirely new top-level surface or a flow with no host page.
 
-Create a **throwaway route** following the routing convention the project already uses. Never invent a new top-level structure. Why: a new top-level structure is a production decision the prototype has not earned. Name it so it reads as a prototype (include `prototype` in the path or filename). Why: a stray merge must be obvious to a reader. Use the same `?variant=` pattern.
+Create a **throwaway route** following the routing convention the project already uses and reuse the project's existing top-level structure. Why: a new top-level structure is a production decision the prototype has not earned. Name it so it reads as a prototype (include `prototype` in the path or filename). Why: a stray merge must be obvious to a reader. Use the same `?variant=` pattern.
 
 Before you commit to sub-shape B, check again. No existing page can host this? An empty route hides design problems that a populated one exposes.
 
@@ -51,7 +51,7 @@ Draft each variant. Hold each one to:
 - The project's component library and styling system (TailwindCSS, shadcn, MUI, plain CSS).
 - A clear exported component name, e.g. `VariantA`, `VariantB`, `VariantC`.
 
-Variants must be **structurally different**: different layout, different information hierarchy, different primary affordance, not different colors. Three slightly tweaked card grids are wallpaper, not a UI prototype. If two drafts come out too similar, redo one with explicit "do not use a card grid" guidance.
+Variants must be **structurally different**: different layout, different information hierarchy, different primary affordance, not different colors. Three slightly tweaked card grids are wallpaper, not a UI prototype. If two drafts come out too similar, redo one with explicit guidance to replace the card grid with a different layout.
 
 ### 3. Wire them together
 
@@ -85,7 +85,7 @@ A small fixed-position bar at the bottom center of the screen with three pieces:
 Behavior:
 
 - Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router) so the variant is shareable and reload-stable.
-- Keyboard: `←` and `→` also cycle. Do not intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
+- Keyboard: `←` and `→` also cycle, and arrow keys stay with `<input>`, `<textarea>`, and `[contenteditable]` fields while they have focus so typing keeps working.
 - Make it visually distinct from the page (a high-contrast pill, subtle shadow) so it does not read as part of the design being evaluated.
 - Hide it in production builds. Gate on `process.env.NODE_ENV !== 'production'` or an equivalent check so a stray prototype merge cannot ship the bar to users.
 

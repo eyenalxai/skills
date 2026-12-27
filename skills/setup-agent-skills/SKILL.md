@@ -10,7 +10,7 @@ Scaffold the per-repo configuration the workflows expect:
 
 - **Issue tracker**: Linear for issues, specs, and tickets (`docs/agents/issue-tracker.md`).
 - **Pull requests**: GitHub.
-- **Triage labels**: category, state, and fog mapping label vocabulary (`docs/agents/triage-labels.md`, when the repo uses triage or fog mapping labels).
+- **Triage labels**: category, state, and fog mapping label vocabulary (`docs/agents/triage-labels.md`, when the available skills list includes issue triage).
 
 Issue tracking is Linear and pull requests are GitHub. Work prompt-driven. Explore first, confirm owner decisions, then write.
 
@@ -23,7 +23,7 @@ Inspect the repo directly, verifying every assumption:
 - `git remote -v` and `.git/config` to confirm the PR remote is on GitHub.
 - `AGENTS.md` at repo root, checking for an existing `## Agent skills` block.
 - `docs/agents/`.
-- Whether the `rata` CLI is installed (decides whether Linear access is ready), and whether the repo uses triage or fog mapping labels (decides which label sections run).
+- Whether the `rata` CLI is installed and whether the available skills list includes issue triage and fog mapping capabilities (decides whether Linear access is ready and which label sections run).
 
 ### 2. Present findings and ask (one section at a time)
 
@@ -31,13 +31,13 @@ Summarize what exists and what is missing. Walk sections A and B sequentially (o
 
 **Section A: GitHub remote and Linear access.**
 - If `git remote -v` shows a missing GitHub remote, ask for the GitHub URL, run `git remote add origin <url>`, and confirm `gh repo view` succeeds before proceeding.
-- If the `rata` CLI is not installed, stop and ask the owner to install it. Linear operations use the `rata` CLI directly. This setup keeps its commands in that tool.
+- If the `rata` CLI is not installed, stop and ask the owner to install it. Linear operations use the `rata` CLI directly.
 - If the repo's Linear team is not recorded yet, ask which Linear team it uses.
 
-**Section B: Triage labels.** Run this section only when the repo uses triage or fog mapping labels. When it applies, ask one question:
+**Section B: Triage labels.** Run this section only when the available skills list includes issue triage. When it applies, ask one question:
 > Keep default labels (`Bug`, `Improvement`, `Feature`, `Needs Triage`, `Needs Info`, `Ready For Agent`, `Ready For Human`, `Cancelled`, `Duplicated`) and their colors? (recommended: **yes**)
 
-Collect overrides only when the owner declines, so triage roles map to existing Linear labels rather than creating duplicates. Reuse stock Linear workspace labels that already cover a role, such as `Bug`, `Improvement`, and `Feature`, and record them in the mapping table. When the repo uses fog mapping labels, also keep their labels from the template (`Map`, `Research`, `Prototype`, `Grilling`, `Task`).
+Collect overrides only when the owner declines, so triage roles map to existing Linear labels rather than creating duplicates. Reuse stock Linear workspace labels that already cover a role, such as `Bug`, `Improvement`, and `Feature`, and record them in the mapping table. When the available skills list includes fog mapping, also keep its labels from the template (`Map`, `Research`, `Prototype`, `Grilling`, `Task`).
 
 ### 3. Confirm before writing
 

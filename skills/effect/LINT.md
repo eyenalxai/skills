@@ -29,13 +29,13 @@ The full copy holds every pack file except `sync.ts`. `--ts-only` omits `kit-eff
 
 ## Rule Bar
 
-`recommended-ts.json` and `recommended.json` are the approved-rule lists. Add a rule only when it carries a clear correctness or boundary signal, and no style, naming, formatting, micro-optimization, or fragile name-heuristic rules.
+`recommended-ts.json` and `recommended.json` are the approved-rule lists. Add a rule only when it carries a clear correctness or boundary signal, because style, naming, formatting, micro-optimization, and fragile name-heuristic rules add noise without one.
 
 ## Rules That Differ From Upstream Effect Docs
 
 Upstream Effect docs use `Schema.Class`, unnamespaced tags (`"app/Users"`, `"NotFound"`), and domain-named service classes. These rules reject that style on purpose:
 
-- `kit-effect/no-schema-class`: `Schema.Struct` plus a same-name `interface` instead of `Schema.Class`, `Schema.TaggedClass`, or `Schema.Opaque`.
+- `kit-effect/no-schema-class`: `Schema.Struct` plus a same-name `interface` in place of `Schema.Class`, `Schema.TaggedClass`, or `Schema.Opaque`.
 - `kit-effect/require-namespaced-tag`: `Schema.TaggedError`, `Context.Service`, `Context.Reference`, and `HttpApiMiddleware.Service` tags are `Module.Name` or `@scope/Name` string literals.
 - `kit-effect/require-self-export`: a module exports its own namespace (`export * as UserRepo from "./user-repo.js"`).
 

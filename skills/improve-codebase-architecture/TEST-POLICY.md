@@ -49,7 +49,7 @@ Write `none` in Replacement when no real behavior coverage is lost. Otherwise na
 ## Test sweep candidate
 
 - **Cross-module deletions.** For 2+ modules or deletions with no matching module candidate, bundle into one `test` sweep candidate, sequenced **first**.
-- **Single-module deletions.** When tied to a deepening, state, or invariant candidate, include inside that candidate's `tests_deleted` steps.
+- **Single-module deletions.** When tied to a deepening, state, or invariant candidate, record the deletions in that candidate's `tests_deleted` steps.
 
 Test sweep candidate fields:
 
@@ -60,7 +60,7 @@ Test sweep candidate fields:
 - **Deletion test**: not applicable.
 - **Plan / Tests deleted**: files and cases removed, paired with replacement or `none`.
 - **Acceptance test**: kept suite passes and out-of-policy delete count is zero.
-- **Unslop check**: clean on deletion diff (no production edits).
+- **Unslop check**: rules are affirmative with reasons, punctuation uses periods and commas, and the deletion diff has no semicolons, dashes, or filler lines (no production edits).
 - **Rank & Strength**: impact, confidence, effort, risk (specifically any temporary coverage gap before replacements land). Strength is `strong`, `worth exploring`, or `speculative`.
 - **Blocked by**: `none`.
 

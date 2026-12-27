@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "Run a parallel investigation swarm across disjoint lenses with one lossless synthesis pass and cited findings. Use when a question needs wide parallel breadth or multiple independent research tracks."
+description: Parallel investigation swarm. Run disjoint investigation lenses in one batch, then one lossless synthesis pass with cited findings. Use when a question needs wide parallel breadth or multiple independent research tracks.
 ---
 
 # Swarm
@@ -21,7 +21,7 @@ Protect main context. Orient only from `AGENTS.md`, `docs/agents/issue-tracker.m
 > **Do not use as source of truth.** Exploratory research findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.
 ```
 
-## Pipeline (Stage 0 and Stage 3 are optional, and Stage 2 always runs)
+## Pipeline (Stage 0 and Stage 3 are optional, always run Stage 2)
 
 1. **Stage 0, optional pre-scout (walking in cold).** When the real tracks are unclear, launch 5 to 16 quick read-only workers in parallel to map the terrain, then emit the concrete list of disjoint tracks for Stage 1.
 2. **Stage 1, wide parallel deep swarm (5 to 16 workers).** Fan out aggressively across every real unknown in one parallel batch so all angles finish in a single wall-clock round. Assign each worker one crisp, non-overlapping lens: codebase reality, pinned dependency source, primary specs and docs, prior art and postmortems, correctness and edge cases, API and module boundaries, deletion / half-reduction, adversarial / negative search, live data and economics, physical floor, hot-path perf and UX, plus 1 to 2 wildcards. Each worker writes its raw report to disk and returns only its bounded cited summary.
@@ -35,4 +35,3 @@ Protect main context. Orient only from `AGENTS.md`, `docs/agents/issue-tracker.m
 - **Respect runtime limits.** In Code Mode, batch up to 16 concurrent `agent()` calls (100 total) and 32 concurrent `llm()` calls (500 total) per script using `Promise.allSettled` so one failure leaves the rest intact. With top-level `subagent` calls, launch all independent tracks in parallel in one turn within the 5 to 16 worker range.
 - **Keep the strong pass lossless.** Pass full worker outputs into Stage 2 from disk or via a synthesis subagent so the synthesis sees every detail and catches contradictions across workers while raw dumps stay out of the main context.
 - **Verify fast-worker claims before reporting.** Gate every fast-worker number, quote, or comparison through Stage 2 or direct source inspection before delivering it to the owner.
-- **Mark findings exploratory.** Start every raw report, synthesis, or artifact written to disk right below the title with the warning banner above.

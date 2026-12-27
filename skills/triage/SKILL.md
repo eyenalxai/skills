@@ -1,6 +1,6 @@
 ---
 name: triage
-description: "Run issue triage to verify incoming issues and external PRs and write agent-ready briefs. Use when new or unclear issues need triage, verification, or role assignment."
+description: "Issue triage. Verify incoming issues and external PRs and write agent-ready briefs. Use when new or unclear issues need triage, verification, or role assignment."
 ---
 
 # Triage
@@ -41,7 +41,7 @@ Present the list and let the owner pick.
 ## Triage a specific issue
 
 1. **Gather context and check the codebase.** Read the full issue body, comments, labels, and prior triage notes so settled questions stay settled. Explore the codebase and run two checks:
-   - **Redundancy:** search by concept rather than reporter phrasing to see if the behavior already exists.
+   - **Redundancy:** search by concept in place of reporter phrasing to see if the behavior already exists.
    - **Prior rejection:** check `.out-of-scope/*.md` for matching rejected requests.
 2. **Recommend and wait.** Give your category/state recommendation with a brief codebase summary (including whether it already exists) and wait for direction.
 3. **Verify the claim.** Before the decision conversation, reproduce a bug from the reported steps. Report `confirmed` (with code path), `failed`, or `insufficient detail` (strong `Needs Info` signal). A verified brief keeps implementation aligned with the reported bug.

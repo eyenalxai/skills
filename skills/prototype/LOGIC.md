@@ -30,11 +30,11 @@ The shape depends on the question:
 - **A small set of pure functions** over a plain data type. Use it when there is no implicit current state, only transformations.
 - **A class or module with a clear method surface**. Use it when the logic owns ongoing internal state.
 
-Pick the shape that fits the question, not the one easiest to wire to a page. Keep it pure. No DOM, no `document`, no button handlers reaching inside it. The page calls into it. Nothing flows the other direction. This makes the prototype useful past its own lifetime. Once the question is answered, the validated reducer, machine, or function set lifts into the real module on its own.
+Pick the shape that fits the question, not the one easiest to wire to a page. Keep the module pure, with all DOM access, `document` calls, and button handlers living in the page. Calls flow only from the page into the module, which makes the prototype useful past its own lifetime. Once the question is answered, the validated reducer, machine, or function set lifts into the real module on its own.
 
 ### 3. Build the shareable HTML file
 
-One file uses plain HTML/CSS/JS with no framework, no bundler, and no server. Everything is inline so it opens by double-click and survives being emailed around. Anyone can run it by opening it.
+One file uses plain HTML/CSS/JS and inline assets only, so it opens by double-click, runs directly in a browser with zero dependencies, and survives being emailed around. Anyone can run it by opening it.
 
 Write it for a non-developer. Every label uses **domain language**, not code. Buttons and state read like the business, not the reducer. Explain in plain words what is happening.
 
@@ -47,7 +47,7 @@ Lay it out with a clean hierarchy, top to bottom:
 
 Choose scenarios that show the awkward cases that are hard to reason about on paper, such as the happy path, a tricky edge case, and an attempt at something illegal.
 
-Keep it restrained with clean typography, generous spacing, and one accent color. Use no animations and no gimmicks so nothing competes with the state and the buttons.
+Keep it restrained with clean typography, generous spacing, and one accent color. Keep animations and gimmicks out so the state and the buttons stay in focus.
 
 ### 4. Hand it over
 
@@ -59,9 +59,9 @@ Once the prototype has answered its question, capture the answer, then capture t
 
 ## Anti-patterns
 
-- **Do not add tests.** A prototype that needs tests is no longer a prototype.
-- **Do not wire it to the real database.** Use in-memory state unless the question is specifically about persistence.
-- **Do not generalize.** No "what if we wanted to support X later." The prototype answers one question.
-- **Do not blur the logic and the page.** If the pure module references the DOM, `document`, or button handlers, it is no longer liftable. Keep the page as a thin shell over a pure module.
-- **Do not reach for a framework, bundler, or server.** One file the recipient double-clicks. A React app or a dev server defeats "shareable".
-- **Do not ship the HTML shell into production.** The page is optimized for being clicked through by hand. The logic module behind it is the part worth keeping.
+- **Keep tests out.** A prototype that needs tests is no longer a prototype.
+- **Use in-memory state.** Wire a real database only when the question is specifically about persistence.
+- **Answer one question.** Treat "what if we wanted to support X later" as out of scope because the prototype answers one question.
+- **Keep the logic module pure.** Keep the page as a thin shell over the pure module so DOM references, `document` calls, and button handlers stay in the shell and the module remains liftable.
+- **Use one standalone file.** Open it by double-click because a React app or a dev server defeats "shareable".
+- **Keep the HTML shell out of production.** The page is optimized for being clicked through by hand. The logic module behind it is the part worth keeping.

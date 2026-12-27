@@ -16,7 +16,7 @@ Use streams for sources that are naturally many-valued and time-ordered:
 - scheduled ticks when values matter
 - pipelines with filtering, mapping, buffering, throttling, or bounded concurrent processing
 
-Do not use streams just to loop forever. For one repeated effect with no emitted values, use `Effect.repeat(...)` with `Schedule`. Read `SCHEDULING.md`.
+Use `Effect.repeat(...)` with `Schedule` for one repeated effect with no emitted values, because streams are for many-valued sources. Read `SCHEDULING.md`.
 
 ## Source Chooser
 
@@ -29,7 +29,7 @@ Do not use streams just to loop forever. For one repeated effect with no emitted
 - Latest-value state plus updates: `SubscriptionRef`.
 - Polling an effect for its values: `Stream.fromEffectSchedule(effect, Schedule.spaced("30 seconds"))`. It emits the effect's value on every step, starting immediately.
 - Schedule outputs as values (ticks, counters): `Stream.fromSchedule(...)`.
-- Paginated pull APIs: `Stream.paginate(...)`. Its effectful step returns `Effect<readonly [ReadonlyArray<A>, Option<S>], E, R>`. The stream emits `A` elements, not page arrays. `Option.none()` ends pagination after emitting that step's elements. Empty arrays are allowed.
+- Paginated pull APIs: `Stream.paginate(...)`. Its effectful step returns `Effect<readonly [ReadonlyArray<A>, Option<S>], E, R>`. The stream emits `A` elements in place of page arrays. `Option.none()` ends pagination after emitting that step's elements. Empty arrays are allowed.
 - Async iterable/platform source: `Stream.fromAsyncIterable(iterable, (cause) => new SourceError({ cause }))` when no native Effect source exists. The error mapper is required.
 - Effect that produces a stream after reading services/config: `Stream.unwrap(...)`.
 
@@ -72,7 +72,7 @@ const events = Stream.callback<ProviderEvent>(
 - Fold into a value: `Stream.runFold(...)`.
 - Long-lived consumer in a layer: `stream.pipe(Stream.runForEach(...), Effect.forkScoped)`.
 
-Avoid `Stream.runCollect` on unbounded or production event streams.
+Use `Stream.runCollect` only on finite or test streams, because unbounded production event streams never finish.
 
 ## Long-Lived Consumers
 
@@ -94,9 +94,9 @@ export const layer = Layer.effectDiscard(
 
 Guidance:
 
-- Let the layer own the stream lifetime. Layer acquisition must complete, so never run forever work inline.
-- Use `Effect.forkScoped` for the ordinary case. Do not expose public `start` methods unless the domain needs manual lifecycle control.
-- If methods need to fork work into the layer lifetime, capture `Scope.Scope` during layer acquisition and use `Effect.forkIn(scope)` internally. Do not expose the scope as public service API.
+- Let the layer own the stream lifetime. Layer acquisition must complete, so fork long-running work into the layer scope in place of running it inline.
+- Use `Effect.forkScoped` for the ordinary case. Expose public `start` methods only when the domain needs manual lifecycle control.
+- If methods need to fork work into the layer lifetime, capture `Scope.Scope` during layer acquisition and use `Effect.forkIn(scope)` internally. Keep `Scope.Scope` internal to the layer and expose only the operation methods as service API.
 - Preserve stream failures unless the owning boundary has a truthful recovery policy.
 
 ## Queues, PubSub, And SubscriptionRef
@@ -104,7 +104,7 @@ Guidance:
 - Use `Queue` when each event/item should be consumed by one consumer or worker.
 - Use `PubSub` when every subscriber should see every event.
 - Use `SubscriptionRef` when consumers need the current value and a stream of changes.
-- Expose a `Stream` from service interfaces when callers should consume events, not push into the queue.
+- Expose a `Stream` from service interfaces when callers should consume events, and keep queue pushes inside the implementation.
 - Keep producer queues/private refs inside the implementation or test service.
 
 Good service shape:
@@ -139,13 +139,13 @@ Use `Stream.debounce(...)` for quiet-period behavior and `Stream.throttle(...)` 
 - Use `Stream.mapError(...)` to translate errors at boundaries.
 - Use `Stream.catchIf(...)`, `Stream.catchTag(...)`, or `Stream.catchFilter(...)` for typed recovery.
 - Use `Stream.catchCause(...)` only at explicit supervision boundaries.
-- Do not hide stream defects by default. Let them reach the owning layer/runtime unless the stream is explicitly best-effort.
+- Let stream defects reach the owning layer or runtime unless the stream is explicitly best-effort, because hiding them masks real bugs.
 
 ## Keyed Concurrency
 
 For streams of work keyed by session/channel/id, prefer a named helper over ad hoc maps of fibers.
 
-If the codebase already has a keyed-run helper (for example a `runForEachKeyed` that runs different keys concurrently while serializing each key and coalescing pending values into one latest-value rerun), use it. Otherwise build one named helper with `FiberMap` (see `SERVICES_LAYERS.md`) rather than scattering fiber bookkeeping through consumers.
+If the codebase already has a keyed-run helper (for example a `runForEachKeyed` that runs different keys concurrently while serializing each key and coalescing pending values into one latest-value rerun), use it. Otherwise build one named helper with `FiberMap` (see `SERVICES_LAYERS.md`) and keep fiber bookkeeping inside that helper in place of scattering it through consumers.
 
 Use this for projection/reconciliation streams where each key needs ordered processing but different keys can run in parallel.
 
@@ -153,4 +153,4 @@ Use this for projection/reconciliation streams where each key needs ordered proc
 
 - Use `Stream.fromIterable(...)` for finite fixtures and `Stream.empty` for no events.
 - Use `Stream.fromQueue(...)` with a test-owned `Queue` when the test needs to drive events interactively.
-- Assert with the finite forms in Consumption Chooser. Coordinate with `Deferred`, `Queue`, `Latch`, and `TestClock` instead of sleeps (`TESTING.md`).
+- Assert with the finite forms in Consumption Chooser. Coordinate with `Deferred`, `Queue`, `Latch`, and `TestClock` in place of sleeps (`TESTING.md`).

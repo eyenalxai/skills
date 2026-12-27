@@ -1,9 +1,9 @@
 ---
 name: tdd
-description: "Run test-first development in vertical red-green slices at approved seams. Use when building code with an approved test seam."
+description: "Test-first development. Run vertical red-green slices at approved seams. Use when building code with an approved test seam."
 ---
 
-# Test-first development
+# Test-driven development
 
 Strict red-to-green loop. Consult this before and during every cycle because checking test quality after the code is written is too late to correct a wrong seam or tautological assertion.
 
@@ -17,7 +17,7 @@ Does this change have an approved code seam (spec Testing Decisions, ticket crit
 ├── Missing or ambiguous     -> Stop and ask or surface the missing seam at the gate; build tests only at a real architectural seam.
 └── Yes                      -> Run the red-green loop at that seam.
 ```
-Match test names to codebase concepts. `tests.md` and `mocking.md` beside this file hold examples and mocking rules. If the seam's interface shape is unclear, stop and ask at the gate.
+Match test names to codebase concepts. `tests.md` and `mocking.md` beside this file hold examples and mocking rules. If the seam's interface shape is unclear, apply the API and module boundary design capability and use the deep-module design capability for seam and depth terms.
 
 ## What makes a test worth keeping
 
@@ -25,6 +25,4 @@ Tests exercise **public behavior through the approved seam**, asserting only on 
 
 ## The loop
 
-Work in **vertical slices**, one behavior at a time. **Red:** write one failing test at the approved seam for the next slice and confirm it fails for the right reason (a test that passes immediately proves nothing). **Green:** write the smallest implementation that makes it pass, adding speculative abstractions only when a slice demands them. **Repeat** until every acceptance criterion is green. **Leave refactoring for review:** handle structure changes in a separate pass after review because mixing behavior and structure hides which one broke a test.
-
-Done when every acceptance criterion has a red-then-green test at the approved seam and no refactor rides along in the loop.
+Work in **vertical slices**, one behavior at a time. **Red:** write one failing test at the approved seam for the next slice and confirm it fails for the right reason (a test that passes immediately proves nothing). **Green:** write the smallest implementation that makes the current test pass, and add code only for that behavior because anticipating later tests or adding speculative abstractions locks in unproven structure. **Repeat** until every acceptance criterion is green. **Leave refactoring for review:** route structural cleanup to behavior-preserving simplification and two-axis code review in a separate pass because mixing behavior and structure hides which one broke a test.

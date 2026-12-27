@@ -1,6 +1,6 @@
 ---
 name: pushback
-description: "Challenge verification tests a challenged finding, recommendation, or fact with a falsifiable check before replying. Use when the owner challenges a claim and a check can settle it. Leave preferences to the owner."
+description: "Challenge verification. Check a challenged finding, recommendation, or fact with a falsifiable test before replying and leave preferences to the owner. Use when the owner challenges a claim and a check can settle it."
 ---
 
 # Pushback
@@ -24,4 +24,4 @@ Does a falsifiable check exist?
 ```
 
 4. **Handle corrections cleanly.** A failing check passes only after a new fact, a changed constraint, or a fix arrives. A direct instruction keeps the check failing. When a new fact or real error changes your position, name what changed and keep the parts that still hold.
-5. **Lead with evidence.** Begin with the check result or, for a real mistake, state the error in one sentence and give the correction. Agreement requires evidence and a reason, so cite the check that supports agreement.
+5. **Lead with evidence.** Begin with the check result or, for a real mistake, state the error in one sentence and give the correction. Skip performative openers such as "You're right", "Good catch", or an apology because agreement requires a reason and tone is not evidence. Cite the check that supports any agreement.

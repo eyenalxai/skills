@@ -1,13 +1,13 @@
 ---
 name: improve-codebase-architecture
-description: "Run an architecture survey that audits shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests. Use when the owner asks for an architecture pass before a grill or refactor."
+description: Architecture survey. Audit shallow modules, implicit state machines, unenforced invariants, and out-of-policy tests, then write a temp report and one-screen brief. Use when the owner asks for an architecture pass before a grill or refactor.
 ---
 
-# Architecture survey
+# Improve codebase architecture
 
 > **Do not use as source of truth.** Exploratory research findings only. Verify every claim against current code, pinned source, or primary documentation before relying on it.
 
-Read-only planning pass with four jobs: deepen shallow modules and shrink interfaces, surface every implicit state machine, uncover every unenforced invariant, and prune the test suite to algorithmic logic, boundary IO, and integration flows. Write the full Markdown report and JSON candidate index to the OS temp directory, and send a one-screen brief in chat, collapsing into one combined brief when a multi-phase gated workflow is active in the session.
+Read-only planning pass with four jobs: deepen shallow modules and shrink interfaces, surface every implicit state machine, uncover every unenforced invariant, and prune the test suite to algorithmic logic, boundary IO, and integration flows. Write the full Markdown report and JSON candidate index to the OS temp directory, and send a one-screen brief in chat, collapsing into one combined brief when a mission is active in the session.
 
 ## Protect main context
 
@@ -50,16 +50,28 @@ Resolve the OS temp directory (`$TMPDIR`, fallback `/tmp`, `%TEMP%` on Windows) 
   "run": { "repo": "", "commit": "", "timestamp": "" },
   "coverage": [{ "area": "", "lifecycles": [], "invariants": [], "not_audited": [], "why": "" }],
   "sequence": ["deepening-01"],
-  "candidates": [{
-    "id": "deepening-01", "kind": "deepening", "title": "", "strength": "strong",
-    "impact": "high", "confidence": "high", "effort": "M", "risk": "LOW",
-    "evidence": ["path/file.ts:123"], "interface_change": "",
-    "action": {
-      "files": ["path/file.ts"], "steps": ["..."], "tests_deleted": ["path/test.ts"],
-      "acceptance_test": "algorithmic logic: path/test.ts: sums the line items",
-      "unslop_check": "clean on diff", "blocked_by": []
+  "candidates": [
+    {
+      "id": "deepening-01",
+      "kind": "deepening",
+      "title": "",
+      "strength": "strong",
+      "impact": "high",
+      "confidence": "high",
+      "effort": "M",
+      "risk": "LOW",
+      "evidence": ["path/file.ts:123"],
+      "interface_change": "",
+      "action": {
+        "files": ["path/file.ts"],
+        "steps": ["..."],
+        "tests_deleted": ["path/test.ts"],
+        "acceptance_test": "algorithmic logic: path/test.ts: sums the line items",
+        "unslop_check": "rules are affirmative with reasons, punctuation uses periods and commas, no semicolons, dashes, or filler lines",
+        "blocked_by": []
+      }
     }
-  }]
+  ]
 }
 ```
 
@@ -67,8 +79,8 @@ Field values: `kind` in `state | invariant | deepening | test`. `strength` in `s
 
 Send only the one-screen brief defined in [REPORT.md](REPORT.md#chat-brief) in chat, including both temp file paths and keeping plans at seam level (specs own full code interfaces).
 
-### 5. Compose with an active workflow or standalone
+### 5. Compose with mission or standalone
 
-When a multi-phase gated workflow is active in this session, collapse the architecture brief, any evidence gathering takeaways, and the workflow's first gate (or first decision call) into one combined one-screen brief in chat. Feed the report and JSON paths into requirements grilling and one-decision-per-message calls, and add them to the workflow record's References table when the record is created after the gate. The record exists only after the gate, and References tracks load-bearing artifacts from that boundary.
+When a mission is active in this session, collapse the architecture brief, any evidence gathering takeaways, and the mission's first gate (or first decision call) into one combined one-screen brief in chat. Feed the report and JSON paths into requirements grilling and one-decision-per-message calls, and add them to the mission record's References table when the record is created after the gate. The record exists only after the gate, and References tracks load-bearing artifacts from that boundary.
 
 Otherwise, send the standalone one-screen brief in chat, then run requirements grilling and one-decision-per-message calls on the full plan starting with its first unblocked candidate. Use deep-module design interface comparison when multiple credible interfaces or callers exist. After the gate approves the plan, route Change to implementation with a behavior-preserving simplification pass for pure deletion sweeps, and route Feature and Fog through spec drafting, ticket graph cutting, and implementation.

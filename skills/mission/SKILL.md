@@ -75,7 +75,7 @@ Optional detours: evidence gathering with pinned citations (missing facts), limi
    - When claiming an existing issue, append the record sections below the original report and preserve the original report.
 8. **Route the build.**
    - Change, Bug, Trivial, or a 1-ticket frontier: run single-ticket implementation.
-   - Feature or Fog after ticket graph cutting and the Tickets gate, with 2+ ready tickets: run parallel multi-ticket implementation. The mission session acts as crew chief, launches the full ready frontier in parallel up to 20 isolated subagent workers stacked by blocking edge, runs two-axis code review across all wave PRs in parallel, and reports bottom-up.
+   - Feature or Fog after ticket graph cutting and the Tickets gate, with 2+ ready tickets: run parallel multi-ticket implementation. The mission session acts as crew chief, launches the ready frontier up to the 20-ticket frontier cap in batches of 5 to 16 isolated subagent workers stacked by blocking edge, reviews each wave branch with two-axis code review before opening its PR, and reports bottom-up.
 
 ## Phase contracts
 
@@ -105,8 +105,8 @@ Optional detours: evidence gathering with pinned citations (missing facts), limi
 
 ## Record hygiene and references
 
-- **Snapshot at boundaries only.** Update the record at a gate, at a handoff, on a scope change, or to fix a false record. Keep per-decision commentary in the PR because each PR carries its own status.
-- **Frontier cap.** Concurrency cap is 20 ready tickets per wave. Launch every ready ticket in the frontier in one parallel batch (up to the cap), stacking dependent tickets on their blocker branch as soon as that branch exposes the interface. Record any owner-chosen cap override in Decisions.
+- **Snapshot at boundaries only.** Update the record at a gate, at a handoff, on a scope change, or to fix a false record. Put status commentary in the PR and keep the record at boundary snapshots.
+- **Frontier cap.** The frontier cap is 20 ready tickets per wave and workers launch in batches of 5 to 16. Launch every ready ticket in the frontier in parallel (up to the 20-ticket cap), stacking dependent tickets on their blocker branch as soon as that branch exposes the interface. Record any owner-chosen cap override in Decisions.
 - **References.** Track every load-bearing path or URL (code, vendor source, API docs, evidence notes, architecture plans) in the record's References table with reason and phase. Verify each entry at session start and mark broken ones `stale: <what changed>`.
 - **Scope changes.** Reclassify cleanly when fog appears, collapses, or grows past one session. Rewrite the record's scope, gates, frontier, and next step to the new current state. Leave old scope out of the record because the record reflects current state.
 
@@ -114,7 +114,7 @@ Optional detours: evidence gathering with pinned citations (missing facts), limi
 
 Sessions are context boundaries, so keep each phase inside one session. Parallel multi-ticket implementation workers already isolate parallel ticket contexts. Use session handoff only when:
 
-- the context is nearly full or exhausted.
+- prompt context reaches the gate: stop direct reading to delegate or hand off at 100k tokens or 25 percent of the model window, whichever comes first, and hand off before 200k tokens or 50 percent, whichever comes first.
 - a side task needs its own context.
 - work moves to another directory or harness.
 - the owner asks for a fresh session.

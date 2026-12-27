@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: Run fog mapping to chart an uncertain multi-session effort as one map issue with child decision tickets. Use when the destination or a key decision is unknown.
+description: Fog mapping. Chart an uncertain multi-session effort as one map issue with child decision tickets and resolve them until the path to build is clear. Use when the destination or a key decision is unknown.
 ---
 
 # Wayfinder
@@ -26,7 +26,7 @@ If the path already looks clear after inspecting the request, stop and tell the 
 
 ## Tracker and writing rules
 
-- Read the tracker doc's "Wayfinding operations" section first. If a tracker is missing, stop and ask the owner to set one up. Use the `rata` CLI for every Linear operation per `docs/agents/issue-tracker.md`, running `rata status` first and fixing auth or link errors before continuing.
+- Read the tracker doc's "Fog mapping operations" section first. If a tracker is missing, stop and ask the owner to set one up. Use the `rata` CLI for every Linear operation per `docs/agents/issue-tracker.md`, running `rata status` first and fixing auth or link errors before continuing.
 - **Neutral current state.** State settled facts and decisions in neutral, general language reflecting current state only, so later sessions see settled facts instead of history.
 - **Refer by title.** Name maps and tickets by title (with the URL inside the markdown link) in every owner-facing line and in `Decisions so far`, so the owner scans names instead of tracker keys.
 - **Labels.** Label the map issue `Map`. Give each child ticket exactly one type label (`Research`, `Prototype`, `Grilling`, or `Task`) so decision tickets stay distinct from build tickets.
@@ -51,7 +51,7 @@ Is this work past the stated Destination?
 └── No
     ├── Can you phrase the exact question now (even if blocked)?
     │   ├── Yes -> Child ticket (wire blocking edges)
-    │   └── No  -> Not yet specified (fog, keep coarse until frontier clears it)
+    │   └── No  -> Not yet specified (fog; keep coarse until frontier clears it)
 ```
 
 ## Map and ticket templates

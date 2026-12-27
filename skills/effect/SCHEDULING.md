@@ -2,7 +2,7 @@
 
 Use this when writing retries, repeats, polling workers, backoff, jitter, rate-limit-aware policies, timeouts, or pass loops.
 
-Use `Schedule` for retry, polling, pacing, and repeated background work instead of hand-rolled `while (true)` loops with sleeps.
+Use `Schedule` for retry, polling, pacing, and repeated background work in place of hand-rolled `while (true)` loops with sleeps.
 
 ## Core Rules
 
@@ -13,7 +13,7 @@ Use `Schedule` for retry, polling, pacing, and repeated background work instead 
 - `Schedule.spaced(...)` waits after work completes.
 - `Schedule.fixed(...)` aligns executions to a cadence.
 - Use `Schedule.exponential(...)` or `Schedule.fibonacci(...)` for backoff.
-- Add `Schedule.jittered` to avoid synchronized retry storms.
+- Add `Schedule.jittered` to spread retries and prevent synchronized retry storms.
 - Use `Schedule.upTo({ times, duration })` to bound a schedule, or pass `Effect.retry(effect, { schedule, times, while, until })` options for simple bounds. `duration` bounds total elapsed time, not the size of one delay.
 - Use `Schedule.min([backoff, Schedule.spaced(cap)])` to cap each delay. It takes the shorter delay and continues while either schedule does. `Schedule.max([...])` takes the longer delay and stops when any schedule stops.
 - Use `Schedule.while(({ input }) => input.retryable)` to stop on errors that retrying cannot fix, even with attempts left.
@@ -52,13 +52,13 @@ const logNonInterruptCauseAndContinue = (message: string) =>
   )
 ```
 
-Use `hasInterruptsOnly`, not `hasInterrupts`, because a failing child usually interrupts its siblings, so a real failure arrives in a cause that also contains interrupts.
+Use `hasInterruptsOnly` in place of `hasInterrupts`, because a failing child usually interrupts its siblings, so a real failure arrives in a cause that also contains interrupts.
 
-Do not catch causes just to make failures disappear. If only expected typed failures should be recoverable, use `Effect.catchIf(...)`, `Effect.catchFilter(...)`, `Effect.catchTag(...)`, or `Effect.retry(...)` on those typed errors instead.
+Use `Effect.catchIf(...)`, `Effect.catchFilter(...)`, `Effect.catchTag(...)`, or `Effect.retry(...)` on expected typed failures, because catching causes just to make failures disappear hides defects and interrupts.
 
 ## Per-Item Failure Isolation
 
-For batch workers, catch expected item-level typed failures around each item so one bad item does not stall the batch.
+For batch workers, catch expected item-level typed failures around each item so one bad item stays isolated from the batch.
 
 ```ts
 yield* Effect.forEach(
@@ -143,5 +143,5 @@ Use this for operation-level retries over typed provider errors. For Effect Http
 - Use `Effect.timeout(...)` when the operation has a real deadline.
 - Use `Effect.delay(...)` when one operation should start later.
 - Use `Effect.sleep(...)` inside production workflows only when sleeping itself is the domain behavior.
-- Avoid manual sleep loops. Use `Effect.repeat(...)` with `Schedule` for recurring work.
-- In tests, use `TestClock` rather than real time. Read `TESTING.md`.
+- Use `Effect.repeat(...)` with `Schedule` for recurring work in place of manual sleep loops, because schedules own timing and interruption.
+- Use `TestClock` for time in tests, because real sleeps make tests slow and flaky. Read `TESTING.md`.

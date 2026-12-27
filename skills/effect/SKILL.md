@@ -1,6 +1,6 @@
 ---
 name: effect
-description: "Apply production Effect v4 TypeScript guidance. Use when writing or reviewing Effect v4 TypeScript code."
+description: "Effect v4 implementation guidance. Apply production Effect v4 TypeScript patterns, services, layers, schemas, streams, and tests. Use when writing or reviewing Effect v4 TypeScript code."
 ---
 
 # Effect
@@ -64,7 +64,7 @@ Six general principles apply when shaping a module, API, or codebase structure. 
 - **Functional core, imperative shell:** decisions are pure functions returning plain values, `Result`, or closed unions. Services and layers are the shell. The core gets `it.prop`, the shell gets `it.effect`.
 - **Parse at the boundary:** decode once at the boundary into branded schemas and closed unions. Inner functions take `UserId` in place of `string`.
 - **Declarative replace:** a single owner sets whole values (`Ref.set`, `SubscriptionRef.set`). Represent policies as values (`Schedule`, `Layer`) in place of loops and call sequences.
-- **Orthogonality:** one concern per combinator (`Schedule` for retry, `Effect.timeout`, a `concurrency` option, `Effect.fn` for tracing), composed at the call site instead of a sibling function per combination.
+- **Orthogonality:** one concern per combinator (`Schedule` for retry, `Effect.timeout`, a `concurrency` option, `Effect.fn` for tracing), composed at the call site in place of a sibling function per combination.
 - **Encapsulation:** a module is `Interface` + `Service` + `layer`. The layer hides storage, transport, TTL, and retry policy. `Layer.provide` hides a dependency. `Layer.provideMerge` exposes one on purpose.
 
 ## House Defaults And Gotchas
@@ -73,15 +73,15 @@ The following house defaults and gotchas supplement the bundled `AGENTS.md` and 
 
 - **Pure code stays pure:** use `Result.gen` or plain functions for synchronous parsing and decisions, keeping `Effect` at the I/O boundary.
 - **Closed unions:** model state machines, decisions, and variant payloads as a closed discriminated union with a named discriminator (e.g., `kind` / `outcome`) consumed by an exhaustive `switch`. Use `Data.TaggedEnum` only when you need structural equality/hashing, and `Schema.TaggedUnion` for wire/persisted variants.
-- **Time:** the pure core takes `now` as a parameter. The shell reads `Clock` / `DateTime.now` once per operation (avoiding `Date.now()` and preventing two reads in one decision from straddling a window).
+- **Time:** the pure core takes `now` as a parameter. The shell reads `Clock` / `DateTime.now` once per operation in place of `Date.now()`, and one read per decision keeps it from straddling a window.
 - **`Context.Reference`:** require explicit provision for a `Reference` carrying authority, credentials, policies, or services, because a plausible-looking default lets a layer graph that forgets to provide it run silently on the default.
 - **Async caching:** use `Cache.make` with an explicit `timeToLive` or exit-aware `Cache.makeWith` for async caches (the default TTL is infinite and **caches failures**). A bounded synchronous `Map` behind a module constructor taking explicit `now` is fine in pure/hot-path code.
 - **Streams & HTTP gotchas:** `Stream.callback` needs its own cleanup finalizer. `HttpClient.withRateLimiter` retries `429` forever unless you set `times`.
-- **Logs:** lowercase dotted event names (`"workspace.setup_failed"`) with structured fields via `Effect.annotateLogs`. Use `Effect.annotateLogsScoped` to attach a decision to the request's existing event instead of emitting a second log line.
+- **Logs:** lowercase dotted event names (`"workspace.setup_failed"`) with structured fields via `Effect.annotateLogs`. Use `Effect.annotateLogsScoped` to attach a decision to the request's existing event in place of emitting a second log line.
 - **Errors & validation:** prefer typed-error recovery (`catchTag`, `catchIf`) over `catchCause` (which also catches defects). Decode untrusted input with `Schema.decodeUnknownEffect`. Construct typed values with `schema.makeEffect` (fails with `SchemaIssue.Issue`) or throwing `schema.make`.
 
 ## Boundary Rules
 
-- **Truthful reads:** catch or retry only when the boundary has a truthful response. `Effect.option` or `orElseSucceed(() => undefined)` on a read turns an outage into a normal-looking absence. Return a value that states the read failed.
+- **Truthful reads:** catch or retry only when the boundary has a truthful response. Return a value that states the read failed in place of `Effect.option` or `orElseSucceed(() => undefined)`, because those turn an outage into a normal-looking absence.
 - **Idempotent, accounted retries:** retry only proven-idempotent operations, and treat every retry as a real dispatch that goes through the same rate limits, concurrency gates, and accounting as the first attempt.
 - **Visible exhaustion:** let exhausted failures remain visible unless the boundary has a real fallback.

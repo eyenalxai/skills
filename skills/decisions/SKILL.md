@@ -1,13 +1,13 @@
 ---
 name: decisions
-description: Walk open decisions one per message in plain Markdown with a recommended pick. Use when a choice needs a clear title, visual, hinge, and reversibility before the owner answers.
+description: One-decision-per-message calls. Walk open decisions strictly one per message in plain Markdown with a recommended pick. Use when a choice needs a clear title, visual, hinge, and reversibility before the owner answers.
 ---
 
 # Decisions
 
 Walk the user through open decisions **strictly one per message** so they build the mental model fast and decide in their own words (often by voice, at a desk or on a phone).
 
-When the decision is about a fresh pull request, PR stack, or branch to review or merge, use PR walkthrough first to cover a clickable link, how big it is, which areas it touches, a small call-path diagram, and confidence and risk (include only specific evidence such as a video or benchmark when it exists).
+For a status summary before making calls, use status summary. When the decision is about a fresh pull request, PR stack, or branch to review or merge, use PR walkthrough first to cover a clickable link, how big it is, which areas it touches, a small call-path diagram, and confidence and risk (include only specific evidence such as a video or benchmark when it exists).
 
 ## The loop
 
@@ -88,6 +88,6 @@ Should we start with dry-run, go straight to live, or leave it parked?
 - **Plain Markdown.** Use standard Markdown that renders anywhere, and express choices as prose (custom UI blocks rarely render on a phone).
 - **Bold lines and single blank lines for breathing room.** Keep structural headings at `##` or as bold text, since `###` headings and `---` rules add tall gaps on mobile.
 - **Compact tables and Mermaid diagrams are welcome** whenever a 2 or 3 column comparison or flow diagram lands faster than prose (keep table cells short so they stay readable on a phone).
-- **Plain prose, verbatim quotes, and clean punctuation.** Reserve `>` blockquotes for verbatim quotes from a person, use plain bullet points, and use periods or commas in place of em dashes.
+- **Plain prose, verbatim quotes, and clean punctuation.** Reserve `>` blockquotes for verbatim quotes from a person, use plain bullet points in place of emoji bullets, and use periods or commas in place of em dashes.
 - **Start lines with plain text or `PR`.** Write `PR #123` so a leading `#` stays plain text rather than becoming a top-level heading, and wrap inline code in a single pair of backticks.
 - **Plain English everywhere.** Translate PR numbers, commit hashes, flags, and internal symbol names into what changes for the user, so they can answer cold from this message alone.

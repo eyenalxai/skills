@@ -1,9 +1,9 @@
 ---
 name: diagnosing-bugs
-description: "Run reproduction diagnosis with a tight red-capable loop, minimization, ranked hypotheses, and a gated regression fix. Use when something is broken, failing, slow, or reported as a bug."
+description: Reproduction diagnosis. Build a tight red-capable loop, minimize the repro, rank falsifiable hypotheses, instrument one variable at a time, and gate the regression fix. Use when something is broken, failing, slow, or reported as a bug.
 ---
 
-# Repro diagnosis
+# Diagnosing bugs
 
 Build a tight, red-capable feedback loop before theorizing. Guessing from code before a repro is the failure this skill prevents. Skip a phase only for an explicit reason. If the problem is a claimed tool, API, or library limitation rather than broken behavior, verify the limit against pinned source before working around it.
 
@@ -54,7 +54,7 @@ Map each probe to a specific hypothesis and change **one variable at a time** so
 
 - **Tool order.** Debugger/REPL breakpoint first and targeted boundary logs second. Use targeted logs instead of logging everything and grepping.
 - **Tag every debug log** with a unique prefix (`[DEBUG-a4f2]`) so cleanup is one grep.
-- **Performance regressions.** Establish a baseline measurement first (timing harness, profiler, query plan) and bisect. Measure first, add targeted logs after measurement, then fix.
+- **Performance regressions.** Establish a baseline measurement before changing code (timing harness, profiler, or query plan) and bisect. Keep temporary debug logging out of the hot path because logging perturbs the measurement it tries to observe. Measure first, fix second.
 
 ## Phase 5: fix and regression test
 
@@ -74,8 +74,6 @@ Verify before declaring done:
 
 - [ ] Original Phase 1 repro passes cleanly.
 - [ ] Regression test passes (or missing seam is documented).
-- [ ] All `[DEBUG-...]` logs are removed (`grep` verified).
+- [ ] Zero `[DEBUG-...]` logs remain (`grep` verified).
 - [ ] Throwaway prototypes deleted or moved to a marked debug location.
 - [ ] Winning hypothesis stated in the commit or PR body for future debuggers.
-
-Done when every checklist item passes and the original unminimized repro is green.

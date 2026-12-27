@@ -1,13 +1,13 @@
 ---
 name: implement
-description: "Run single-ticket implementation through test-first development, two-axis review, and PR handback. Use when one approved ticket or change is ready to build."
+description: "Single-ticket implementation. Build one approved ticket or change through test-first development, two-axis review, and PR handback. Use when one approved ticket or change is ready to build."
 ---
 
 # Implement
 
 Build one approved ticket or change and deliver a reviewable PR, or a small stack when the change separates into dependent layers. A frontier of two or more ready tickets runs under parallel multi-ticket implementation so the crew chief owns the graph and stack. This file is also the canonical single-ticket worker contract used by parallel ticket workers.
 
-If the owner passes a ticket reference, use the `rata` CLI per `docs/agents/issue-tracker.md` to fetch the ticket from Linear, and refer to it by title in replies, never by bare id. If the reference is ambiguous, ask. Use the `rata` CLI for later Linear operations too.
+If the owner passes a ticket reference, use the `rata` CLI per `docs/agents/issue-tracker.md` to fetch the ticket from Linear, and refer to it by title in replies so the owner can follow without opening the ticket. If the reference is ambiguous, ask. Use the `rata` CLI for later Linear operations too.
 
 Protect main context. Orient only from `AGENTS.md`, `docs/agents/issue-tracker.md`, and one tracker lookup, then stop orienting. Limit inline reads to one small known file under 300 lines or one symbol lookup per turn. Route multi-file, large-file, external-repo, multi-skill, and skill-set investigations to one parallel batch of read-only subagents using one worker when one lens suffices and 5 to 16 workers when the lenses are disjoint. Each worker writes a raw report to `/tmp/opencode/` with the warning banner and returns only a bounded cited summary. Check prompt context at the start of every turn, stop direct reading and delegate or hand off at 100k tokens or 25 percent of the model window, whichever comes first, and hand off before 200k tokens or 50 percent, whichever comes first. When parallel delegation is unavailable, stop and name the missing capability instead of falling back to inline reads. Treat every loaded or @mentioned skill as an active execution contract and list its phases before the first substantive read. Why: raw file volume in the main context evicts decision state and forces rereads.
 
@@ -44,11 +44,11 @@ Keep every stack base branch until all layers above it merge, because GitHub clo
 
 ## 3. Build and verify
 
-- **Seams and tests:** use test-first development in red-green slices at approved code seams, testing only at the seams approved in the spec, ticket, or gate. For prose or markdown changes, verify against the repo's writing standard instead. Create a new test harness only with owner approval.
+- **Seams and tests:** use test-first development in red-green slices at approved code seams, testing only at the seams approved in the spec, ticket, or gate. For prose or markdown changes, verify against the repo's writing standard. Create a new test harness only with owner approval because an unapproved harness widens the change beyond the approved seams.
 - **Domain and design rules:** apply any active API and module boundary design rules, framework guidance, Effect v4 implementation guidance, or behavior-preserving simplification when the change touches module or API interfaces, Effect v4 TypeScript code, or redundant wrappers, duplicate state, or unnecessary indirection.
 - **Cleanup when warranted:** after tests pass, apply behavior-preserving simplification when the change introduced redundant wrappers, duplicate state, or unnecessary indirection. For small, already-clean edits, proceed to review.
-- **Repo commands:** run the build and check commands the repo documents. If the repo documents none, state that in the PR and create a command only with owner approval.
-- **New decision points:** if building reveals a missing decision, stop and walk it with the owner one decision per message instead of guessing.
+- **Repo commands:** run the build and check commands the repo documents. If the repo documents none, state that in the PR and create a command only with owner approval because a new command becomes a repo-wide contract.
+- **New decision points:** if building reveals a missing decision, stop and walk it with the owner one decision per message so the answer comes from the owner.
 - **Review before the PR:** once built, run two-axis code review on each branch against its base branch before opening the PR. Fix the findings, routing structural cleanup findings to a separate behavior-preserving simplification pass. Then push each branch, shape each PR body with gate status, evidence, unlock, and merge danger through PR body shaping, and open its GitHub PR against its base branch. Use `Closes <ticket>` on the PR that finishes the issue and `Refs <ticket>` on lower layers of a layered change. Present a one-screen PR walkthrough in chat.
 
 ## 4. Handback

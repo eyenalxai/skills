@@ -1,6 +1,6 @@
 ---
 name: to-questionnaire
-description: "Turn a decision the owner cannot answer alone into a discovery questionnaire for one recipient. Use when a decision needs facts from someone else."
+description: "Discovery questionnaire. Turn a decision the owner cannot answer alone into a crisp questionnaire for one recipient. Use when a decision needs facts from someone else."
 ---
 
 # To questionnaire

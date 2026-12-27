@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Shape a pull request body with gate status, visual summary, evidence, unlock, and merge danger. Use when opening or updating a PR body for a single PR or stack."
+description: "PR body shaping. Shape a pull request body with gate status, visual summary, evidence, unlock, and merge danger. Use when opening or updating a PR body for a single PR or stack."
 metadata:
   credits:
     author: Dex Horthy
@@ -8,7 +8,7 @@ metadata:
     url: "https://github.com/humanlayer/humanlayer"
 ---
 
-# PR body shaping
+# PR
 
 Write a crisp, high-signal PR body that lets the owner review and decide the merge fast. This capability owns the GitHub PR body. For the chat handback use the PR walkthrough capability.
 
@@ -35,7 +35,7 @@ When work splits into dependent layers, target the bottom PR at `main` (or the w
 
 ## Summary
 
-<Smallest visual that makes the change obvious: diagram, tree, or diff sketch.>
+<Smallest visual that makes the change obvious: diagram, tree, or diff sketch. See VISUALS.md.>
 
 ## Evidence
 
@@ -55,8 +55,11 @@ When work splits into dependent layers, target the bottom PR at `main` (or the w
 <Potential ramifications plus gate risk: second approval vs unapproved decision.>
 ```
 
-- **Evidence:** use screenshots for visual changes when supported, otherwise paste concise execution output or before/after test results. **Door:** two-way = cheap to revert. One-way = destructive, schema/data migration, or hard-to-reverse contract change.
+See [VISUALS.md](VISUALS.md) for diagram, tree, and diff-sketch shapes.
+
+- **Evidence:** use screenshots for visual changes when supported, otherwise paste concise execution output or before/after test results.
+- **Door:** two-way = cheap to revert. One-way = destructive, schema/data migration, or hard-to-reverse contract change.
 
 ## Owner handback
 
-Use the PR walkthrough capability for the chat handback, presenting stack layers bottom-up in merge order. Keep head SHAs in the PR because the owner decides the merge while the SHA stays in the PR for reference. Done when every template section is filled from records and evidence, gate status is neutral, and the handback uses the PR walkthrough capability.
+Use the PR walkthrough capability for the chat handback, presenting stack layers bottom-up in merge order. Keep head SHAs in the PR because the owner decides the merge while the SHA stays in the PR for reference.

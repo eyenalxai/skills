@@ -76,7 +76,7 @@ Walk these steps for every open decision, including ones found mid-build:
 ## 4. Run the mission
 
 1. **Advance phases through their checklists.** Follow the mission orchestration path for the scope and apply the capability overrides above. Create the mission record in the work item issue from the tracker record when the first gate passes, using the record sections Status, Scope, Phase, Goal, Exit, Problem, Flow, Gates, Session plan, References, Decisions, Rejected options, Outputs, Follow-ups, and Next step. On Fog, the fog map is the record. Mark each reached gate `approved` with method `standing mission authorization` and the date, mark the PR gate `approved` at the merge, and keep excluded gates `not used`.
-2. **Build the frontier.** Run single-ticket implementation for one ticket or change, or parallel multi-ticket implementation for two or more ready tickets (up to the concurrency cap). Workers open PRs while the mission session merges.
+2. **Build the frontier.** Run single-ticket implementation for one ticket or change, or parallel multi-ticket implementation for two or more ready tickets (up to the 20-ticket frontier cap in batches of 5 to 16 workers). Workers open PRs while the mission session merges.
 3. **Review and merge loop.** Run this loop on every open PR, bottom-up for stacks:
 
 ```text
@@ -103,7 +103,7 @@ Did review find a documented standards breach or spec gap?
 
 ## 5. Handoff boundaries
 
-Context exhaustion requires a handoff boundary. When context is nearly full or exhausted, stop editing, update the record, and deliver a prompt in chat with session handoff. Keep standing mission authorization out of the prompt because the next session resumes normal gates. Session handoff also fits a side task needing isolation, a move to another directory or harness, or an owner request.
+Context exhaustion requires a handoff boundary. When prompt context reaches 100k tokens or 25 percent of the model window, stop direct reading and delegate or hand off, and hand off before 200k tokens or 50 percent, whichever comes first. At that boundary, stop editing, update the record, and deliver a prompt in chat with session handoff. Keep standing mission authorization out of the prompt because the next session resumes normal gates. Session handoff also fits a side task needing isolation, a move to another directory or harness, or an owner request.
 
 ## 6. Stop only on a real blocker
 

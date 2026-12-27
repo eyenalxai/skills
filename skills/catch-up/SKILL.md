@@ -1,9 +1,9 @@
 ---
 name: catch-up
-description: "Write a short plain-English status summary grouped by theme. Use when the owner asks where things stand, what is left, or for a catch-up."
+description: "Status summary. Write a short plain-English status summary grouped by theme. Use when the owner asks where things stand, what is left, or for a catch-up."
 ---
 
-# Status summary
+# Catch-up
 
 Use this whenever the user asks for status, open threads, or what changed while they were away. Your job is **3-second orientation in plain English**, the way a sharp teammate explains what is happening out loud. Keep internal engineering detail in reserve. Once the user wants to make calls on open items, switch to one-decision-per-message calls.
 
@@ -16,7 +16,7 @@ Use this whenever the user asks for status, open threads, or what changed while 
 - **Use compact tables and Mermaid diagrams when they beat prose.** Tables suit benchmarks, before/after metrics, or side-by-side status with 2-3 columns and short cells. Mermaid suits pipeline stages, dependency chains, or what unblocks what at a glance.
 - **Deltas only.** Report what changed since the last check-in. Collapse unchanged items into one short italic line (*"4 other items unchanged"*).
 
-## Bad vs. good
+## Bad vs. good (orchestrator / fleet update)
 **Bad (internal ledger dump, unreadable):**
 
 ```markdown
@@ -84,10 +84,10 @@ flowchart LR
 ```
 
 ## Desktop + phone Markdown rules
-- **Plain Markdown only.** Use standard Markdown that renders anywhere, express choices as prose, keep headings as bold labels (mobile adds a tall gap above `###` and some desktop clients shrink them), and use single blank lines between sections instead of `---` rules.
-- **Keep quotes and emphasis plain.** Reserve `>` blockquotes for verbatim quotes from a person, write questions as natural prose instead of robotic `Say "X"` trigger boilerplate, and avoid emojis.
+- **Plain Markdown only.** Use standard Markdown that renders anywhere, express choices as prose, keep headings as bold labels (mobile adds a tall gap above `###` and some desktop clients shrink them), and use single blank lines between sections in place of `---` rules.
+- **Keep quotes and emphasis plain.** Reserve `>` blockquotes for verbatim quotes from a person, write questions as natural prose in place of robotic `Say "X"` trigger boilerplate, and use plain-text words in place of emojis.
 - **Start lines with plain text or `PR`.** Write `PR #123`, because many mobile renderers read a leading `#` with no space as a top-level heading.
 - **Use lists or blank lines for breaks.** Because a single newline collapses to a space in some clients and breaks the line in others, put each `Label: value` line in a list item with `- `.
 
 ## When there is more detail
-Keep the chat catch-up short and disclose depth on demand. Expand just the topic the user asks about, or for a big research, audit, or multi-PR breakdown keep the short catch-up and include one link to a dark-mode page with full details. Done when the summary reads in 3 seconds and depth stays on demand.
+Keep the chat catch-up short and disclose depth on demand. Expand just the topic the user asks about, or for a big research, audit, or multi-PR breakdown keep the short catch-up and include one link to a dark-mode page with full details.

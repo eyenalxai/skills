@@ -42,8 +42,8 @@ Record every gap:
 | --- | --- | --- | --- | --- | --- | --- |
 
 - `Current enforcement`: `type`, `schema`, `database constraint`, `transaction`, `runtime guard`, `test`, `none`. UI-only checks count as `none` because jobs, webhooks, and other clients bypass UI.
-- `Failure mode`: concrete corruption or wrong result, never vague "data inconsistency".
-- `Recommended enforcement`: pick the earliest layer that can enforce it, in order: (1) **type** (branded ID, non-empty list, union), (2) **schema** at the API edge, (3) **database constraint** (unique/FK/check/exclusion, because app-only checks lose under concurrency), (4) **transaction** (atomic read-modify-write + side effects), (5) **runtime guard**, (6) **test** (detects, does not block production writes).
+- `Failure mode`: concrete corruption or wrong result, for example `duplicate charge` or `stuck order`. Concrete failure modes make ranking and acceptance tests checkable.
+- `Recommended enforcement`: pick the earliest layer that can enforce it, in order: (1) **type** (branded ID, non-empty list, union), (2) **schema** at the API edge, (3) **database constraint** (unique/FK/check/exclusion, because app-only checks lose under concurrency), (4) **transaction** (atomic read-modify-write + side effects), (5) **runtime guard**, (6) **test** (detects regressions after the fact because tests cannot block production writes).
 - Record only invariants the code actually assumes. Invented invariants become noise in ranking.
 
 ## 3. Abstractions and seams
@@ -73,7 +73,7 @@ Every smell is a heuristic, not an automatic ticket. Promote to a candidate **on
 | Hidden failure | Silent fallback, swallowed errors | Broken primary path stays green | Fail at boundary or expose degraded state |
 | Test gap at seam | Internal mocks, tests bypassing interface | Refactors break tests and public behavior stays unverified | Test through seam in one of three categories |
 | Test outside policy | Component snapshots, private-method/call-count tests | Brittle change-detectors | Delete or rewrite to three categories |
-| Slop mask | Redundant comments, impossible-state checks, `as any` | Hides structural gaps | Fix underlying gap, then clean the diff |
+| Slop mask | Redundant comments, impossible-state checks, `as any` | Hides structural gaps | Fix underlying gap, then apply the prose standard |
 
 Keep non-structural style issues (naming, comments, logs) out of this report so architectural ranking stays clean.
 
@@ -123,7 +123,7 @@ Every state, invariant, and deepening candidate uses this shape (test sweeps use
 - **Plan**: files, seam-level steps, callers to migrate (no exact code, specs own implementation detail).
 - **Tests deleted**: files/cases removed and their replacement (`none` if none).
 - **Acceptance test**: `<category>: <test file>: <case>` (`algorithmic logic`, `boundary IO`, or `integration flow`).
-- **Unslop check**: clean on diff before PR.
+- **Unslop check**: confirm before PR that rules are affirmative with reasons, punctuation uses periods and commas, and the diff has no semicolons, dashes, or filler lines.
 - **Rank**: `impact / confidence / effort / risk (<why>)`.
 - **Strength**: `strong` | `worth exploring` | `speculative`.
 - **Blocked by**: candidate IDs or `none`.

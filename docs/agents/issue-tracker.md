@@ -18,7 +18,7 @@ Use the `rata` CLI for every Linear operation. Run `rata status` first and fix a
 - Hand off with PR, state, sections, and one comment: `printf '%s' "$HANDOFF_JSON" | rata issue handoff <ref> --file -`
 - Close with one comment: `printf '%s' "$TEXT" | rata issue close <ref> --comment-file -`
 
-Run `rata <command> --help` for exact JSON shapes and flags. Never guess workflow state names or labels. Why: repository installs stay self-contained without requiring a separately installed skill.
+Run `rata <command> --help` for exact JSON shapes and flags. Read workflow state names and labels from `rata status`. Why: repository installs stay self-contained without requiring a separately installed skill.
 
 ## Conventions
 

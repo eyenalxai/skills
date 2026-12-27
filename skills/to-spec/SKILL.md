@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Run spec drafting to synthesize settled decisions into a concise spec and publish it after the gate. Use when a mission needs a spec from the current conversation without re-interviewing.
+description: Spec drafting. Synthesize settled decisions into a concise spec and publish it to the tracker after the gate without re-interviewing. Use when a mission needs a spec from the current conversation.
 ---
 
 # To spec

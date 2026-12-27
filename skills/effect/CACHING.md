@@ -2,7 +2,7 @@
 
 Use this when memoizing expensive lookups, caching per-key results with TTL, deduplicating concurrent identical calls, or considering request batching.
 
-Do not hand-roll a `Map` + timestamp + prune-loop cache in Effect code. `effect/Cache` already owns keyed memoization, TTL, capacity bounds, and in-flight deduplication.
+Use `effect/Cache` for keyed memoization, TTL, capacity bounds, and in-flight deduplication in place of a hand-rolled `Map` + timestamp + prune-loop cache, because it already owns those concerns.
 
 ## Chooser
 
@@ -18,12 +18,12 @@ Do not hand-roll a `Map` + timestamp + prune-loop cache in Effect code. `effect/
 - A cache stores the lookup's `Exit`, and the default `timeToLive` is infinite. Without one, a failed lookup keeps failing for that key until it is invalidated, refreshed, or evicted. Give every cache a `timeToLive`, exit-aware when the lookup can fail.
 - `Cache.make({ capacity, lookup, timeToLive })` caches per-key lookups with one fixed TTL for all entries.
 - `Cache.makeWith(lookup, { capacity, timeToLive(exit, key) })` computes TTL per entry from the lookup's `Exit`, the tool for "cache successes, not failures".
-- Concurrent `Cache.get` calls for the same missing key share one pending lookup. Dedupe is built in. Do not add your own in-flight tracking.
-- `capacity` is required. A finite capacity bounds the cache (`Infinity` disables eviction), so stop writing manual prune/evict loops.
-- Return a zero TTL (`0` or `"0 millis"`) from `timeToLive` to avoid caching an entry (failures, degraded fallbacks) without failing the caller.
+- Concurrent `Cache.get` calls for the same missing key share one pending lookup. Dedupe is built in, so rely on it in place of custom in-flight tracking.
+- `capacity` is required. A finite capacity bounds the cache (`Infinity` disables eviction), so use the capacity bound in place of manual prune/evict loops.
+- Return a zero TTL (`0` or `"0 millis"`) from `timeToLive` to skip caching an entry (failures, degraded fallbacks) without failing the caller.
 - `Cache.invalidate(cache, key)` / `Cache.refresh(cache, key)` handle explicit staleness. `Cache.has` checks without triggering a lookup.
 - Cache construction is effectful. Build the cache once in the owning layer/scope and share the handle. A cache built per call caches nothing.
-- For a single value (no key), use `Effect.cached(effect)` or `Effect.cachedWithTTL(effect, ttl)` instead of a one-key Cache. `ttl` may be `(exit) => Duration.Input`, so a failure can expire at once.
+- For a single value (no key), use `Effect.cached(effect)` or `Effect.cachedWithTTL(effect, ttl)` in place of a one-key Cache. `ttl` may be `(exit) => Duration.Input`, so a failure can expire at once.
 
 ## Exit-Aware TTL (cache successes, skip degraded results)
 
@@ -96,7 +96,7 @@ const lookup = (id: string) => Context.get(context, ApiClient).getRecord(id)
 Batching exists for backends with a real batch endpoint. The resolver receives an array of pending requests and can collapse them into one wire call.
 
 - Use it when the API can answer N keys in one call (SQL `IN (...)`, DataLoader-style endpoints, batch GET).
-- Do not reach for it when the backend only has per-item endpoints (most REST provider APIs). A batched resolver still loops one call per entry, so it buys nothing over `Effect.forEach(items, f, { concurrency })` plus `Cache` for dedupe/memoization.
+- Reach for `Effect.forEach(items, f, { concurrency })` plus `Cache` for dedupe/memoization when the backend only has per-item endpoints (most REST provider APIs), because a batched resolver still loops one call per entry.
 - `RequestResolver.batchN(resolver, n)` bounds batch size. `RequestResolver.makeGrouped` groups requests that must resolve through different targets.
 - `RequestResolver.setDelay("10 millis")` widens the batching window. `RequestResolver.withCache({ capacity })` memoizes repeated identical requests on the resolver itself, so it needs no second `Cache` in front.
 

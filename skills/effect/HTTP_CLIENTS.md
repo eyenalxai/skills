@@ -2,7 +2,7 @@
 
 Use this when writing outgoing HTTP calls, Effect HttpClient adapters, status classification, HTTP retries, or rate limiting.
 
-Use Effect HTTP client modules for outgoing HTTP in app/provider code: `import { HttpClient, HttpClientRequest, HttpClientResponse, HttpClientError } from "effect/http"` (`"effect/unstable/http"` on `4.0.0-rc.*` pins). Do not introduce raw `fetch` wrappers in application or provider code.
+Use Effect HTTP client modules for outgoing HTTP in app/provider code: `import { HttpClient, HttpClientRequest, HttpClientResponse, HttpClientError } from "effect/http"` (`"effect/unstable/http"` on `4.0.0-rc.*` pins). Confine raw `fetch` to platform transport adapters and API adapters that cannot use Effect HttpClient, because application and provider code needs Effect boundary behavior.
 
 The HTTP modules are marked unstable and gain APIs in patch releases. Entries below tagged with a version need at least that pin. Check the pinned `src/http/` first.
 
@@ -55,7 +55,7 @@ const getUser = Effect.fn("Provider.getUser")(function* (id: UserId) {
 })
 ```
 
-An adapter called from plain async code, outside any layer, still shares one client. Build it once in a shared runtime-edge module (`FetchHttpClient` exposes its client only as a layer, so that build is a run) and import it, never a per-module `Effect.runSync(Effect.provide(HttpClient.HttpClient, FetchHttpClient.layer))`.
+An adapter called from plain async code, outside any layer, still shares one client. Build it once in a shared runtime-edge module (`FetchHttpClient` exposes its client only as a layer, so that build is a run) and import that client, because a per-module `Effect.runSync(Effect.provide(HttpClient.HttpClient, FetchHttpClient.layer))` builds a fresh client.
 
 ```ts
 // src/runtime/http-client.ts, listed in effect-run-at-edges' edges
@@ -95,7 +95,7 @@ Use operation-level `Effect.retry(...)` when retry depends on domain-specific ty
 
 Use raw `fetch` only when implementing a platform transport or adapting an API that cannot use Effect HttpClient.
 
-If a temporary raw `fetch` boundary is unavoidable, keep it inside an adapter service and still use Effect boundary discipline.
+When a temporary raw `fetch` boundary is required, keep it inside an adapter service and still use Effect boundary discipline.
 
 ```ts
 const request = Effect.fn("Provider.request")(function* (input: RequestInput) {
@@ -124,7 +124,7 @@ const request = Effect.fn("Provider.request")(function* (input: RequestInput) {
 Guidance:
 
 - Prefer replacing this with Effect HttpClient before adding more behavior.
-- Wire `AbortSignal` from `Effect.tryPromise` into `fetch` when raw fetch is unavoidable. Declare the parameter plainly (`(signal) => ...`). A rest or defaulted parameter receives no signal.
+- Wire `AbortSignal` from `Effect.tryPromise` into `fetch` when raw fetch is required. Declare the parameter plainly (`(signal) => ...`). A rest or defaulted parameter receives no signal.
 - Classify HTTP status before decoding successful payloads.
 - Decode unknown response bodies with Schema at the boundary.
 - Preserve provider evidence needed for diagnosis, but redact secrets and private payloads.

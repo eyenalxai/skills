@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Run ticket graph cutting to split an approved spec into vertical tracer-bullet tickets with blocking edges. Use when an approved spec needs implementation tickets.
+description: Ticket graph cutting. Split an approved spec into vertical tracer-bullet tickets with surface ownership and blocking edges. Use when an approved spec needs implementation tickets.
 ---
 
 # To tickets
@@ -62,7 +62,7 @@ Keep specific file paths and code snippets out of ticket bodies because they go 
 ```markdown
 ## Parent
 
-<Link to parent spec issue. Omit if standalone.>
+<Link to parent spec issue; omit if standalone.>
 
 ## What to build
 

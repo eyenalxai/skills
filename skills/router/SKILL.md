@@ -1,6 +1,6 @@
 ---
 name: router
-description: Find the matching workflow capability and next step. Use when the next step is unclear, a workflow needs recovery, or the user asks what to do next.
+description: Workflow routing. Find the matching workflow capability and next step, then return one concrete action. Use when the next step is unclear, a workflow needs recovery, or the user asks what to do next.
 ---
 
 # Router
@@ -33,7 +33,7 @@ Route by capability label and next action. Before describing, performing, or ski
 
 Stacking rule: independent work branches from `main`. Dependent work stacks on its single blocker's branch once that branch exposes the needed interface. Work with multiple blockers waits until all but one merge, then stacks on the last.
 
-4. **Check session fit.** Stay in the current session for reviews, fixes, PRs, gates, and builds because parallel build workers already isolate parallel tickets. Recommend a session transfer only when work moves to another directory or harness, needs a side context, or context is nearly full. For a session transfer, use session handoff and deliver the prompt in chat.
+4. **Check session fit.** Stay in the current session for reviews, fixes, PRs, gates, and builds because parallel build workers already isolate parallel tickets. Recommend a session transfer only when work moves to another directory or harness, needs a side context, or prompt context reaches the gate: stop direct reading to delegate or hand off at 100k tokens or 25 percent of the model window, whichever comes first, and hand off before 200k tokens or 50 percent, whichever comes first. For a session transfer, use session handoff and deliver the prompt in chat.
 
 ## Answer format
 

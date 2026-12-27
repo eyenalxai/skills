@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: "Run parallel multi-ticket implementation as crew chief for a ready frontier with isolated workers, stacked PRs, and bottom-up handback. Use when two or more ready tickets need parallel implementation."
+description: "Parallel multi-ticket implementation. Act as crew chief for a ready frontier with isolated workers, stacked PRs, review before PR, and bottom-up handback. Use when two or more ready tickets need parallel implementation."
 ---
 
 # Implement spec
@@ -17,14 +17,14 @@ Read the authorizing record first. Both the **scope and spec gate** and the **ti
 
 ## Steps
 
-1. **Load the graph.** Read the spec, tickets, work record, and concurrency cap (default 20 unless the work record overrides it). Each ticket delivers one PR, branched from `main` when independent or stacked on its blocker's branch when dependent.
+1. **Load the graph.** Read the spec, tickets, work record, and frontier cap (20 tickets unless the work record overrides it). Each ticket delivers one PR, branched from `main` when independent or stacked on its blocker's branch when dependent.
 2. **Optional shared exploration.** If several tickets touch unfamiliar areas, launch parallel exploration subagents to write shared notes outside the repo (e.g., OS temp dir). One shared pass is faster than repeating the same search in every worker.
 3. **Claim the frontier.** Assign every ready ticket to yourself in Linear before spawning workers so another session stays off them. Release the claim if a worker fails before reporting a branch for review.
 4. **Prepare branch bases** using the stacked-branch rule:
    - Zero blockers: branch from `main` (or the work item's named base commit).
    - One unmerged blocker: branch from the blocker's branch once that branch exposes the needed interface so dependent layers run in parallel.
    - Multiple blockers: wait until all but one merge, then branch from the last.
-5. **Launch the full frontier in parallel** (up to 20 workers per wave), one isolated worker subagent per ready ticket in its own worktree or checkout. Launch the whole ready batch together in one turn so independent tickets progress concurrently. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch). Each worker follows the single-ticket implementation contract:
+5. **Launch the full frontier in parallel** in batches of 5 to 16 workers within the 20-ticket frontier cap, one isolated worker subagent per ready ticket in its own worktree or checkout. Launch the whole ready batch together in one turn so independent tickets progress concurrently. Give sparse pointers only (its ticket, the relevant spec section, shared notes, base branch). Each worker follows the single-ticket implementation contract:
    - confirm its checkout is based on its target base branch.
    - use test-first development in red-green slices at approved code seams, applying any active API and module boundary design rules, framework guidance, Effect v4 implementation guidance, or behavior-preserving simplification where relevant.
    - commit to its layer, rebase onto its base branch, push the branch, and report the branch name. Report any blocker instead of pushing.

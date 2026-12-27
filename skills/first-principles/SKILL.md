@@ -1,6 +1,6 @@
 ---
 name: first-principles
-description: "Limit verification tests apparent tool, API, or library limits from first principles. Use when a claimed limitation blocks a goal or a workaround rests on an unproven limit."
+description: "Limit verification. Test a claimed tool, API, or library limit from first principles and return an evidence-backed seam or spike plan. Use when a workaround rests on an unproven limit."
 ---
 
 # First principles
@@ -15,7 +15,7 @@ Reference case (Hex, Oct 2026): "Parakeet has no custom vocabulary" looked final
 
 Write one line stating what we want, what blocks it, and who says it is blocked (docs, an error, an agent's assumption, folklore). Done when the blocker is a specific claim someone could check.
 
-## 2. Investigate both ends of the timeline
+## 2. Research both ends of the timeline
 
 Run wide parallel fan-out with 5 to 16 fast read-only subagents split across three angles: **primary sources** (actual source code, recent and decades-old papers, specs, release notes), **prior art** (how competitors and other projects solved it and what users ask for in issues), and **the mechanism** (trace the data path to the exact line enforcing the limit). Done when you can point to the file:line, paper section, or spec clause where the limit lives, or show that it does not exist.
 

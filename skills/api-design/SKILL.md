@@ -1,9 +1,9 @@
 ---
 name: api-design
-description: "API and module boundary design uses six lenses to judge an API or module boundary with real call-site ergonomics. Use when designing, changing, or auditing an API or module boundary."
+description: "API and module boundary design. Design or audit API and module boundaries with six lenses. Use when designing, changing, or auditing an API or module boundary."
 ---
 
-# API design
+# API Design
 
 Six lenses for judging a design. A bad design usually lights up under several at once, and that overlap is the signal. Examples are TypeScript. The principles hold in any language.
 
@@ -16,10 +16,13 @@ Protect main context. Orient only from `AGENTS.md`, `docs/agents/issue-tracker.m
 Store each fact once and derive everything else. To test a value, ask whether it should change when the inputs change. If yes, compute it. If no, it is a historical fact (the price on a past receipt), so store it. A private, rebuildable cache is fine.
 
 ```ts
-type Cart = { items: Item[]; total: number } // before: total is a second copy of items
-type Cart = { items: Item[] } // after: derive on demand
-const total = (c: Cart) => c.items.reduce((s, i) => s + i.price * i.qty, 0)
-type Receipt = { items: Item[]; paid: number } // historical fact: freezes what was charged
+// Before: total is a second copy of items, free to disagree
+type Cart = { items: Item[]; total: number }
+
+// After: derived on demand; the receipt freezes what was actually charged
+type Cart = { items: Item[] }
+const total = (cart: Cart) => cart.items.reduce((sum, i) => sum + i.price * i.qty, 0)
+type Receipt = { items: Item[]; paid: number }
 ```
 
 ### 2. Functional core, imperative shell
@@ -27,25 +30,38 @@ type Receipt = { items: Item[]; paid: number } // historical fact: freezes what 
 Put complex or stateful logic in pure functions: inputs in, decision value out, I/O at the edge. Property tests, state-machine tests, simulations, and shadow runs then cost almost nothing. Keep trivial glue as it is.
 
 ```ts
-// Before: the rule needs a database, a clock, and a mailer
-async function remind(id: string) { const inv = await db.invoices.get(id); if (!inv.paid && Date.now() >= inv.dueAt) await mailer.send(inv.email, Date.now() < inv.dueAt + 7 * DAY ? "nudge" : "final") }
-// After: the pure core decides, the shell fetches and acts
+// Before: the rule can't run without a database, a clock and a mailer
+async function remind(id: string) {
+  const inv = await db.invoices.get(id)
+  if (inv.paid || Date.now() < inv.dueAt) return
+  await mailer.send(inv.email, Date.now() < inv.dueAt + 7 * DAY ? "nudge" : "final")
+}
+
+// After: the core decides, the shell fetches and acts
 const reminder = (inv: Invoice, now: number): "none" | "nudge" | "final" =>
   inv.paid || now < inv.dueAt ? "none" : now < inv.dueAt + 7 * DAY ? "nudge" : "final"
-async function remind(id: string) { const inv = await db.invoices.get(id); const kind = reminder(inv, Date.now()); if (kind !== "none") await mailer.send(inv.email, kind) }
+
+async function remind(id: string) {
+  const inv = await db.invoices.get(id)
+  const kind = reminder(inv, Date.now())
+  if (kind !== "none") await mailer.send(inv.email, kind)
+}
 ```
 
-### 3. Make illegal states unrepresentable (parse at the boundary)
+### 3. Make illegal states unrepresentable (Parse, don't validate)
 
 Model real structural states as a union, up to the point of absurdity. Parse messy value invariants (IDs, emails, card numbers) once at the boundary into a branded or opaque type, so the inside works with proof instead of re-validating raw values.
 
 ```ts
-// Before: 8 combinations, 3 legal; every function re-checks email
-type Signup = { loading: boolean; user?: User; error?: string }; declare function invite(email: string): void
-// After: only legal states exist; holding an Email proves it parsed
+// Before: 8 combinations, 3 legal; every function taking an email re-checks it
+type Signup = { loading: boolean; user?: User; error?: string }
+declare function invite(email: string): void
+
+// After: only the legal states exist; holding an Email proves it parsed
 type Signup = { state: "loading" } | { state: "done"; user: User } | { state: "failed"; error: string }
 type Email = string & { readonly __brand: "Email" }
-declare function parseEmail(raw: string): Email | undefined; declare function invite(email: Email): void
+declare function parseEmail(raw: string): Email | undefined // the one check, at the boundary
+declare function invite(email: Email): void
 ```
 
 ### 4. Declarative replace over incremental mutation
@@ -53,10 +69,14 @@ declare function parseEmail(raw: string): Email | undefined; declare function in
 Say what the state *is* rather than the steps to reach it. When a single owner holds the full state, replacing the whole value makes retries safe, undo trivial, and half-applied states impossible. When several concurrent writers each contribute (counters, spend, logs), send idempotent deltas or events.
 
 ```ts
-// Before: a retry inserts twice; a crash between calls leaves half a change
-await layout.insert(dashboard, 1, chart); await layout.remove(dashboard, 3)
-// After, single owner: set the whole value; concurrent writers: send deduplicated events
+// Before: a retry inserts twice; a crash between the calls leaves half a change
+await layout.insert(dashboard, 1, chart)
+await layout.remove(dashboard, 3)
+
+// After, single owner: set the whole value
 await layout.set(dashboard, [header, chart, table])
+
+// After, concurrent writers: a whole-value set would erase another writer, so send an event deduplicated by id
 await spend.record({ id: chargeId, account, cents: 500 })
 ```
 
@@ -65,9 +85,11 @@ await spend.record({ id: chargeId, account, cents: 500 })
 Keep independent axes independent. Complecting shows up as sibling handlers copy-pasted per product, two concerns braided into one flag, or a positional boolean tail. Aim for one explicit, regular, composable call shape over convenience wrappers and English-like sugar.
 
 ```ts
-// Before: sibling per combination plus boolean tail; after: one named argument per axis
+// Before: a sibling per combination, then a boolean tail for the rest
 exportUsersCsv(); exportUsersJson(); exportOrdersCsv()
 exportData("orders", true, false)
+
+// After: one named argument per axis
 exportData({ table: "orders", format: "csv", gzip: true })
 ```
 
@@ -76,10 +98,13 @@ exportData({ table: "orders", format: "csv", gzip: true })
 Each module hides one changeable decision, its secret: storage, wire format, key layout, TTL, retry policy. To test the seam, change that decision and count the callers outside the module that must change. Each one is a leak. Delete a fake seam that hides nothing.
 
 ```ts
-// Before: every caller knows the store, key layout, encoding, and TTL
+// Before: every caller knows the store, the key layout, the encoding and the TTL
 await redis.set(`session:${user.id}`, JSON.stringify(session), "EX", 3600)
-// After: all four change inside one module; a fake seam hides nothing, so delete it
+
+// After: all four can change inside one module
 await sessions.save(user.id, session)
+
+// Fake seam: hides nothing, so delete it and call the client
 const getUser = (id: string) => userClient.getUser(id)
 ```
 
@@ -91,4 +116,4 @@ Start from real call sites with real data, before any implementation or type sca
 
 ### Auditing an existing codebase
 
-Pin a commit SHA, then run wide parallel fan-out with read-only workers sliced by lens (one or two principles per pass, plus failure-mode passes when hunting live bugs), by module or area, or a mix. Codebase size decides the slicing. Let passes overlap, because convergence on the same spot is a strong ranking signal. Each worker verifies in real code, tries to disprove each finding first (a guard, a test, or a comment that makes it intentional), and reports at most about 6 so nothing pads. A stronger model drops false positives and groups survivors into small, focused refactors. Done when every finding cites file and line at the pinned SHA and survived disproof.
+Pin a commit SHA, then run wide parallel fan-out with read-only workers sliced by lens (one or two principles per pass, plus failure-mode passes when hunting live bugs), by module or area, or a mix. Codebase size decides the slicing. Let passes overlap, because convergence on the same spot is a strong ranking signal. Each worker verifies in real code, cites file and line at the pinned SHA, tries to disprove each finding first (a guard, a test, or a comment that makes it intentional), and reports at most about 6 so nothing pads. A stronger model drops false positives and groups survivors into small, focused refactors.

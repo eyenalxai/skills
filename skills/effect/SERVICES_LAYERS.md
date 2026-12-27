@@ -59,14 +59,14 @@ export { UserRepo } from "./user-repo.js"
 
 Guidance:
 
-- Do not name the tag class `UserRepo` inside `user-repo.ts`. The module namespace is the domain name.
+- Name the tag class `Service` inside `user-repo.ts`, because the module namespace is the domain name.
 - Single-file modules self-export their canonical namespace at the bottom: `export * as UserRepo from "./user-repo.js"`.
-- Sibling modules import that namespace from the owning leaf. They do not import through their own aggregate barrel.
+- Sibling modules import that namespace directly from the owning leaf in place of their own aggregate barrel.
 - Folder and package barrels relay established leaf identities with `export { UserRepo } from "./user-repo.js"`.
-- The resulting `UserRepo.UserRepo === UserRepo` self-reference is harmless. Do not use it.
+- The resulting `UserRepo.UserRepo === UserRepo` self-reference is harmless. Use the module namespace directly and leave the self-reference unused.
 - Export only intentional surface. Keep local schemas, row codecs, helpers, and implementation details unexported.
-- Do not introduce TypeScript `namespace` declarations for organization.
-- Use a named service class such as `class UserRepo extends Context.Service...` when an external library or existing codebase does not use module namespace style. Upstream docs use that form with `static readonly layer`. In house-style repositories the module namespace with a free `layer` wins.
+- Use ES module namespace exports for organization in place of TypeScript `namespace` declarations.
+- Use a named service class such as `class UserRepo extends Context.Service...` when an external library or existing codebase uses that style. Upstream docs use that form with `static readonly layer`. In house-style repositories the module namespace with a free `layer` wins.
 
 ## Layer Constructors
 
@@ -101,7 +101,7 @@ const start = Effect.fn("Executions.start")(function* (id: ExecutionId) {
 })
 ```
 
-For per-key mutual exclusion, use an `RcMap` of single-permit semaphores. Idle keys are released instead of growing a lock map.
+For per-key mutual exclusion, use an `RcMap` of single-permit semaphores. Idle keys are released in place of growing a lock map.
 
 ```ts
 const locks = yield* RcMap.make({ lookup: (_: string) => Effect.succeed(Semaphore.makeUnsafe(1)) })
@@ -131,14 +131,14 @@ const users = yield* listUsers.pipe(Effect.provide(PoolMap.get(tenantId)))
 - Use `Layer.provideMerge(...)` only when the dependency should remain exposed for downstream consumers.
 - Use `Layer.mergeAll(...)` for independent exposed layers.
 - Prefer flat, topologically sorted runtime layer values with named subgraphs.
-- Avoid hiding important authority or lifecycle dependencies behind broad invisible provisioning.
+- Expose important authority and lifecycle dependencies as explicit layers, because broad invisible provisioning hides who owns them.
 
 ## Runtime Ownership
 
-- Use one module-scoped `ManagedRuntime` per process or isolate, shared by every handler. Do not create runtimes per request.
-- Never dispose it when the host has no shutdown hook (serverless isolates). Warm reuse is the point.
-- Layers are memoized for the runtime's lifetime. Pass requests, execution contexts, and per-request connections as operation arguments, never through layers.
-- When a heavy dependency must not block cheap paths, build a cheap tier and a heavy tier that extends it. The heavy tier reuses the cheap tier's built services, and its build failure leaves the cheap tier serving.
+- Use one module-scoped `ManagedRuntime` per process or isolate, shared by every handler, because runtime construction rebuilds layers and per-request runtimes waste work.
+- Keep it alive when the host has no shutdown hook (serverless isolates), because warm reuse is the point.
+- Layers are memoized for the runtime's lifetime. Pass requests, execution contexts, and per-request connections as operation arguments in place of layers, because layers are built once.
+- When a heavy dependency should stay off cheap paths, build a cheap tier and a heavy tier that extends it. The heavy tier reuses the cheap tier's built services, and its build failure leaves the cheap tier serving.
 - Runtimes share built layers through one `MemoMap`. Memoization is by layer reference, so both runtimes must name the same `ControlLayer` value, not two calls of a layer factory.
 
 ```ts
@@ -175,11 +175,11 @@ Good whole-function transforms: error classification, localized recovery, log an
 Guidance:
 
 - Keep the generator body focused on the core workflow.
-- Wrappers go in as extra arguments, never as `.pipe(...)` on the `Effect.fn(...)` result.
+- Wrappers go in as extra arguments in place of `.pipe(...)` on the `Effect.fn(...)` result, so they receive the original arguments.
 - When inference widens or a signature should be pinned, annotate the generator: `function* (id: UserId): Effect.fn.Return<User, NotFound> { ... }`.
 - Use transforms when the wrapper needs original arguments.
-- Do not build long clever pipelines. One or two transforms is usually enough.
-- Do not use this for local branch-level handling inside the workflow.
+- Keep transforms to one or two short steps, because long clever pipelines hide the core workflow.
+- Keep branch-level handling inside the workflow and reserve `Effect.fn` transforms for whole-function wrappers.
 
 ## Operation Error Helpers
 
@@ -193,4 +193,4 @@ const row = yield* query.pipe(
 )
 ```
 
-Name the local helper after the error it produces, such as `persistenceError`, `projectionError`, or `processingError`. Use `Effect.fn(...)` and spans for observability in addition to payload labels, not instead of them.
+Name the local helper after the error it produces, such as `persistenceError`, `projectionError`, or `processingError`. Keep both payload labels and `Effect.fn(...)` spans for observability.

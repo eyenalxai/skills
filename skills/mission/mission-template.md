@@ -29,7 +29,7 @@ Exit: PRs for review and merge
 - [ ] spec drafting: <issue or url>
 - [ ] ticket graph cutting: <urls>
 - [ ] single-ticket implementation or parallel multi-ticket implementation <ticket or frontier>: <PR urls>
-- [ ] two-axis code review <PR or stack>: <findings summary>
+- [ ] two-axis code review <branch or stack>: <findings summary>
 - [ ] merge <PR or stack>: <commit>
 
 ## Gates
@@ -57,10 +57,10 @@ Keep only the rows for this scope. Mark any excluded gate `not used` if shown be
 | Session | Work | Exit |
 | --- | --- | --- |
 | 1 | Classify, run requirements grilling, draft the spec, and cut tickets (Feature/Fog), then present the gate | Gate decision |
-| 2 | Run single-ticket or parallel multi-ticket implementation for the frontier (cap 20, stacked by edge), and review all wave PRs with two-axis code review in parallel | Stack PRs open for bottom-up merge |
+| 2 | Run single-ticket or parallel multi-ticket implementation for the frontier (20-ticket frontier cap, batches of 5 to 16 workers, stacked by edge), and review each wave branch with two-axis code review before opening its PR | Stack PRs open for bottom-up merge |
 | 3 | (Only if context cannot carry the next frontier) Run parallel multi-ticket implementation for the next unblocked frontier | Next stack PRs open |
 
-Default concurrency cap is 20. Record any override in Decisions. For Change, Bug, or Trivial, session 1 ends at the scope and understanding gate and skips spec drafting and ticket graph cutting.
+Default frontier cap is 20 tickets with batches of 5 to 16 workers. Record any override in Decisions. For Change, Bug, or Trivial, session 1 ends at the scope and understanding gate and skips spec drafting and ticket graph cutting.
 
 ## References
 

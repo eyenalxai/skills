@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Run requirements grilling and one-decision-per-message questioning. Use when a request needs requirements questions, open decisions resolved, or a plan stress-tested.
+description: Requirements grilling. Build the fact base and design tree, then interview the owner one decision per message until shared understanding is confirmed. Use when a request needs requirements questions, open decisions resolved, or a plan stress-tested.
 ---
 
 # Grilling

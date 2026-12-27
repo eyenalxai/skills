@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write a session handoff document and self-contained next-session prompt. Use when work must move to a fresh session, directory, harness, or owner-requested fresh context.
+description: Session handoff. Compact the current conversation into a handoff document and self-contained next-session prompt that reports gates without granting them. Use when work must move to a fresh session, directory, harness, or owner-requested fresh context.
 ---
 
 # Handoff
@@ -9,7 +9,7 @@ Package the current state so a fresh session resumes from current state and trea
 
 ## When to hand off
 
-Hand off only when the work travels or the current context cannot carry it: context is nearly full or exhausted, a side task needs isolation, the next step moves to another directory or harness, or the owner asks. Keep a normal phase change in the same session. Use parallel build workers for parallel tickets instead of forcing a copied prompt and a fresh gate confirmation.
+Hand off only when the work travels or the current context cannot carry it: a side task needs isolation, the next step moves to another directory or harness, the owner asks, or prompt context reaches the gate. Check prompt context at the start of every turn, stop direct reading and delegate or hand off at 100k tokens or 25 percent of the model window, whichever comes first, and hand off before 200k tokens or 50 percent, whichever comes first. Keep a normal phase change in the same session. Use parallel build workers for parallel tickets instead of forcing a copied prompt and a fresh gate confirmation.
 
 Two modes:
 
@@ -18,7 +18,7 @@ Two modes:
 
 ## Outputs
 
-1. **Scratch handoff doc**: save to the OS temp directory (`$TMPDIR`, fallback `/tmp`, `%TEMP%` on Windows), outside the repo. Treat it as session transport, keep it out of the repo, and treat the prompt as the deliverable. Reference specs, issues, commits, and diffs by path or URL so nothing drifts. Redact secrets, tokens, and PII. Include a `Suggested capabilities` section listing the capability labels to load in order.
+1. **Scratch handoff doc**: save to the OS temp directory (`$TMPDIR`, fallback `/tmp`, `%TEMP%` on Windows), outside the repo. Treat it as session transport and treat the prompt as the deliverable. Reference specs, issues, commits, and diffs by path or URL so nothing drifts. Redact secrets, tokens, and PII. Include a `Suggested capabilities` section listing the capability labels to load in order.
 2. **Next-session prompt (the deliverable)**: end the chat reply with one fenced `text` block ready to copy. This is the only copy of the prompt. Deliver the prompt in chat only and keep it out of issues, PRs, commits, repo files, and durable work records because durable text gets mistaken for owner authority by later sessions.
 
 If the owner passed arguments, focus the handoff on that next-session goal. Inside an active mission, use a short plain-English status summary for any orientation prose above the prompt block and follow the active phase's output contract. Standalone, keep orientation prose short and state that the work is standalone.
@@ -44,9 +44,9 @@ Name the decision, state the gate status in neutral, general language, and refer
 - Top references for the next phase by path or URL, marking broken ones `stale: <what changed>`.
 - Ordered capability labels to load from the next session's available skills list, plus the stop rule: if a listed capability has no matching skill in the available skills list, stop and name it instead of simulating it.
 - Exact build and check commands.
-- Output contract and handback: answer first, omit status headers because the decision comes first, and end with one plain `Next step:` sentence when the owner must act. Open one PR per ticket or layer, stacked when dependent. Run two-axis code review against each PR's base branch, shape each body with PR body shaping, and present with PR walkthrough (bottom-up for stacks, keeping head SHAs in the PR).
+- Output contract and handback: answer first, omit status headers because the decision comes first, and end with one plain `Next step:` sentence when the owner must act. Review each branch with two-axis code review against its base branch before opening the PR, open one PR per ticket or layer (stacked when dependent), shape each body with PR body shaping, and present with PR walkthrough (bottom-up for stacks, keeping head SHAs in the PR).
 
-## What the prompt must leave out
+## What the prompt must exclude
 
 - Leave out history of any kind (prior attempts, prior sessions, prior issues, or earlier versions) because it invites the next session to reopen settled work.
 - Label any unapproved constraint `proposed`.
@@ -54,8 +54,6 @@ Name the decision, state the gate status in neutral, general language, and refer
 - Keep tracking keys and head SHAs in the tracker and PR so the prose stays clean.
 
 ## Starting shape
-
-**Active mission only:** prepend the sentence `Continue the work item issue from the tracker record.` to the first line. Use that sentence for active-mission handoffs and start standalone handoffs with the work item line.
 
 ```text
 Find the work item issue in Linear by its title: <title>. Use the `rata` CLI and operations in `docs/agents/issue-tracker.md`.
@@ -67,10 +65,10 @@ Open PRs (bottom-up merge order): <url -> base, or none>. Base commit: <sha>.
 Next frontier: <plain name>: <why it is next and what it unlocks>. Tracking keys live in the work item record.
 References for <phase>: <paths or URLs, with stale marks if broken>.
 Load these capabilities in order from the next session's available skills list: <capability labels>. If a listed capability has no matching skill in the available skills list, stop and name it instead of simulating it.
-Checks: <commands>. Open one PR per ticket or layer (stacked when dependent), run two-axis code review against each PR's base branch, shape each body with PR body shaping, and present with PR walkthrough. Keep head SHAs in the PR. The owner reviews and merges, bottom-up for stacks.
+Checks: <commands>. Run two-axis code review on each branch against its base branch before opening the PR, open one PR per ticket or layer (stacked when dependent), shape each body with PR body shaping, and present with PR walkthrough. Keep head SHAs in the PR. The owner reviews and merges, bottom-up for stacks.
 ```
 
-*(Prepend `Continue the work item issue from the tracker record.` for an active mission and omit it for standalone handoffs. Before the first gate, replace the first line with `Record creation waits for the gate.` and include the requirements grilling ledger and open questions.)*
+*(Before the first gate, replace the first line with `Record creation waits for the gate.` and include the requirements grilling ledger and open questions.)*
 
 ## Audit before sending
 
