@@ -16,7 +16,7 @@ bunx --bun skills add eyenalxai/skills -g -s '*' -a universal -y
 
 Kept in `skills/` like every other skill:
 
-- **swarm**: Multi-stage parallel subagent fan-out and lossless strong-pass synthesis (consumed by `research`, `simplify`, `api-design`, and `first-principles`; disk dumps open with "Do not use as source of truth").
+- **research**: Multi-stage parallel read-only subagent fan-out, lossless strong-pass synthesis, and pinned-source verification (consumed by `mission`, `wayfinder`, `simplify`, `api-design`, and `first-principles`; findings files open with "Do not use as source of truth").
 - **decisions**: Strictly one decision per message in plain Markdown, pick-first (used by `grilling` and gates).
 - **api-design**: Six lenses for API and module boundary design and auditing (loaded by `improve-codebase-architecture`, `grilling`, `implement`, `tdd`, `codebase-design`).
 - **simplify**: Behavior-preserving deletion of unnecessary concepts, state, and indirection (used during build and review when warranted).
@@ -37,7 +37,7 @@ A mission:
 
 - offloads orientation (tracker state, matching issues, surfaces, and reference checks) to a fresh read-only subagent;
 - classifies scope into three paths: Direct (Change, Bug, Trivial), Spec (Feature), or Fog (`wayfinder`);
-- grounds facts with `research` (`swarm`) before asking questions;
+- grounds facts with `research` (parallel read-only subagents + lossless synthesis) before asking questions;
 - runs the grill with `grilling` and `decisions` (one decision per message);
 - gates scope, spec, fog decisions, tickets, and PRs on owner approval;
 - builds a 1-ticket frontier with `implement` and a 2+ ticket frontier with `implement-spec` (up to 20 isolated workers, stacked by blocking edge), handing off only when work travels or context fills up;
@@ -63,7 +63,7 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 
 - **grilling**: Build the fact base via read-only subagents and walk the design tree one decision per message via `decisions` until shared understanding is confirmed.
 - **wayfinder**: Chart foggy work as one map index with child decision tickets, resolving them until the path to build is clear.
-- **research**: Investigate questions against pinned source code and primary docs via `swarm`, writing findings marked not source of truth.
+- **research**: Investigate questions against pinned source code and primary docs with multi-stage parallel read-only subagents and lossless strong-pass synthesis, writing findings marked not source of truth.
 - **prototype**: Build throwaway logic or UI prototypes to answer a concrete design question fast.
 - **to-spec**: Synthesize settled decisions into a spec draft without re-interviewing, published after the scope and spec gate.
 - **to-tickets**: Cut an approved spec into vertical tracer-bullet tickets with surface ownership and blocking edges.
@@ -78,12 +78,11 @@ Handoff prompts are delivered in chat only and never pasted into durable records
 
 ### Workflow
 
-- **swarm**: Multi-stage parallel subagent fan-out with lossless strong-pass synthesis; disk dumps open with "Do not use as source of truth".
 - **decisions**: Strictly one decision per message in plain Markdown, pick-first, used by `grilling` and gates.
 - **catch-up**: Short plain-English status summaries for `/mission status` and `handoff`.
 - **api-design**: Six lenses for API and module boundary design and auditing.
 - **simplify**: Behavior-preserving deletion of unnecessary concepts, state, and indirection.
-- **first-principles**: Breaking through claimed tool, API, or library limitations via `research` and `swarm`.
+- **first-principles**: Breaking through claimed tool, API, or library limitations via `research`.
 - **pr-brief**: One-screen PR or stack walkthrough with verdict, size bar, change map, confidence, and risk.
 - **effect**: Production Effect v4 TypeScript guide.
 
